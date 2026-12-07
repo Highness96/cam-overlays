@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Big Timmy — Stream Timer</title>
+<style>
+  /* NUMBERS ONLY — fully transparent, gold digits with a black shadow. No box, no label, no controls on screen. */
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, sans-serif; }
+  #timer { position: absolute; top: 18px; right: 24px;
+    font-size: 64px; font-weight: 900; font-variant-numeric: tabular-nums;
+    color: #f5d76e; letter-spacing: 2px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 0 18px rgba(212,175,55,0.45);
+    cursor: pointer; user-select: none; }
+  #timer.paused { opacity: 0.55; }
+</style>
+</head>
+<body>
+<div id="timer" title="Click to start / pause">00:00</div>
+<script>
+  /* CONFIG — ?mode=up (default) or ?mode=down&m=5 for a 5-min countdown */
+  const params = new URLSearchParams(location.search);
+  const mode = params.get("mode") || "up";
+  let total = (parseInt(params.get("m") || "5", 10) || 5) * 60;
+  let elapsed = 0, running = true, last = Date.now();
+  const el = document.getElementById("timer");
+  function fmt(s) {
+    s = Math.max(0, s);
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    const mm = String(m).padStart(2, "0"), ss = String(sec).padStart(2, "0");
+    return h > 0 ? h + ":" + mm + ":" + ss : mm + ":" + ss;
+  }
+  function tick() {
+    const now = Date.now();
+    if (running) {
+      if (mode === "down") total -= Math.floor((now - last) / 1000);
+      else elapsed += Math.floor((now - last) / 1000);
+      last = now;
+      if (mode === "down" && total <= 0) { total = 0; running = false; el.classList.add("paused"); }
+    } else { last = now; }
+    el.textContent = fmt(mode === "down" ? total : elapsed);
+    requestAnimationFrame(tick);
+  }
+  el.addEventListener("click", () => {
+    running = !running; last = Date.now();
+    el.classList.toggle("paused", !running);
+  });
+  window.addEventListener("message", (e) => {
+    if (!e.data) return;
+    if (e.data.type === "timer-reset") { elapsed = 0; total = (parseInt(params.get("m") || "5", 10) || 5) * 60; }
+    if (e.data.type === "timer-toggle") { running = !running; el.classList.toggle("paused", !running); }
+  });
+  tick();
+</script>
+</body>
+</html>

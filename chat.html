@@ -2,77 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Chat Overlay</title>
+  <title>Big Timmy — Chat Overlay</title>
   <style>
-    body {
-      margin: 0;
-      overflow: hidden;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      font-size: 18px;
-    }
-
-    #chatBox {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      width: 350px;
-      height: 400px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column-reverse; /* New messages at bottom */
-      gap: 8px;
-    }
-
-    .message {
-      background: rgba(0, 0, 0, 0.65);
-      padding: 8px 12px;
-      border-radius: 8px;
-      color: white;
-      text-shadow: 1px 1px 2px black;
-      animation: fadeIn 0.3s ease-out;
-      border-left: 3px solid #b86cff; /* Purple Accent */
-      word-wrap: break-word;
-    }
-
-    .username {
-      font-weight: bold;
-      color: #00d8ff; /* Cyan Name */
-      margin-right: 5px;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateX(-20px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
+    /* TRANSPARENT — chat lines float over the cam, thin gold tick only. */
+    html, body { margin: 0; padding: 0; background: transparent; overflow: hidden;
+      font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; }
+    #chatBox { position: absolute; bottom: 20px; left: 20px; width: 340px; max-height: 380px;
+      overflow: hidden; display: flex; flex-direction: column-reverse; gap: 6px; }
+    .message { background: rgba(0,0,0,0.30);
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+      padding: 7px 12px; border-radius: 999px; color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.95);
+      border-left: 3px solid #d4af37;
+      animation: fadeIn 0.3s ease-out; word-wrap: break-word; width: fit-content; max-width: 100%; }
+    .username { font-weight: 800; color: #f5d76e; margin-right: 5px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.95); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+    .fade-out { opacity: 0; transition: opacity 1s ease; }
   </style>
 </head>
 <body>
   <div id="chatBox"></div>
-
   <script>
-    const MAX_MESSAGES = 15;
-
+    const MAX_MESSAGES = 12;
     window.addEventListener("message", (event) => {
       const d = event.data;
-      if (d && d.type === "chat") {
-        addMessage(d.user, d.message);
-      }
+      if (d && d.type === "chat") addMessage(d.user, d.message);
     });
-
+    try {
+      const bc = new BroadcastChannel("cb-overlays");
+      bc.onmessage = (e) => { if (e.data && e.data.type === "chat") addMessage(e.data.user, e.data.message); };
+    } catch (err) {}
     function addMessage(user, text) {
       const box = document.getElementById("chatBox");
       const div = document.createElement("div");
       div.className = "message";
-      
-      div.innerHTML = `<span class="username">${user}:</span> ${text}`;
-      
-      // Insert at the beginning (bottom of container due to column-reverse)
+      const name = document.createElement("span"); name.className = "username";
+      name.textContent = (user || "Anonymous") + ":";
+      div.appendChild(name);
+      div.appendChild(document.createTextNode(" " + (text || "")));
       box.prepend(div);
-
-      // Remove old messages
-      if (box.children.length > MAX_MESSAGES) {
-        box.lastElementChild.remove();
-      }
+      setTimeout(() => div.classList.add("fade-out"), 30000);
+      setTimeout(() => div.remove(), 31000);
+      while (box.children.length > MAX_MESSAGES) box.lastElementChild.remove();
     }
   </script>
 </body>

@@ -2,129 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Neon Tip Menu</title>
+<title>Big Timmy — Tip Menu</title>
 <style>
-  :root {
-    --bg-color: rgba(10, 5, 20, 0.85);
-    --accent: #b86cff;
-    --highlight: #00d8ff;
-    --text: #ffffff;
-  }
-  
-  body { 
-    margin: 0; padding: 0; 
-    font-family: 'Segoe UI', sans-serif; 
-    background: transparent;
-  }
-
-  #menu {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 450px;
-    background: var(--bg-color);
-    border: 2px solid var(--accent);
-    border-radius: 15px;
-    padding: 0;
-    overflow: hidden;
-    box-shadow: 0 0 30px rgba(0,0,0,0.8);
-  }
-
-  #title {
-    background: var(--accent);
-    color: #fff;
-    padding: 12px;
-    text-align: center;
-    font-size: 24px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  }
-
-  ul {
-    list-style: none;
-    padding: 10px 20px 20px 20px;
-    margin: 0;
-  }
-
-  li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.15);
-  }
+  /* TRANSPARENT — slim glass list, right edge, cam stays visible behind it. */
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; font-family: 'Segoe UI', sans-serif; }
+  :root { --gold: #d4af37; --gold-light: #f5d76e; }
+  #menu { position: absolute; top: 20px; right: 20px; width: 300px;
+    background: rgba(0,0,0,0.28);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid rgba(212,175,55,0.45); border-radius: 14px;
+    overflow: hidden; }
+  #title { padding: 10px; text-align: center; font-size: 20px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 2px; color: #0a0a0a;
+    background: linear-gradient(90deg, var(--gold-dark, #8a6d1b), var(--gold), var(--gold-light)); }
+  ul { list-style: none; padding: 6px 16px 12px; margin: 0; }
+  li { display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid rgba(212,175,55,0.18); }
   li:last-child { border-bottom: none; }
-
-  .price-tag {
-    background: rgba(0, 216, 255, 0.15);
-    color: var(--highlight);
-    border: 1px solid var(--highlight);
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-weight: 800;
-    font-size: 18px;
-    min-width: 80px;
-    text-align: center;
-    box-shadow: 0 0 10px rgba(0,216,255,0.2);
-  }
-
-  .action-text {
-    color: var(--text);
-    font-size: 18px;
-    font-weight: 600;
-    text-align: right;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
-    flex: 1;
-    margin-left: 15px;
-  }
-
-  /* Animation when tipped */
+  .price-tag { background: rgba(212,175,55,0.16); color: var(--gold-light);
+    border: 1px solid rgba(212,175,55,0.6); padding: 4px 10px; border-radius: 999px;
+    font-weight: 800; font-size: 17px; min-width: 64px; text-align: center;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.9); }
+  .action-text { color: #fff; font-size: 17px; font-weight: 600; text-align: right;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.95); flex: 1; margin-left: 12px; }
   .flash { animation: highlight 0.5s ease-out; }
   @keyframes highlight {
-    0% { border-color: #fff; box-shadow: 0 0 50px #fff; }
-    100% { border-color: var(--accent); box-shadow: 0 0 30px rgba(0,0,0,0.8); }
+    0% { border-color: #fff; box-shadow: 0 0 30px rgba(212,175,55,0.9); }
+    100% { border-color: rgba(212,175,55,0.45); box-shadow: none; }
   }
 </style>
 </head>
 <body>
-
 <div id="menu">
   <div id="title">Tip Menu</div>
   <ul id="list"></ul>
 </div>
-
 <script>
-const MENU_ITEMS = [
-  {tokens:100, text:"Take shirt off (2 min)"},
-  {tokens:1000, text:"Show cock"},
-  {tokens:2000, text:"Get naked (5 min)"},
-  {tokens:5000, text:"Naked Dance (2 min)"},
-  {tokens:10000, text:"Nut on camera"}
-];
-
-const list = document.getElementById("list");
-
-// Sort by price and create list
-MENU_ITEMS.sort((a,b) => a.tokens - b.tokens).forEach(item => {
-  const li = document.createElement("li");
-  li.innerHTML = `
-    <div class="price-tag">${item.tokens}</div>
-    <div class="action-text">${item.text}</div>
-  `;
-  list.appendChild(li);
-});
-
-// Flash effect on tip
-window.addEventListener("message", (e) => {
-  if (e.data && e.data.type === "tip") {
+  /* ====== CONFIG — EDIT HERE (generic labels, change to your own) ====== */
+  const MENU_ITEMS = [
+    {tokens: 10,  text: "Shoutout"},
+    {tokens: 25,  text: "Song Request"},
+    {tokens: 50,  text: "Flash"},
+    {tokens: 100, text: "Goal Boost"}
+  ];
+  /* ===================================================================== */
+  const list = document.getElementById("list");
+  MENU_ITEMS.sort((a,b) => a.tokens - b.tokens).forEach(item => {
+    const li = document.createElement("li");
+    li.innerHTML = '<div class="price-tag">' + item.tokens + '</div><div class="action-text"></div>';
+    li.querySelector(".action-text").textContent = item.text;
+    list.appendChild(li);
+  });
+  function flash() {
     const menu = document.getElementById("menu");
-    menu.classList.remove("flash");
-    void menu.offsetWidth;
-    menu.classList.add("flash");
+    menu.classList.remove("flash"); void menu.offsetWidth; menu.classList.add("flash");
   }
-});
+  window.addEventListener("message", (e) => { if (e.data && e.data.type === "tip") flash(); });
+  try {
+    const bc = new BroadcastChannel("cb-overlays");
+    bc.onmessage = (e) => { if (e.data && e.data.type === "tip") flash(); };
+  } catch (err) {}
 </script>
 </body>
 </html>

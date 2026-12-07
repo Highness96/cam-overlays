@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Big Timmy — Shout-out Ticker</title>
+<style>
+  /* TRANSPARENT bottom ticker — slim gold line, text floats, no box. */
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden;
+    font-family: 'Segoe UI', sans-serif; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; height: 36px;
+    display: flex; align-items: center; overflow: hidden;
+    border-top: 1px solid rgba(212,175,55,0.4);
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.30) 15%, rgba(0,0,0,0.30) 85%, transparent); }
+  #track { display: flex; gap: 48px; white-space: nowrap; padding-left: 100%;
+    animation: scroll 30s linear infinite; }
+  .item { font-size: 17px; font-weight: 700; color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.95); }
+  .item b { color: #f5d76e; }
+  .item .star { color: #d4af37; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+</style>
+</head>
+<body>
+<div id="bar"><div id="track"></div></div>
+<script>
+  /* CONFIG — EDIT HERE */
+  const SHOUTOUTS = [
+    "Welcome to Big Timmy's room",
+    "Tip 10 for a shoutout",
+    "Tip 25 for a song request",
+    "Goal: Get Naked For 5 Mins! — 500 tk",
+    "Tip the wheel — 45 tk a spin",
+    "Be kind, tip big, stay a while"
+  ];
+  const track = document.getElementById("track");
+  function render() {
+    track.innerHTML = "";
+    SHOUTOUTS.forEach(s => {
+      const span = document.createElement("span");
+      span.className = "item";
+      span.innerHTML = '<span class="star">&#9733;</span> ';
+      span.appendChild(document.createTextNode(s));
+      track.appendChild(span);
+    });
+    /* duplicate so the loop is seamless */
+    track.innerHTML += track.innerHTML;
+  }
+  function addTipper(user, amount) {
+    SHOUTOUTS.unshift("Thanks " + (user || "Anonymous") + " — " + amount + " tk!");
+    if (SHOUTOUTS.length > 10) SHOUTOUTS.pop();
+    render();
+  }
+  window.addEventListener("message", (e) => {
+    if (e.data && e.data.type === "tip") addTipper(e.data.user, e.data.amount);
+  });
+  try {
+    const bc = new BroadcastChannel("cb-overlays");
+    bc.onmessage = (e) => { if (e.data && e.data.type === "tip") addTipper(e.data.user, e.data.amount); };
+  } catch (err) {}
+  render();
+</script>
+</body>
+</html>
