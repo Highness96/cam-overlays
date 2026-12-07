@@ -4,36 +4,25 @@
 <meta charset="UTF-8" />
 <title>Big Timmy — Tip Goal</title>
 <style>
-  /* TRANSPARENT — nothing blocks the cam. Only a thin glass strip where text sits. */
-  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; font-family: 'Segoe UI', Tahoma, sans-serif; }
-  :root { --gold: #d4af37; --gold-light: #f5d76e; --gold-dark: #8a6d1b; }
+  /* OBS-SAFE: no blur filters (breaks OBS CEF), no gradients, no external fonts. */
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; font-family: Arial, Helvetica, sans-serif; }
   #container {
     position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
     width: 560px; padding: 10px 18px 12px;
-    background: rgba(0,0,0,0.28);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    border: 1px solid rgba(212,175,55,0.45); border-radius: 999px;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid #d4af37; border-radius: 999px;
     color: #fff; display: flex; flex-direction: column; gap: 6px;
   }
   .header { display: flex; justify-content: space-between; align-items: center;
     font-size: 19px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.6); }
-  .goal-title { color: var(--gold-light); }
-  .goal-count { color: #fff; font-variant-numeric: tabular-nums; }
-  .progress-track { width: 100%; height: 10px; background: rgba(0,0,0,0.45);
-    border-radius: 999px; overflow: hidden; border: 1px solid rgba(212,175,55,0.3); }
-  .progress-fill { height: 100%; width: 0%;
-    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
-    border-radius: 999px; box-shadow: 0 0 12px rgba(212,175,55,0.8);
-    transition: width 0.5s cubic-bezier(0.25,1,0.5,1); }
-  .pulse { animation: glowPulse 0.5s ease-out; }
-  @keyframes glowPulse {
-    0% { border-color: rgba(212,175,55,0.45); }
-    50% { border-color: #fff; box-shadow: 0 0 24px rgba(212,175,55,0.9); }
-    100% { border-color: rgba(212,175,55,0.45); }
-  }
-  #done { display: none; text-align: center; font-size: 15px; font-weight: 700; color: var(--gold-light);
-    text-shadow: 0 1px 3px rgba(0,0,0,0.95); letter-spacing: 1px; }
+    text-shadow: 0 1px 3px #000000; }
+  .goal-title { color: #f5d76e; }
+  .goal-count { color: #fff; }
+  .progress-track { width: 100%; height: 10px; background: #000000;
+    border-radius: 999px; overflow: hidden; border: 1px solid #d4af37; }
+  .progress-fill { height: 100%; width: 0%; background: #d4af37; border-radius: 999px; }
+  #done { display: none; text-align: center; font-size: 15px; font-weight: 700; color: #f5d76e;
+    text-shadow: 0 1px 3px #000000; letter-spacing: 1px; }
 </style>
 </head>
 <body>
@@ -46,39 +35,31 @@
   <div id="done">GOAL REACHED — Next Goal Revealed</div>
 </div>
 <script>
-  /* ====== CONFIG — EDIT HERE ====== */
-  const GOAL_TITLE = "Get Naked For 5 Mins!";
-  const GOAL_TARGET = 500; /* tokens */
-  /* ================================ */
-  const params = new URLSearchParams(location.search);
-  const title = params.get("title") || GOAL_TITLE;
-  const target = parseInt(params.get("goal") || GOAL_TARGET, 10);
-  let currentAmount = 0;
-  const uiCurrent = document.getElementById("current");
-  const uiTarget = document.getElementById("target");
-  const uiFill = document.getElementById("fill");
-  const container = document.getElementById("container");
+  var GOAL_TITLE = "Get Naked For 5 Mins!";
+  var GOAL_TARGET = 500;
+  var params = new URLSearchParams(location.search);
+  var title = params.get("title") || GOAL_TITLE;
+  var target = parseInt(params.get("goal") || GOAL_TARGET, 10);
+  var currentAmount = 0;
+  var uiCurrent = document.getElementById("current");
+  var uiTarget = document.getElementById("target");
+  var uiFill = document.getElementById("fill");
   document.getElementById("title").textContent = title;
   uiTarget.textContent = target;
   function updateDisplay() {
-    const pct = Math.min(100, Math.max(0, (currentAmount / target) * 100));
+    var pct = Math.min(100, Math.max(0, (currentAmount / target) * 100));
     uiFill.style.width = pct + "%";
     uiCurrent.textContent = currentAmount;
     if (currentAmount >= target) document.getElementById("done").style.display = "block";
   }
   function onTip(amt) {
-    if (!isNaN(amt) && amt > 0) {
-      currentAmount += amt; updateDisplay();
-      container.classList.remove("pulse"); void container.offsetWidth; container.classList.add("pulse");
-    }
+    if (!isNaN(amt) && amt > 0) { currentAmount += amt; updateDisplay(); }
   }
-  window.addEventListener("message", (e) => {
-    if (e.data && e.data.type === "tip") onTip(parseInt(e.data.amount, 10));
-    if (e.data && e.data.type === "reset") { currentAmount = 0; updateDisplay(); }
-  });
   try {
-    const bc = new BroadcastChannel("cb-overlays");
-    bc.onmessage = (e) => { if (e.data && e.data.type === "tip") onTip(parseInt(e.data.amount, 10)); };
+    window.addEventListener("message", function(e) {
+      if (e.data && e.data.type === "tip") onTip(parseInt(e.data.amount, 10));
+      if (e.data && e.data.type === "reset") { currentAmount = 0; updateDisplay(); }
+    });
   } catch (err) {}
   updateDisplay();
 </script>
