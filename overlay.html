@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v52 — TV stand</title>
+<title>Big Timmy — Pro Overlay v53 — Men throw at dancers only</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -1034,7 +1034,7 @@
   function crowdBlock(x, self){
     if (self && self.leaving) return false;
     for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.leaving && o.state === "walk" && Math.abs(o.x - x) < 95) return true; }
-    for (var j = 0; j < men.length; j++){ var q = men[j]; if (q !== self && !q.leaving && (q.state === "walk" || q.state === "tip") && Math.abs(q.x - x) < 95) return true; }
+    for (var j = 0; j < men.length; j++){ var q = men[j]; if (q !== self && !q.leaving && q.state === "walk" && Math.abs(q.x - x) < 95) return true; }
     if (self && lilState === "walk" && Math.abs(lilX - x) < 95) return true;
     return false;
   }
@@ -1055,6 +1055,15 @@
     var taken = girls.map(function(o){ return o.poleX; });
     var free = [100].filter(function(x){ return taken.indexOf(x) < 0; });
     return free.length ? free[Math.floor(Math.random() * free.length)] : -1;
+  }
+  function girlNext(g){
+    if (Math.random() < 0.45) return false;
+    g.roam = true; g.leaving = false; g.el.style.zIndex = "";
+    var pp = pickGirlPole();
+    if (pp >= 0 && g.poleX < 0){ g.poleX = pp; g.didPole = false; }
+    else { var fch = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fch.length && Math.random() < 0.7){ var ci = fch[Math.floor(Math.random() * fch.length)]; chairTaken[ci] = true; g.chairI = ci; g.chairX = [210, 390, 1090, 1240][ci]; g.didChair = false; } }
+    g.state = "walk"; g.el.classList.add("walk"); g.dir = (g.x < 650) ? 1 : -1;
+    return true;
   }
   function spawnGirl(forceV){
     var fromLeft = true;
@@ -1097,14 +1106,15 @@
         if (now > g.until){ if (g.lapMan) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; g.el.classList.remove("dance"); g.el.classList.add("walk"); g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; }
       } else if (g.state === "walk"){
         if (g.leaving || !crowdBlock(g.x + g.dir * 2, g)) g.x += g.dir * 2.0;
+        if (g.roam && !g.leaving){ if (g.x < 30) g.dir = 1; if (g.x > 1300) g.dir = -1; }
         if (Math.random() < 0.004 && g.chairI < 0 && g.poleX < 0 && Math.abs(g.x - 100) > 170 && Math.abs(g.x - 708) > 170){ g.state = "react"; g.until = now + 6000 + Math.random() * 5000; g.el.classList.remove("walk"); g.el.classList.add("dance"); }
         else if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + (g.sitMs || 7000); g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting"); g.el.style.bottom = "11px"; }
         else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 60000 + Math.random() * 30000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); if (g.shadow) g.shadow.remove(); }
       } else if (g.state === "chair"){
-        if (now > g.until){ if (g.chairI >= 0){ chairTaken[g.chairI] = false; g.chairI = -1; } g.el.classList.remove("sitting"); g.el.style.bottom = "52px"; if (!g.didDance && Math.random() < 0.65){ g.didDance = true; g.leaveAfter = true; g.state = "react"; g.until = now + 7000 + Math.random() * 4000; g.el.classList.add("dance"); } else { g.state = "walk"; g.el.classList.add("walk"); g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; } }
+        if (now > g.until){ if (g.chairI >= 0){ chairTaken[g.chairI] = false; g.chairI = -1; } g.el.classList.remove("sitting"); g.el.style.bottom = "52px"; if (!g.didDance && Math.random() < 0.65){ g.didDance = true; g.leaveAfter = true; g.state = "react"; g.until = now + 7000 + Math.random() * 4000; g.el.classList.add("dance"); } else { g.state = "walk"; g.el.classList.add("walk"); if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; } } }
       } else if (g.state === "react"){
-        if (now > g.until){ g.state = "walk"; g.el.classList.remove("pose", "dance"); g.el.classList.add("walk"); if (g.leaveAfter){ g.leaveAfter = false; g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; } }
+        if (now > g.until){ g.state = "walk"; g.el.classList.remove("pose", "dance"); g.el.classList.add("walk"); if (g.leaveAfter){ g.leaveAfter = false; if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; } } }
       } else if (g.state === "pole"){
         g.climb = (g.climb || 0) + 0.03;
         var ph = g.climb;
@@ -1112,7 +1122,7 @@
         g.dir = Math.cos(ph) >= 0 ? 1 : -1;
         g.el.style.zIndex = Math.cos(ph) < 0 ? "43" : "47";
         g.el.style.bottom = (60 + (Math.sin(ph * 0.7) * 0.5 + 0.5) * 120) + "px";
-        if (now > g.until){ g.poleX = -1; g.el.classList.remove("pole"); g.el.style.bottom = "52px"; if (!g.didDance && Math.random() < 0.5){ g.didDance = true; g.leaveAfter = true; g.state = "react"; g.until = now + 6000 + Math.random() * 3000; g.el.classList.add("dance"); } else { g.state = "walk"; g.el.classList.add("walk"); g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; } }
+        if (now > g.until){ g.poleX = -1; g.el.classList.remove("pole"); g.el.style.bottom = "52px"; if (!g.didDance && Math.random() < 0.5){ g.didDance = true; g.leaveAfter = true; g.state = "react"; g.until = now + 6000 + Math.random() * 3000; g.el.classList.add("dance"); } else { g.state = "walk"; g.el.classList.add("walk"); if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; } } }
       }
       g.el.style.left = g.x + "px";
       if (g.shadow){ var gl2 = parseFloat(g.el.style.bottom || "52") - 52; if (isNaN(gl2) || gl2 < 0) gl2 = 0;
@@ -1133,19 +1143,27 @@
       + '<div class="mtorso"></div><div class="mlegs"></div></div>';
     document.body.appendChild(wrap); return wrap;
   }
+  var standTaken = [false, false];
+  function pickDanceTarget(){
+    var cands = [];
+    girls.forEach(function(o){ if (!o.dead && (o.state === "pole" || o.state === "lap" || (o.state === "react" && o.el.classList.contains("dance")))) cands.push(o.x + 60); });
+    if (lilState === "pole" || lilState === "dance" || lilState === "wild") cands.push(lilX + 60);
+    return cands.length ? cands[Math.floor(Math.random() * cands.length)] : null;
+  }
   function spawnMan(){
     var fromLeft = true;
     var cls = manShirts[Math.floor(Math.random() * manShirts.length)] + (Math.random() < 0.35 ? " deep" : "");
     var el = makeManEl(cls);
-    var targets = [160, 434, 700, 900];
+    var targets = [2060];
     var manChair = -1;
     if (Math.random() < 0.45){
       var fc = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
       if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[215, 395, 1095, 1245][manChair]]; }
     }
-    if (manChair < 0) targets = [fromLeft ? 2060 : -260];
+    var standI = -1;
+    if (manChair < 0){ var fs = standTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fs.length){ standI = fs[Math.floor(Math.random() * fs.length)]; standTaken[standI] = true; targets = [[540, 880][standI]]; } }
     var m = { el: el, bubble: el.querySelector(".mbubble"), flip: el.querySelector(".mflip"), x: fromLeft ? -150 : 1970, dir: fromLeft ? 1 : -1,
-      chairI: manChair, lapGirl: null, state: "walk", target: targets[Math.floor(Math.random() * targets.length)], until: 0, tipAt: 0,
+      chairI: manChair, standI: standI, lapGirl: null, state: "walk", target: targets[Math.floor(Math.random() * targets.length)], until: 0, tipAt: 0,
       dead: false, scale: 1.22 + Math.random() * 0.12 };
     el.classList.add("walk"); el.style.left = m.x + "px";
     m.shadow = document.createElement("div"); m.shadow.className = "charShadow"; document.body.appendChild(m.shadow);
@@ -1162,14 +1180,14 @@
       if (m.state === "walk" && !m.leaving) m.el.style.bottom = "26px";
       if (m.state === "walk"){
         if (m.leaving || !crowdBlock(m.x + m.dir * 2, m)) m.x += m.dir * 2.4;
-        if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 300000 + Math.random() * 300000; m.el.classList.add("sitting"); m.el.style.bottom = "-25px"; } else { m.state = "tip"; m.until = now + 3600; m.el.classList.add("tip"); } }
+        if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 300000 + Math.random() * 300000; m.el.classList.add("sitting"); m.el.style.bottom = "-25px"; } else if (m.standI >= 0){ m.el.classList.remove("walk"); m.state = "stand"; m.until = now + 240000 + Math.random() * 240000; m.el.style.bottom = "52px"; } }
         if (m.x < -220 || m.x > 2020){ m.dead = true; m.el.remove(); if (m.shadow) m.shadow.remove(); }
       } else if (m.state === "sit"){
-        if (now > m.tipAt){ m.tipAt = now + 10000; var pd = null, gi; if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap") pd = m.lapGirl.x + 60; for (gi = 0; gi < girls.length; gi++){ if (pd === null && !girls[gi].dead && girls[gi].state === "pole"){ pd = girls[gi].x + 60; break; } } if (pd === null && lilState === "pole") pd = lilX + 60; if (pd !== null) throwBill(m.x + 55, pd); }
-        if (now > m.until){ if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap"){ m.until = now + 5000; } else if (m.chairI >= 0){ chairTaken[m.chairI] = false; m.chairI = -1; } if (!(m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap")){ m.state = "walk"; m.el.style.bottom = "52px"; m.el.classList.remove("sitting"); m.el.classList.add("walk"); m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = "41"; } }
-      } else if (m.state === "tip"){
-        if (now > m.tipAt){ m.tipAt = now + 450; throwBill(m.x + 55, m.target + (Math.random() * 60 - 30)); throwBill(m.x + 55, m.target + (Math.random() * 60 - 30)); }
-        if (now > m.until){ m.state = "walk"; m.el.classList.remove("tip"); m.el.classList.add("walk"); m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = "41"; }
+        if (now > m.tipAt){ m.tipAt = now + 10000; var pd = null; if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap") pd = m.lapGirl.x + 60; if (pd === null) pd = pickDanceTarget(); if (pd !== null) throwBill(m.x + 55, pd); }
+        if (now > m.until){ if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap"){ m.until = now + 5000; } else if (m.chairI >= 0){ chairTaken[m.chairI] = false; m.chairI = -1; } if (!(m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap")){ m.state = "walk"; m.el.style.bottom = "52px"; m.el.classList.remove("sitting"); m.el.classList.add("walk"); var fsx = standTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fsx.length && Math.random() < 0.4){ m.standI = fsx[0]; standTaken[m.standI] = true; m.target = [540, 880][m.standI]; m.dir = (m.target > m.x) ? 1 : -1; } else { m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = "41"; } } }
+      } else if (m.state === "stand"){
+        if (now > m.tipAt){ m.tipAt = now + 10000; var sd = pickDanceTarget(); if (sd !== null) throwBill(m.x + 55, sd); }
+        if (now > m.until){ if (m.standI >= 0){ standTaken[m.standI] = false; m.standI = -1; } m.state = "walk"; m.el.classList.add("walk"); m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = "41"; }
       }
       m.el.style.left = m.x + "px";
       if (m.shadow){ m.shadow.style.left = (m.x + 8) + "px"; m.shadow.style.bottom = (m.state === "walk") ? "20px" : "40px"; }
