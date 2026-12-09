@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v19 — Barbie chat brain</title>
+<title>Big Timmy — Pro Overlay v20 — Layout, bangs, bed poses</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -56,7 +56,7 @@
 
   /* ===== THE SPINNING STAND — gift-shop / glasses-rack carousel ===== */
   #stand { position:absolute; left:auto; right:190px; bottom:158px; width:340px; height:330px; z-index:4; text-align:center; }
-  #stand .cap { display:inline-block; background:#050505; border:2px solid #00e5ff; box-shadow:0 0 18px rgba(0,229,255,.5); border-radius:999px;
+  #stand .cap { display:inline-block; color:#ffe600; -webkit-text-fill-color:#ffe600; background:#050505; border:2px solid #00e5ff; box-shadow:0 0 18px rgba(0,229,255,.5); border-radius:999px;
     padding:7px 22px; font-size:18px; font-weight:900; letter-spacing:1px; position:relative; z-index:6; }
   #standScene { width:340px; height:230px; perspective:1600px; margin-top:6px; }
   #carousel { width:100%; height:100%; position:relative; transform-style:preserve-3d;
@@ -84,45 +84,48 @@
 
 
   /* ===== BARBIE — runway girl (built-in co-host brain) ===== */
-  #lilTimmy { position:absolute; bottom:52px; left:120px; width:120px; height:238px; z-index:46; pointer-events:none; }
+  #lilTimmy { position:absolute; bottom:52px; left:120px; width:120px; height:286px; z-index:46; pointer-events:none; }
   #lilTimmy.moonwalk { bottom:104px; }
-  #lilBubble { position:absolute; bottom:202px; left:-58px; width:236px; background:#050505; color:#fff;
+  #lilBubble { position:absolute; bottom:266px; left:-58px; width:236px; background:#050505; color:#fff;
     border:3px solid #ff5c8a; border-radius:16px; box-shadow:0 0 20px rgba(255,92,138,.55);
     font-size:16px; font-weight:800; line-height:1.3; padding:9px 12px; text-align:center; }
   #lilBubble:after { content:""; position:absolute; left:50%; bottom:-14px; margin-left:-8px;
     border-left:8px solid transparent; border-right:8px solid transparent; border-top:14px solid #ff5c8a; }
-  #lilFlip { width:120px; height:196px; position:absolute; bottom:0; left:0; }
+  #lilFlip { width:120px; height:196px; position:absolute; bottom:0; left:0; transform-origin:50% 100%; }
   #lilGuy { position:absolute; bottom:0; left:0; width:120px; height:196px; transform-origin:50% 100%; }
   .g-hair { position:absolute; top:0; left:21px; width:78px; height:164px; z-index:0;
-    background:linear-gradient(180deg,#fff6c9,#ffd54f 55%,#ffb300); border:3px solid #8a6d1f; border-radius:42px 42px 30px 30px; }
-  .g-head { position:absolute; top:14px; left:36px; width:48px; height:48px; background:#f7cfa5;
-    border:3px solid #111; border-radius:50%; z-index:3; }
+    background:linear-gradient(180deg,#fffbe0,#ffe082 30%,#ffd54f 60%,#f9a825); border:3px solid #8a6d1f; border-radius:42px 42px 30px 30px; }
+  .g-bangs { position:absolute; top:9px; left:32px; width:56px; height:23px; z-index:5;
+    background:linear-gradient(180deg,#fffbe0,#ffd54f); border:3px solid #8a6d1f; border-bottom-width:2px;
+    border-radius:50% 50% 46% 46% / 75% 75% 38% 38%; }
+  .g-head { position:absolute; top:14px; left:36px; width:48px; height:48px; background:linear-gradient(180deg,#ffd9ae,#f2bd8d);
+    border:2px solid #6b4f35; border-radius:50%; z-index:3; }
   .g-eye { position:absolute; top:21px; width:7px; height:11px; background:#111; border-radius:50%; }
   .g-eye.l { left:11px; } .g-eye.r { left:30px; }
   .g-blush { position:absolute; top:31px; width:11px; height:6px; background:#ff9eb5; border-radius:50%; opacity:.85; }
   .g-blush.l { left:4px; } .g-blush.r { left:33px; }
   .g-lips { position:absolute; top:36px; left:17px; width:14px; height:7px; background:#ff2e7e; border:1px solid #c2185b; border-radius:50%; }
   .g-neck { position:absolute; top:60px; left:54px; width:12px; height:12px; background:#f7cfa5; z-index:1; }
-  .g-torso { position:absolute; top:70px; left:40px; width:40px; height:34px; background:#f7cfa5;
-    border:3px solid #111; border-radius:14px 14px 8px 8px; z-index:2; overflow:hidden; }
+  .g-torso { position:absolute; top:70px; left:40px; width:40px; height:34px; background:linear-gradient(180deg,#ffd9ae,#f2bd8d);
+    border:2px solid #6b4f35; border-radius:14px 14px 8px 8px; z-index:2; overflow:hidden; }
   .g-bikini-top { position:absolute; top:5px; left:0; width:40px; height:16px; }
   .g-bikini-top:before,.g-bikini-top:after { content:""; position:absolute; top:0; width:17px; height:15px;
     background:#ff2e7e; border:2px solid #c2185b; border-radius:50%; }
   .g-bikini-top:before { left:1px; } .g-bikini-top:after { right:1px; }
   .g-bottom { position:absolute; top:102px; left:35px; width:50px; height:21px; background:#ff2e7e;
     border:3px solid #111; border-radius:6px 6px 16px 16px; z-index:2; }
-  .g-arm { position:absolute; top:74px; width:11px; height:48px; background:#f7cfa5; border:3px solid #111;
+  .g-arm { position:absolute; top:74px; width:11px; height:48px; background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #6b4f35;
     border-radius:8px; z-index:1; transform-origin:50% 6px; }
   .g-arm.left { left:25px; transform:rotate(16deg); }
   .g-arm.right { right:25px; transform:rotate(-16deg); }
-  .g-leg { position:absolute; top:121px; width:13px; height:64px; background:#f7cfa5; border:3px solid #111;
+  .g-leg { position:absolute; top:121px; width:13px; height:64px; background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #6b4f35;
     border-radius:8px; transform-origin:50% 5px; }
   .g-leg.left { left:43px; } .g-leg.right { right:43px; }
   .g-leg:after { content:""; position:absolute; bottom:-8px; left:-5px; width:22px; height:9px;
     background:#ff2e7e; border:2px solid #111; border-radius:7px; }
   /* runway strut */
   #lilTimmy.walking #lilGuy { animation: runwaySway .52s ease-in-out infinite; }
-  @keyframes runwaySway { 0%,100%{ transform:rotate(-2.4deg) translateY(0);} 50%{ transform:rotate(2.4deg) translateY(-3px);} }
+  @keyframes runwaySway { 0%,100%{ transform:rotate(-2deg) translateY(0);} 25%{ transform:rotate(0deg) translateY(-4px);} 50%{ transform:rotate(2deg) translateY(0);} 75%{ transform:rotate(0deg) translateY(-4px);} }
   #lilTimmy.walking .g-leg.left { animation: lilStep .26s ease-in-out infinite alternate; }
   #lilTimmy.walking .g-leg.right { animation: lilStep .26s ease-in-out infinite alternate-reverse; }
   #lilTimmy.walking .g-arm.left { animation: lilSwing .26s ease-in-out infinite alternate-reverse; }
@@ -140,8 +143,12 @@
   /* lounging on her bed */
   #lilTimmy.moonwalk #lilGuy { transform: rotate(-90deg) translateY(-4px); transform-origin: 58% 82%; }
   .heartPop { position:absolute; font-size:24px; z-index:57; pointer-events:none; }
+  #lilTimmy.moonwalk .g-arm.right { transform:rotate(-150deg); }
+  #lilTimmy.lay1 .g-leg.left { transform:rotate(5deg); } #lilTimmy.lay1 .g-leg.right { transform:rotate(-5deg); }
+  #lilTimmy.lay2 .g-leg.left { transform:rotate(42deg); } #lilTimmy.lay2 .g-leg.right { transform:rotate(-42deg); }
+  #lilTimmy.lay3 .g-leg.left { transform:rotate(60deg); } #lilTimmy.lay3 .g-leg.right { transform:rotate(3deg); }
   /* her couch (left) and bed (very right corner) */
-  #couchProp { position:absolute; left:330px; bottom:50px; width:250px; height:88px; z-index:3; }
+  #couchProp { position:absolute; left:24px; bottom:212px; width:250px; height:88px; z-index:3; }
   #couchProp .c-back { position:absolute; top:0; left:12px; width:226px; height:46px;
     background:linear-gradient(180deg,#ff7ba9,#e91e63); border:3px solid #111; border-radius:18px; }
   #couchProp .c-seat { position:absolute; bottom:16px; left:0; width:250px; height:30px;
@@ -184,7 +191,7 @@
 
   /* prize wheel */
   #wheelWrap { position:absolute; top:220px; left:660px; width:600px; text-align:center; display:none; z-index:58; }
-  #wheelWrap .cap { display:inline-block; background:#050505; border:2px solid #d4af37; border-radius:999px;
+  #wheelWrap .cap { display:inline-block; color:#ffe600; -webkit-text-fill-color:#ffe600; background:#050505; border:2px solid #d4af37; border-radius:999px;
     padding:8px 26px; font-size:22px; font-weight:900; letter-spacing:1px; margin-bottom:10px; }
   #wheelDisc { width:560px; height:560px; margin:0 auto; transition: transform 5.2s cubic-bezier(.12,.8,.08,1); }
   #wheelPointer { width:0; height:0; margin:0 auto -18px auto; position:relative; z-index:5;
@@ -253,7 +260,7 @@
     <div id="lilFlip"><div id="lilGuy">
       <div class="g-hair"></div>
       <div class="g-neck"></div>
-      <div class="g-head"><div class="g-eye l"></div><div class="g-eye r"></div><div class="g-blush l"></div><div class="g-blush r"></div><div class="g-lips"></div></div>
+      <div class="g-head"><div class="g-eye l"></div><div class="g-eye r"></div><div class="g-blush l"></div><div class="g-blush r"></div><div class="g-lips"></div></div><div class="g-bangs"></div>
       <div class="g-arm left"></div><div class="g-arm right"></div>
       <div class="g-torso"><div class="g-bikini-top"></div></div>
       <div class="g-bottom"></div>
@@ -476,6 +483,7 @@
 
   /* ===== LIL TIMMY brain — patrol, jokes, tip dances, wheel pointing ===== */
   var lilEl = $("lilTimmy"), lilBubbleEl = $("lilBubble"), lilFlipEl = $("lilFlip");
+  var lilPoseTimers = [];
   var lilX = 120, lilDir = 1, lilState = "walk", lilStateUntil = 0, lilPauseUntil = 0, lilBubbleTimer = null;
   var LIL_LINES = ["Strut, spin, tip. That's the show, boys.",
     "Tip 50 and Timmy's shirt comes off. You're welcome.",
@@ -494,7 +502,7 @@
   }
   function lilSetState(state, ms){
     lilState = state; lilStateUntil = Date.now() + (ms || 3000);
-    lilEl.classList.remove("walking","dancing","wild","pointing","moonwalk");
+    lilEl.classList.remove("walking","dancing","wild","pointing","moonwalk","lay1","lay2","lay3"); lilPoseTimers.forEach(function(t){ clearTimeout(t); }); lilPoseTimers = [];
     if (state === "walk") lilEl.classList.add("walking");
     if (state === "dance") lilEl.classList.add("dancing");
     if (state === "wild") lilEl.classList.add("wild");
@@ -526,7 +534,7 @@
   }
   function lilPoint(user){ lilSetState("point", 5600); lilSayMsg((user || "Fan") + " spun the wheel! Eyes up!", 5600); }
   function lilCelebrate(result){ lilSetState("dance", 4600); lilSayMsg("Wheel says: " + result + "! Let's see it, Timmy!", 4600); }
-  function lilJoke(){ if (Math.random() < 0.5){ lilX = 1620; lilDir = -1; lilSetState("moonwalk", 6500); lilSayMsg("Mmm... wake me with a tip, handsome.", 6500); } else { lilSetState("dance", 4000); lilSayMsg(pick(LIL_JOKES), 4000); } }
+  function lilJoke(){ if (Math.random() < 0.55){ lilX = 1620; lilDir = -1; lilSetState("moonwalk", 9500); lilEl.classList.add("lay1"); lilSayMsg("Mmm... wake me with a tip, handsome.", 9500); lilPoseTimers.push(setTimeout(function(){ lilEl.classList.remove("lay1"); lilEl.classList.add("lay2"); }, 3200)); lilPoseTimers.push(setTimeout(function(){ lilEl.classList.remove("lay2"); lilEl.classList.add("lay3"); lilSayMsg("Like what you see? Tips make Barbie happy.", 3300); }, 6400)); } else { lilSetState("dance", 4000); lilSayMsg(pick(LIL_JOKES), 4000); } }
   setInterval(function(){
     var now = Date.now();
     if (now < lilStateUntil) {
@@ -541,7 +549,7 @@
     if (lilX > 1690) { lilX = 1690; lilDir = -1; }
     if (lilX < 30) { lilX = 30; lilDir = 1; }
     lilEl.style.left = lilX + "px";
-    lilFlipEl.style.transform = "scaleX(" + lilDir + ")";
+    lilFlipEl.style.transform = "scale(" + (lilDir * 1.28) + ", 1.28)";
   }, 30);
   setInterval(function(){ if (Date.now() > lilStateUntil) lilSayMsg(pick(LIL_LINES), 7000); }, 20000);
 
