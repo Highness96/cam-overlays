@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v12 — Lil Timmy</title>
+<title>Big Timmy — Pro Overlay v13 — Fire & Electric</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -11,15 +11,15 @@
     overflow:hidden; font-family: Arial, Helvetica, sans-serif; color:#fff; }
   .panel { background:#050505; border:2px solid #d4af37; border-radius:16px;
     box-shadow: 0 6px 24px rgba(0,0,0,.85); }
-  .goldtext { background: linear-gradient(90deg,#ff2ea6,#ffb300,#ffe600,#00e676,#00e5ff,#7c4dff);
+  .goldtext { background: linear-gradient(90deg,#fff3c4,#ffd54f,#ffb300,#ff6d00,#ff3d00);
     -webkit-background-clip:text; background-clip:text; color:transparent; }
   .head { font-size:17px; font-weight:900; letter-spacing:2px; }
 
   #frameTL,#frameTR,#frameBL,#frameBR { position:absolute; width:54px; height:54px; border:0 solid #d4af37; z-index:3; }
-  #frameTL { top:8px; left:8px; border-top-width:4px; border-left-width:4px; border-top-left-radius:14px; border-color:#ff2ea6; }
+  #frameTL { top:8px; left:8px; border-top-width:4px; border-left-width:4px; border-top-left-radius:14px; border-color:#ff6d00; }
   #frameTR { top:8px; right:8px; border-top-width:4px; border-right-width:4px; border-top-right-radius:14px; border-color:#00e5ff; }
   #frameBL { bottom:8px; left:8px; border-bottom-width:4px; border-left-width:4px; border-bottom-left-radius:14px; border-color:#a6ff00; }
-  #frameBR { bottom:8px; right:8px; border-bottom-width:4px; border-right-width:4px; border-bottom-right-radius:14px; border-color:#7c4dff; }
+  #frameBR { bottom:8px; right:8px; border-bottom-width:4px; border-right-width:4px; border-bottom-right-radius:14px; border-color:#2979ff; }
 
   #live { position:absolute; top:20px; left:24px; background:#c40000; color:#fff; font-weight:900;
     font-size:17px; letter-spacing:2px; padding:7px 16px; border-radius:999px; animation:pulse 1.6s infinite; z-index:5; }
@@ -32,13 +32,13 @@
   #goal .track { width:620px; height:16px; background:#2a2a2a; border:1px solid #d4af37; border-radius:999px;
     overflow:hidden; margin:10px auto 0 auto; }
   #goalFill { height:100%; width:0%; border-radius:999px;
-    background: linear-gradient(90deg,#ff2ea6,#ffb300,#ffe600,#00e676,#00e5ff,#7c4dff,#ff2ea6); background-size:200% 100%;
+    background: linear-gradient(90deg,#ff3d00,#ff6d00,#ffb300,#ffe600,#ffb300,#ff6d00,#ff3d00); background-size:200% 100%;
     animation: shine 2.2s linear infinite; transition: width .8s ease; }
   @keyframes shine { from{ background-position:0 0;} to{ background-position:200% 0;} }
 
   #timer { position:absolute; top:16px; right:28px; font-size:62px; font-weight:900; letter-spacing:2px; z-index:5; color:#00e5ff; -webkit-text-fill-color:#00e5ff; text-shadow:0 0 18px rgba(0,229,255,.65); }
 
-  #menu { position:absolute; top:200px; left:24px; width:262px; padding:16px 18px; z-index:5; border-color:#ff2ea6; box-shadow:0 0 22px rgba(255,46,166,.45); }
+  #menu { position:absolute; top:200px; left:24px; width:262px; padding:16px 18px; z-index:5; border-color:#ff6d00; box-shadow:0 0 22px rgba(255,109,0,.45); }
   #menu .item { font-size:19px; font-weight:700; padding:7px 0; border-bottom:1px solid #2c2c2c; }
   #menu .item:last-child { border-bottom:none; }
   #menu .item b { float:right; }
@@ -55,7 +55,7 @@
   #hypeFill { height:100%; width:0%; background:linear-gradient(90deg,#a6ff00,#00e676,#00e5ff); transition:width .6s ease; }
 
   /* ===== THE SPINNING STAND — gift-shop / glasses-rack carousel ===== */
-  #stand { position:absolute; left:790px; bottom:158px; width:340px; height:330px; z-index:4; text-align:center; }
+  #stand { position:absolute; left:auto; right:190px; bottom:158px; width:340px; height:330px; z-index:4; text-align:center; }
   #stand .cap { display:inline-block; background:#050505; border:2px solid #00e5ff; box-shadow:0 0 18px rgba(0,229,255,.5); border-radius:999px;
     padding:7px 22px; font-size:18px; font-weight:900; letter-spacing:1px; position:relative; z-index:6; }
   #standScene { width:340px; height:230px; perspective:1250px; margin-top:6px; }
@@ -68,13 +68,13 @@
   .card .ic { font-size:40px; margin-top:18px; }
   .card .nm { font-size:19px; font-weight:900; margin-top:10px; letter-spacing:1px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
   .card .pr { font-size:21px; font-weight:900; margin-top:8px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
-  #standPole { width:10px; height:26px; background:linear-gradient(180deg,#00e5ff,#ff2ea6); margin:-6px auto 0 auto; }
-  #standBase { width:210px; height:34px; background:#050505; border:2px solid #ff2ea6; border-radius:50%;
+  #standPole { width:10px; height:26px; background:linear-gradient(180deg,#00e5ff,#ffb300); margin:-6px auto 0 auto; }
+  #standBase { width:210px; height:34px; background:#050505; border:2px solid #ff6d00; border-radius:50%;
     margin:0 auto; }
 
 
   /* AI co-host speech bar */
-  #cohost { position:absolute; bottom:56px; left:460px; width:1000px; padding:12px 18px; z-index:45; border-color:#7c4dff; box-shadow:0 0 22px rgba(124,77,255,.5);
+  #cohost { position:absolute; bottom:56px; left:460px; width:1000px; padding:12px 18px; z-index:45; border-color:#2979ff; box-shadow:0 0 22px rgba(41,121,255,.5);
     display:flex; align-items:center; }
   #coFace { width:58px; height:58px; border-radius:50%; background:#000; border:2px solid #f5d76e;
     font-size:32px; text-align:center; line-height:58px; flex:none; animation:pulse 2.4s infinite; }
@@ -94,14 +94,14 @@
   #lilGuy { position:absolute; bottom:0; left:0; width:120px; height:170px; transform-origin:50% 100%; }
   .lil-head { position:absolute; top:22px; left:32px; width:56px; height:52px; background:#f2c184;
     border:3px solid #111; border-radius:50%; z-index:3; }
-  .lil-cap { position:absolute; top:8px; left:28px; width:64px; height:26px; background:linear-gradient(90deg,#ffb300,#ff2ea6);
+  .lil-cap { position:absolute; top:8px; left:28px; width:64px; height:26px; background:linear-gradient(90deg,#ffb300,#ff6d00);
     border:3px solid #111; border-radius:26px 26px 6px 6px; z-index:4; }
   .lil-cap:after { content:""; position:absolute; right:-22px; top:12px; width:26px; height:8px; background:#ffb300; border:3px solid #111; border-radius:8px; }
   .lil-shades { position:absolute; top:20px; left:7px; width:42px; height:13px; background:#111; border-radius:8px; }
   .lil-shades:before,.lil-shades:after { content:""; position:absolute; top:1px; width:16px; height:11px; background:#00e5ff; border-radius:5px; }
   .lil-shades:before { left:3px; } .lil-shades:after { right:3px; }
   .lil-grin { position:absolute; top:38px; left:16px; width:24px; height:10px; border-bottom:4px solid #111; border-radius:0 0 20px 20px; }
-  .lil-torso { position:absolute; top:76px; left:34px; width:52px; height:48px; background:linear-gradient(160deg,#ff2ea6,#7c4dff);
+  .lil-torso { position:absolute; top:76px; left:34px; width:52px; height:48px; background:linear-gradient(160deg,#2979ff,#00e5ff);
     border:3px solid #111; border-radius:12px; color:#fff; font-size:18px; font-weight:900; text-align:center; line-height:48px; z-index:2; }
   .lil-arm { position:absolute; top:82px; width:14px; height:44px; background:#f2c184; border:3px solid #111; border-radius:10px; z-index:1; transform-origin:50% 6px; }
   .lil-arm.left { left:20px; transform:rotate(18deg); }
@@ -128,7 +128,7 @@
     12%{ opacity:1;} 88%{ opacity:1;} to{ transform: translateY(-240px) rotate(300deg); opacity:0;} }
 
   #alert { position:absolute; top:380px; left:460px; width:1000px; padding:30px 0 34px 0; text-align:center;
-    display:none; border-radius:22px; border:3px solid #ff2ea6; box-shadow:0 0 34px rgba(255,46,166,.6); z-index:50; }
+    display:none; border-radius:22px; border:3px solid #ff6d00; box-shadow:0 0 34px rgba(255,109,0,.6); z-index:50; }
   #alert .big { font-size:58px; font-weight:900; }
   #alert .sub { font-size:28px; font-weight:800; margin-top:8px; color:#ffe98a; }
   .alertIn { animation: alertIn .45s ease both; }
@@ -155,7 +155,7 @@
   .wheelIn { animation: alertIn .4s ease both; }
 
   #ticker { position:absolute; left:0; bottom:0; width:1920px; height:44px; background:#050505;
-    border-top:3px solid #ff2ea6; overflow:hidden; z-index:5; }
+    border-top:3px solid #00e5ff; overflow:hidden; z-index:5; }
   #tickerTrack { white-space:nowrap; font-size:21px; font-weight:800; line-height:44px;
     padding-left:100%; animation: scroll 26s linear infinite; }
   #tickerTrack b { color:#f5d76e; }
@@ -239,7 +239,7 @@
   var GOAL_TARGET = 500;
   var goalCurrent = 0, hype = 0, topAmt = 0, feedItems = [], alertTimer = null, bannerTimer = null;
   var TICKER = ["Welcome to Big Timmy's room","Tip 10 for a shoutout","Tip 25 for a song request","Spin the wheel — 45 tk","Tip 50 for a flash","Tip 100 for a Goal Boost","Be kind, tip big, stay a while"];
-  var COLORS = ["#ff2ea6","#00e5ff","#a6ff00","#ffb300","#7c4dff","#ffffff","#ffe600"];
+  var COLORS = ["#00e5ff","#00e676","#ffb300","#ff6d00","#ff5252","#ffffff","#ffe600"];
   function $(id){ return document.getElementById(id); }
   function snd(name){ try { var a = new Audio("audio/" + name); a.volume = 0.9; a.play(); } catch(e){} }
 
@@ -255,7 +255,7 @@
     PRIZES.forEach(function(p, i){
       var d = document.createElement("div"); d.className = "card";
       d.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)";
-      var GRADS = ['linear-gradient(160deg,#ff2ea6,#7c4dff)','linear-gradient(160deg,#00b0ff,#00e5ff)','linear-gradient(160deg,#00c853,#a6ff00)','linear-gradient(160deg,#ff6d00,#ffb300)','linear-gradient(160deg,#d500f9,#ff2ea6)','linear-gradient(160deg,#ff1744,#ff6d00)','linear-gradient(160deg,#00bfa5,#00e5ff)','linear-gradient(160deg,#651fff,#00b0ff)','linear-gradient(160deg,#c51162,#ff9100)','linear-gradient(160deg,#33691e,#a6ff00)'];
+      var GRADS = ['linear-gradient(160deg,#2979ff,#00e5ff)','linear-gradient(160deg,#00c853,#a6ff00)','linear-gradient(160deg,#ff6d00,#ffb300)','linear-gradient(160deg,#ff1744,#ff6d00)','linear-gradient(160deg,#00bfa5,#00e5ff)','linear-gradient(160deg,#1565c0,#00b0ff)','linear-gradient(160deg,#33691e,#00c853)','linear-gradient(160deg,#e65100,#ffb300)','linear-gradient(160deg,#00897b,#00e676)','linear-gradient(160deg,#b71c1c,#ff5252)'];
       d.style.background = GRADS[i % GRADS.length]; d.style.borderColor = '#ffffff';
       d.innerHTML = '<div class="ic">' + p[0] + '</div><div class="nm">' + p[1] + '</div><div class="pr">' + p[2] + '</div>';
       car.appendChild(d);
@@ -348,7 +348,7 @@
   (function buildWheel(){
     var svg = $("wheelDisc"), NS = "http://www.w3.org/2000/svg";
     var cx = 280, cy = 280, r = 262;
-    var cols = ["#ff2ea6","#00b0ff","#00c853","#ffb300","#7c4dff","#ff5252","#00bfa5","#d500f9","#ff6d00","#33691e"];
+    var cols = ["#2979ff","#00c853","#ffb300","#ff5252","#00bfa5","#ff6d00","#1565c0","#a6ff00","#00897b","#b71c1c"];
     for (var i = 0; i < WHEEL.length; i++){
       var a0 = (i * 36 - 90) * Math.PI / 180, a1 = ((i + 1) * 36 - 90) * Math.PI / 180;
       var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
@@ -361,7 +361,7 @@
       var tx = cx + (r * 0.62) * Math.cos(am), ty = cy + (r * 0.62) * Math.sin(am);
       var text = document.createElementNS(NS, "text");
       text.setAttribute("x", tx); text.setAttribute("y", ty);
-      text.setAttribute("fill", "#ffffff");
+      text.setAttribute("fill", (cols[i] === "#a6ff00" || cols[i] === "#ffb300") ? "#111111" : "#ffffff");
       text.setAttribute("font-size", "21"); text.setAttribute("font-weight", "900");
       text.setAttribute("text-anchor", "middle"); text.setAttribute("dominant-baseline", "middle");
       text.setAttribute("transform", "rotate(" + (i * 36 + 18) + " " + tx + " " + ty + ")");
