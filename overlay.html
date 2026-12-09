@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v86 — Stand clears the couch</title>
+<title>Big Timmy — Pro Overlay v87 — Movie-smooth movement</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -126,7 +126,8 @@
 
 
   /* ===== BARBIE — runway girl (built-in co-host brain) ===== */
-  #lilTimmy { position:absolute; bottom:52px; left:120px; width:120px; height:286px; z-index:46; pointer-events:none; }
+    #lilTimmy { transition:left .034s linear, bottom .25s ease; }
+  #lilTimmyX { position:absolute; bottom:52px; left:120px; width:120px; height:286px; z-index:46; pointer-events:none; }
   #lilTimmy.moonwalk { bottom:104px; }
   #lilBubble { position:absolute; bottom:266px; left:-58px; width:236px; background:#050505; color:#fff;
     border:3px solid #ff5c8a; border-radius:16px; box-shadow:0 0 20px rgba(255,92,138,.55);
@@ -537,7 +538,7 @@
   .catchPop { position:absolute; font-size:20px; z-index:57; pointer-events:none; }
 
   /* ===== v39: lap dances, real floor shadows, club lights ===== */
-  .xgirl, .xman { transition: bottom .25s ease; }
+  .xgirl, .xman { transition: left .034s linear, bottom .25s ease; }
   .charShadow { position:absolute; bottom:40px; width:112px; height:18px; border-radius:50%; z-index:41; pointer-events:none;
     background:radial-gradient(ellipse at center, rgba(0,0,0,.75), rgba(0,0,0,0) 70%); }
   #clubLights { position:absolute; left:0; bottom:300px; width:1920px; height:14px; z-index:1; pointer-events:none; opacity:.85;
