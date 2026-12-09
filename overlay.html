@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v41 — Wrap couches, two poles</title>
+<title>Big Timmy — Pro Overlay v42 — Stand fixed</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -55,14 +55,14 @@
   #hypeFill { height:100%; width:0%; background:linear-gradient(90deg,#a6ff00,#00e676,#00e5ff); transition:width .6s ease; }
 
   /* ===== THE SPINNING STAND — gift-shop / glasses-rack carousel ===== */
-  #stand { position:absolute; left:auto; right:110px; bottom:96px; width:340px; height:330px; z-index:4; text-align:center; }
+  #stand { position:absolute; left:auto; right:110px; bottom:100px; width:340px; height:284px; z-index:4; text-align:center; }
   #stand .cap { display:inline-block; color:#ffe600; -webkit-text-fill-color:#ffe600; background:#050505; border:2px solid #00e5ff; box-shadow:0 0 18px rgba(0,229,255,.5); border-radius:999px;
     padding:7px 22px; font-size:18px; font-weight:900; letter-spacing:1px; position:relative; z-index:6; }
   #standScene { width:340px; height:230px; perspective:1600px; margin-top:6px; }
   #carousel { width:100%; height:100%; position:relative; transform-style:preserve-3d;
     animation: spinStand 22s linear infinite; }
   @keyframes spinStand { from{ transform: rotateY(0deg);} to{ transform: rotateY(360deg);} }
-  .card { position:absolute; left:104px; top:22px; width:132px; height:168px; background:#050505;
+  .card { position:absolute; left:111px; top:26px; width:118px; height:160px; background:#050505;
     border:2px solid #d4af37; border-radius:14px; backface-visibility:hidden; text-align:center;
     box-shadow: 0 4px 18px rgba(0,0,0,.8); }
   .card .ic { font-size:40px; margin-top:18px; }
@@ -70,7 +70,7 @@
   .card .pr { font-size:21px; font-weight:900; margin-top:8px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
   #stand:after { content:""; position:absolute; bottom:-10px; left:50px; width:240px; height:28px; z-index:-1;
     background:radial-gradient(ellipse at center, rgba(0,0,0,.7), rgba(0,0,0,0) 70%); border-radius:50%; }
-  #standPole { width:10px; height:26px; background:linear-gradient(180deg,#00e5ff,#ffb300); margin:-6px auto 0 auto; }
+  #standPole { width:10px; height:14px; background:linear-gradient(180deg,#00e5ff,#ffb300); margin:0 auto; }
   #standBase { width:210px; height:34px; background:#050505; border:2px solid #ff6d00; border-radius:50%;
     margin:0 auto; }
 
@@ -499,6 +499,10 @@
     background:linear-gradient(180deg,#a844c4,#7b1fa2); border:2px solid #1c0424; border-radius:6px; transform:skewX(-18deg); }
   .wrapSect .chaise .ch-front { position:absolute; bottom:0; left:0; width:112px; height:38px;
     background:linear-gradient(180deg,#4a105e,#2a0636); border:2px solid #1c0424; border-radius:8px; }
+
+  /* ===== v42: stand sits clean on its table ===== */
+  #stand:after { bottom:0; left:70px; width:200px; height:16px;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.45), rgba(0,0,0,0) 70%); }
 </style>
 </head>
 <body>
@@ -543,7 +547,7 @@
     <div class="cap goldtext">&#127873; NAUGHTY PRIZE STAND — TIP TO WIN</div>
     <div id="standScene"><div id="carousel"></div></div>
     <div id="standPole"></div>
-    <div id="standBase"></div>
+  
   </div>
 
 
@@ -599,7 +603,7 @@
     ["\uD83C\uDFC6","FLEX SHOW","75 tk"]
   ];
   (function buildStand(){
-    var car = $("carousel"), n = PRIZES.length, radius = 210;
+    var car = $("carousel"), n = PRIZES.length, radius = 195;
     PRIZES.forEach(function(p, i){
       var d = document.createElement("div"); d.className = "card";
       d.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)";
