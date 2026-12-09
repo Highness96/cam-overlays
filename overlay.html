@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v87 — Movie-smooth movement</title>
+<title>Big Timmy — Pro Overlay v89 — QA fixes: no duplicate lines, fan club ad fits TV</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -104,10 +104,10 @@
     border:2px solid #d4af37; border-radius:14px; backface-visibility:hidden; text-align:center;
     box-shadow: 0 4px 18px rgba(0,0,0,.8); }
   .card .ic { font-size:36px; margin-top:12px; }
-  .card .nm { font-size:13px; font-weight:900; margin-top:8px; letter-spacing:.5px; padding:0 6px; line-height:1.2; overflow-wrap:anywhere; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
-  .card .pr { position:absolute; bottom:8px; left:0; width:100%; font-size:16px; padding:0 4px; box-sizing:border-box; font-weight:900; margin-top:0; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  .card .nm { font-size:11px; font-weight:900; margin-top:8px; letter-spacing:0; padding:0 6px; line-height:1.2; overflow-wrap:normal; word-break:normal; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  .card .pr { position:absolute; bottom:8px; left:0; width:100%; font-size:13px; padding:0 4px; box-sizing:border-box; font-weight:900; margin-top:0; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
   .card.swap { animation:cardSwap .45s ease; } @keyframes cardSwap { 0% { filter:brightness(1); } 50% { filter:brightness(2.4); } 100% { filter:brightness(1); } }
-  .card.live .pr { font-size:13px; bottom:10px; letter-spacing:0; }
+  .card.live .pr { font-size:11px; bottom:10px; letter-spacing:0; }
   #stand:after { content:""; position:absolute; bottom:-10px; left:50px; width:240px; height:28px; z-index:-1;
     background:radial-gradient(ellipse at center, rgba(0,0,0,.7), rgba(0,0,0,0) 70%); border-radius:50%; }
   #standPole { width:10px; height:14px; background:linear-gradient(180deg,#00e5ff,#ffb300); margin:0 auto; }
@@ -645,10 +645,11 @@
   #tvAd1 .adBig { animation:pulse .9s ease-in-out infinite; }
   .adWheel { width:44px; height:44px; border-radius:50%; margin-bottom:6px; border:3px solid #ffd54a; background:conic-gradient(#ff1744 0 36deg,#ffd54a 36deg 72deg,#00e5ff 72deg 108deg,#a6ff00 108deg 144deg,#ff6d00 144deg 180deg,#e040fb 180deg 216deg,#ff1744 216deg 252deg,#ffd54a 252deg 288deg,#00e5ff 288deg 324deg,#a6ff00 324deg 360deg); animation:adSpin 2.6s linear infinite; }
   @keyframes adSpin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
-  @keyframes adScroll { from { transform:translateX(55%); } to { transform:translateX(-55%); } }
-  .adScroll { white-space:nowrap; color:#a6ff00; font-size:20px; font-weight:900; text-shadow:0 2px 6px #000; animation:adScroll 8s linear infinite; }
+  @keyframes adScroll { from { transform:translateX(10%); } to { transform:translateX(-10%); } }
+  .adScroll { white-space:nowrap; color:#a6ff00; font-size:17px; font-weight:900; text-shadow:0 2px 6px #000; animation:adScroll 8s linear infinite; }
   #clubTV.ident .tvField, #clubTV.ident .tvScore { display:none; }
   #clubTV.ident .tvLogo { top:26px; font-size:37px; }
+  #clubTV.sports .tvLogo, #clubTV.sports .tvSub { display:none; }
   #tvTip { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(180deg,#0a1f0a,#04150a); z-index:3; }
   #tvTipName { color:#ffd54a; font-size:21px; font-weight:900; letter-spacing:.5px; text-shadow:0 2px 6px #000; max-width:96%; overflow:hidden; white-space:nowrap; }
   #tvTipAmt { color:#ffffff; font-size:15px; font-weight:700; margin-top:2px; }
@@ -713,7 +714,7 @@
   <div class="longSect" style="left:1000px;width:330px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:50%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
 
   <div id="tvStand"><div class="tsPost"></div><div class="tsBase"></div><div class="tsMount"></div></div>
-  <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div class="tvAd" id="tvAd1"><div class="adBig">&#9889; BIG TIMMY ENERGY &#9889;</div><div class="adSub">FEEL THE RUSH</div></div><div class="tvAd" id="tvAd2"><div class="adWheel"></div><div class="adBig">SPIN THE NAUGHTY WHEEL</div><div class="adSub">ONLY 45 TK</div></div><div class="tvAd" id="tvAd3"><div class="adBig">&#128139; TIP 100 TK &#128139;</div><div class="adSub">STRIP TEASE - YOU KNOW YOU WANT TO</div></div><div class="tvAd" id="tvAd4"><div class="adScroll">JOIN THE FAN CLUB &#9733; 300 TK/MO &#9733; PRIVATE SHOWS &#9733;</div></div><div id="tvTip"><div id="tvTipName"></div><div id="tvTipAmt"></div><div id="tvTipWhat"></div></div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
+  <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div class="tvAd" id="tvAd1"><div class="adBig">&#9889; BIG TIMMY ENERGY &#9889;</div><div class="adSub">FEEL THE RUSH</div></div><div class="tvAd" id="tvAd2"><div class="adWheel"></div><div class="adBig">SPIN THE NAUGHTY WHEEL</div><div class="adSub">ONLY 45 TK</div></div><div class="tvAd" id="tvAd3"><div class="adBig">&#128139; TIP 100 TK &#128139;</div><div class="adSub">STRIP TEASE - YOU KNOW YOU WANT TO</div></div><div class="tvAd" id="tvAd4"><div class="adScroll">JOIN THE FAN CLUB &#9733; 300 TK/MO &#9733;</div></div><div id="tvTip"><div id="tvTipName"></div><div id="tvTipAmt"></div><div id="tvTipWhat"></div></div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
   <div id="lilTimmy" class="walking">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
     <div id="lilFlip"><div id="lilGuy">
@@ -770,7 +771,7 @@
   ];
   var standCards = [];
   (function buildStand(){
-    var car = $("carousel"), n = PRIZES.length, radius = 212;
+    var car = $("carousel"), n = PRIZES.length, radius = 185;
     PRIZES.forEach(function(p, i){
       var d = document.createElement("div"); d.className = "card"; if (p[3]){ d.id = p[3]; d.classList.add("live"); }
       d.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)"; var lk = document.createElement("div"); lk.className = "link"; lk.style.transform = "rotateY(" + ((i + 0.5) * 360 / n) + "deg) translateZ(" + radius + "px)"; car.appendChild(lk);
@@ -931,6 +932,7 @@
     ["tvAd1", "tvAd2", "tvAd3", "tvAd4"].forEach(function(id){ document.getElementById(id).style.display = "none"; });
     var tv = document.getElementById("clubTV");
     if (m === "ident") tv.classList.add("ident"); else tv.classList.remove("ident");
+    if (m === "sports") tv.classList.add("sports"); else tv.classList.remove("sports");
     if (m !== "sports" && m !== "ident") document.getElementById("tv" + m.charAt(0).toUpperCase() + m.slice(1)).style.display = "flex";
   }
   function tvCycle(){
@@ -990,7 +992,8 @@
   var lilEl = $("lilTimmy"), lilBubbleEl = $("lilBubble"), lilFlipEl = $("lilFlip");
   var lilPoseTimers = []; lilEl.style.zIndex = ""; var lilClimb = 0;
   var lilX = 120, lilDir = 1, lilState = "walk", lilStateUntil = 0, lilPauseUntil = 0, lilBubbleTimer = null;
-  var LIL_LINES = ["Strut, spin, tip. That's the show, boys.",
+  var LIL_LINES = ["Tip menu's open. Naughty Wheel is 45. Let's get hot.",
+    "Strut, spin, tip. That's the show, boys.",
     "Tip 50 and Timmy's shirt comes off. You're welcome.",
     "The Naughty Wheel fears no one. Spin it, handsome.",
     "Strip tease at 100 tk. It gets good.",
@@ -1003,7 +1006,7 @@
   function lilSayMsg(msg, ms){
     lilBubbleEl.textContent = msg;
     if (lilBubbleTimer) clearTimeout(lilBubbleTimer);
-    if (ms) lilBubbleTimer = setTimeout(function(){ lilBubbleEl.textContent = "Tip menu's open. Naughty Wheel is 45. Let's get hot."; }, ms);
+    if (ms) lilBubbleTimer = setTimeout(function(){ lilSayMsg(pick(LIL_LINES), 6000); }, ms);
   }
   function lilSetState(state, ms){
     lilState = state; lilStateUntil = Date.now() + (ms || 3000);
@@ -1111,7 +1114,7 @@
     var now = Date.now();
     if (now < lilStateUntil) {
       if (lilState === "moonwalk") { lilX -= lilDir * 2.0; }
-      if (lilState === "pole") { lilClimb += 0.028; lilX = 708 + Math.sin(lilClimb) * 56; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = Math.cos(lilClimb) < 0 ? "43" : "47"; lilEl.style.bottom = (58 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 55) + "px"; }
+      if (lilState === "pole") { lilClimb += 0.028; lilX = 708 + Math.sin(lilClimb) * 56; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = Math.cos(lilClimb) < 0 ? "43" : "47"; lilEl.style.bottom = (52 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 18) + "px"; }
     } else {
       if (lilState !== "walk") lilSetState("walk", 0);
       if (now >= lilPauseUntil) {
@@ -1123,6 +1126,7 @@
     if (lilX < 30) { lilX = 30; lilDir = 1; }
     if (lilPolePending && Math.abs(lilX - 708) < 16){ lilX = 708; lilSetState("pole", lilPolePending); lilPolePending = 0; }
     lilEl.style.left = lilX + "px";
+    lilBubbleEl.style.left = (lilX < 70 ? (8 - lilX) + "px" : "-58px");
     lilFlipEl.style.transform = "scale(" + (lilDir * 1.36) + ", 1.36)";
     var lilSh = document.getElementById("lilShadow");
     if (lilSh){ var lb = parseFloat(lilEl.style.bottom || "52") - 52; if (isNaN(lb) || lb < 0) lb = 0;
@@ -1274,7 +1278,7 @@
         g.x = (g.poleX + 50) - 55 + Math.sin(ph) * 58;
         g.dir = Math.cos(ph) >= 0 ? 1 : -1;
         g.el.style.zIndex = Math.cos(ph) < 0 ? "43" : "47";
-        g.el.style.bottom = (60 + (Math.sin(ph * 0.7) * 0.5 + 0.5) * 55) + "px";
+        g.el.style.bottom = (52 + (Math.sin(ph * 0.7) * 0.5 + 0.5) * 18) + "px";
         if (now > g.until){ if (Math.random() < 0.55){ for (var mi = 0; mi < men.length; mi++){ var mm = men[mi]; if (!mm.dead && (mm.state === "sit" || mm.state === "stand") && Math.abs(mm.x - g.x) < 700){ throwBill(mm.x + 55, g.x + 55); break; } } } g.poleX = -1; g.el.classList.remove("pole"); g.el.style.bottom = "52px"; if (!g.didDance && Math.random() < 0.5){ g.didDance = true; g.leaveAfter = true; g.state = "react"; g.until = now + 6000 + Math.random() * 3000; g.el.classList.add("dance"); } else { g.state = "walk"; g.el.classList.add("walk"); if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = ""; } } }
       }
       g.el.style.left = g.x + "px";
@@ -1387,11 +1391,29 @@
     if (Math.random() < 0.22) randomExpr(lilEl);
   }, 3600);
   var girlsChatAt = 0;
+  /* v89 dedup: a speech line currently on screen for one character is not
+     given to another character until it clears, so the same line never
+     shows in two (or three) bubbles at once. */
+  var shownLines = {};
+  function lineTaken(text, who){
+    var o = shownLines[text];
+    return !!(o && o !== who && o.bubble && o.bubble.classList.contains("show"));
+  }
+  function claimLine(who, text){
+    if (who.lineText && shownLines[who.lineText] === who) delete shownLines[who.lineText];
+    who.lineText = text; shownLines[text] = who;
+  }
+  function releaseLine(who){
+    if (who.lineText && shownLines[who.lineText] === who) delete shownLines[who.lineText];
+    who.lineText = null;
+  }
   function girlSay(g, text, ms){
     if (!g.bubble) return;
+    if (lineTaken(text, g)) return;
+    claimLine(g, text);
     g.bubble.textContent = text; g.bubble.classList.add("show");
     clearTimeout(g.bubbleT);
-    g.bubbleT = setTimeout(function(){ g.bubble.classList.remove("show"); }, ms || 3400);
+    g.bubbleT = setTimeout(function(){ g.bubble.classList.remove("show"); releaseLine(g); }, ms || 3400);
   }
   function girlReact(g, kind, user){
     if (!g || g.dead || g.state === "pole") return;
@@ -1434,9 +1456,11 @@
   ];
   function manSay(m, text, ms){
     if (!m.bubble) return;
+    if (lineTaken(text, m)) return;
+    claimLine(m, text);
     m.bubble.textContent = text; m.bubble.classList.add("show");
     clearTimeout(m.bubbleT);
-    m.bubbleT = setTimeout(function(){ m.bubble.classList.remove("show"); }, ms || 2600);
+    m.bubbleT = setTimeout(function(){ m.bubble.classList.remove("show"); releaseLine(m); }, ms || 2600);
   }
   setInterval(function(){
     if (convoBusy) return;
