@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v37 — Long sits, poles in front, money caught</title>
+<title>Big Timmy — Pro Overlay v38 — Pole shows and seated tippers</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -766,7 +766,9 @@
 
 
   /* a man throws a bill: it arcs from his hand and lands at the dancer's feet */
+  var billBusy = false;
   function throwBill(fromX, toX){
+    if (billBusy) return; billBusy = true;
     var b = document.createElement("div"); b.className = "bill";
     b.textContent = Math.random() < 0.7 ? "\uD83D\uDCB5" : "\uD83D\uDCB8";
     document.body.appendChild(b);
@@ -776,7 +778,7 @@
       b.style.left = (fromX + (toX - fromX) * tt) + "px";
       b.style.top = (830 + (748 - 830) * tt - Math.sin(tt * Math.PI) * 70) + "px";
       b.style.transform = "rotate(" + (t * 240) + "deg)";
-      if (t >= 1){ clearInterval(iv); b.remove();
+      if (t >= 1){ clearInterval(iv); billBusy = false; b.remove();
         var c = document.createElement("div"); c.className = "catchPop"; c.textContent = "\u2728";
         c.style.left = (toX - 8) + "px"; c.style.top = "736px"; document.body.appendChild(c);
         var ct = 0; var civ = setInterval(function(){ ct += 1;
@@ -939,7 +941,7 @@
       if (g.state === "walk"){
         g.x += g.dir * 2.0;
         if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + (g.sitMs || 7000); g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting"); g.el.style.bottom = "11px"; }
-        else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 9000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
+        else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 160000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); }
       } else if (g.state === "chair"){
         if (now > g.until){ g.state = "walk"; g.el.style.bottom = "52px"; g.el.classList.remove("sitting"); g.el.classList.add("walk"); if (g.chairI >= 0){ chairTaken[g.chairI] = false; g.chairI = -1; } g.dir = (g.x < 960) ? -1 : 1; }
@@ -975,6 +977,7 @@
       var fc = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
       if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[195, 575, 1135, 847][manChair]]; }
     }
+    if (manChair < 0) targets = [fromLeft ? 2060 : -260];
     var m = { el: el, bubble: el.querySelector(".mbubble"), flip: el.querySelector(".mflip"), x: fromLeft ? -150 : 1970, dir: fromLeft ? 1 : -1,
       chairI: manChair, state: "walk", target: targets[Math.floor(Math.random() * targets.length)], until: 0, tipAt: 0,
       dead: false, scale: 1.22 + Math.random() * 0.12 };
@@ -991,10 +994,10 @@
       if (m.dead) return;
       if (m.state === "walk"){
         m.x += m.dir * 2.4;
-        if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 8000; m.el.classList.add("sitting"); m.el.style.bottom = "-25px"; } else { m.state = "tip"; m.until = now + 3600; m.el.classList.add("tip"); } }
+        if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 300000 + Math.random() * 300000; m.el.classList.add("sitting"); m.el.style.bottom = "-25px"; } else { m.state = "tip"; m.until = now + 3600; m.el.classList.add("tip"); } }
         if (m.x < -220 || m.x > 2020){ m.dead = true; m.el.remove(); }
       } else if (m.state === "sit"){
-        if (now > m.tipAt){ m.tipAt = now + 900; var dx = [160, 434, 700, 900][Math.floor(Math.random() * 4)]; throwBill(m.x + 55, dx + (Math.random() * 60 - 30)); }
+        if (now > m.tipAt){ m.tipAt = now + 10000; var pd = null, gi; for (gi = 0; gi < girls.length; gi++){ if (!girls[gi].dead && girls[gi].state === "pole"){ pd = girls[gi].x + 60; break; } } if (pd === null && lilState === "pole") pd = lilX + 60; if (pd !== null) throwBill(m.x + 55, pd); }
         if (now > m.until){ if (m.chairI >= 0){ chairTaken[m.chairI] = false; m.chairI = -1; } m.state = "walk"; m.el.style.bottom = "52px"; m.el.classList.remove("sitting"); m.el.classList.add("walk"); m.dir = (m.x < 960) ? -1 : 1; m.target = (m.dir < 0) ? -260 : 2060; }
       } else if (m.state === "tip"){
         if (now > m.tipAt){ m.tipAt = now + 450; throwBill(m.x + 55, m.target + (Math.random() * 60 - 30)); throwBill(m.x + 55, m.target + (Math.random() * 60 - 30)); }
