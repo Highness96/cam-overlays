@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v34 — 3D club</title>
+<title>Big Timmy — Pro Overlay v35 — Sitting properly</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -424,6 +424,15 @@
   #menu,#board,#hype,#goal,#cohost,#alertBox { box-shadow:0 14px 30px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -10px 18px rgba(0,0,0,.35); }
   #standCap { box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.2); }
   .clubChair,#sectional,#pit { filter:drop-shadow(0 10px 10px rgba(0,0,0,.5)); }
+
+  /* ===== v35: real sitting — hips on the seat, legs bent, feet on the floor ===== */
+  .xgirl.sitting .xguy { animation: sitSway 1.6s ease-in-out infinite alternate; }
+  .xgirl.sitting .g-leg.left { transform:rotate(12deg) scaleY(.5); }
+  .xgirl.sitting .g-leg.right { transform:rotate(-12deg) scaleY(.5); }
+  .xgirl.sitting .g-arm.left { transform:rotate(14deg); }
+  .xgirl.sitting .g-arm.right { transform:rotate(-14deg); }
+  .xman.sitting .mlegs { height:78px; transform:scaleY(.45); transform-origin:50% 0; }
+  @keyframes sitSway { from { transform:rotate(-1.6deg); } to { transform:rotate(1.6deg); } }
 </style>
 </head>
 <body>
@@ -916,11 +925,11 @@
       if (g.dead) return;
       if (g.state === "walk"){
         g.x += g.dir * 2.0;
-        if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + 7000; g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("dance"); g.el.style.bottom = "92px"; }
+        if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + 7000; g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting"); g.el.style.bottom = "11px"; }
         else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 9000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); }
       } else if (g.state === "chair"){
-        if (now > g.until){ g.state = "walk"; g.el.style.bottom = "52px"; g.el.classList.remove("dance"); g.el.classList.add("walk"); if (g.chairI >= 0){ chairTaken[g.chairI] = false; g.chairI = -1; } g.dir = (g.x < 960) ? -1 : 1; }
+        if (now > g.until){ g.state = "walk"; g.el.style.bottom = "52px"; g.el.classList.remove("sitting"); g.el.classList.add("walk"); if (g.chairI >= 0){ chairTaken[g.chairI] = false; g.chairI = -1; } g.dir = (g.x < 960) ? -1 : 1; }
       } else if (g.state === "react"){
         if (now > g.until){ g.state = "walk"; g.el.classList.remove("pose", "dance"); g.el.classList.add("walk"); }
       } else if (g.state === "pole"){
@@ -969,11 +978,11 @@
       if (m.dead) return;
       if (m.state === "walk"){
         m.x += m.dir * 2.4;
-        if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 8000; m.el.classList.add("sitting"); } else { m.state = "tip"; m.until = now + 3600; m.el.classList.add("tip"); } }
+        if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 8000; m.el.classList.add("sitting"); m.el.style.bottom = "-25px"; } else { m.state = "tip"; m.until = now + 3600; m.el.classList.add("tip"); } }
         if (m.x < -220 || m.x > 2020){ m.dead = true; m.el.remove(); }
       } else if (m.state === "sit"){
         if (now > m.tipAt){ m.tipAt = now + 900; var dx = [160, 434, 700, 900][Math.floor(Math.random() * 4)]; throwBill(m.x + 55, dx + (Math.random() * 60 - 30)); }
-        if (now > m.until){ if (m.chairI >= 0){ chairTaken[m.chairI] = false; m.chairI = -1; } m.state = "walk"; m.el.classList.remove("sitting"); m.el.classList.add("walk"); m.dir = (m.x < 960) ? -1 : 1; m.target = (m.dir < 0) ? -260 : 2060; }
+        if (now > m.until){ if (m.chairI >= 0){ chairTaken[m.chairI] = false; m.chairI = -1; } m.state = "walk"; m.el.style.bottom = "52px"; m.el.classList.remove("sitting"); m.el.classList.add("walk"); m.dir = (m.x < 960) ? -1 : 1; m.target = (m.dir < 0) ? -260 : 2060; }
       } else if (m.state === "tip"){
         if (now > m.tipAt){ m.tipAt = now + 450; throwBill(m.x + 55, m.target + (Math.random() * 60 - 30)); throwBill(m.x + 55, m.target + (Math.random() * 60 - 30)); }
         if (now > m.until){ m.state = "walk"; m.el.classList.remove("tip"); m.el.classList.add("walk"); m.dir = (m.x < 960) ? -1 : 1; m.target = (m.dir < 0) ? -260 : 2060; }
