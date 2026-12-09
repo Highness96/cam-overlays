@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v28 — Mixed outfits, more girls, guys tipping</title>
+<title>Big Timmy — Pro Overlay v29 — Illustrated look</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -332,6 +332,27 @@
     padding-left:100%; animation: scroll 26s linear infinite; }
   #tickerTrack b { color:#f5d76e; }
   @keyframes scroll { from{ transform:translateX(0);} to{ transform:translateX(-100%);} }
+
+  /* ===== illustrated look — tall, slim, natural proportions like the reference ===== */
+  .g-hair { top:0; left:31px; width:58px; height:150px; border-radius:30px 30px 22px 22px; }
+  .g-bangs { top:8px; left:35px; width:50px; height:18px; }
+  .g-head { top:14px; left:42px; width:36px; height:40px; }
+  .g-eye { top:17px; width:5px; height:8px; } .g-eye.l { left:8px; } .g-eye.r { right:8px; }
+  .g-blush { top:26px; width:7px; height:4px; } .g-blush.l { left:4px; } .g-blush.r { right:4px; }
+  .g-lips { bottom:5px; left:13px; width:10px; height:5px; }
+  .g-neck { top:52px; left:55px; width:10px; height:16px; }
+  .g-torso { top:64px; left:42px; width:36px; height:42px; border-radius:10px 10px 14px 14px; }
+  .g-bust { left:1px; width:34px; }
+  .g-bust:before,.g-bust:after { width:18px; height:18px; }
+  .g-bikini-top:before,.g-bikini-top:after { width:18px; height:16px; }
+  .g-nipples { width:36px; top:16px; } .g-nipples:before { left:6px; } .g-nipples:after { left:23px; }
+  .g-arm { top:68px; width:11px; height:64px; } .g-arm.left { left:29px; } .g-arm.right { right:29px; }
+  .g-hips { top:100px; left:40px; width:40px; }
+  .g-bottom { top:100px; left:40px; width:40px; height:22px; }
+  .g-leg { top:122px; width:13px; height:66px; } .g-leg.left { left:45px; } .g-leg.right { left:62px; }
+  .g-leg:after { width:15px; }
+  #lilGuy,.xguy { filter:drop-shadow(0 6px 5px rgba(0,0,0,.35)); }
+  .xman .mflip { filter:drop-shadow(0 6px 5px rgba(0,0,0,.35)); }
 </style>
 </head>
 <body>
@@ -706,7 +727,7 @@
     if (lilX > 1690) { lilX = 1690; lilDir = -1; }
     if (lilX < 30) { lilX = 30; lilDir = 1; }
     lilEl.style.left = lilX + "px";
-    lilFlipEl.style.transform = "scale(" + (lilDir * 1.28) + ", 1.28)";
+    lilFlipEl.style.transform = "scale(" + (lilDir * 1.36) + ", 1.36)";
   }, 30);
   setInterval(function(){ if (Date.now() > lilStateUntil) lilSayMsg(pick(LIL_LINES), 7000); }, 20000);
 
