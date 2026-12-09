@@ -2,33 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay</title>
+<title>Big Timmy — Pro Overlay v8</title>
 <style>
-  /* BIG TIMMY PRO — black & gold luxury. Solid panels, gradients and shadows only.
-     No blur / backdrop-filter (OBS-safe). Middle stays clear for the cam. */
+  /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
+     spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
+     No blur / backdrop-filter (OBS-safe). */
   html, body { margin:0; padding:0; width:1920px; height:1080px; background:transparent;
     overflow:hidden; font-family: Arial, Helvetica, sans-serif; color:#fff; }
   .panel { background:#050505; border:2px solid #d4af37; border-radius:16px;
-    box-shadow: 0 6px 24px rgba(0,0,0,.85), inset 0 0 0 1px #000; }
+    box-shadow: 0 6px 24px rgba(0,0,0,.85); }
   .goldtext { background: linear-gradient(180deg,#fff3c4 0%,#f5d76e 35%,#d4af37 60%,#9a7b1e 100%);
     -webkit-background-clip:text; background-clip:text; color:transparent; }
   .head { font-size:17px; font-weight:900; letter-spacing:2px; }
 
-  /* frame accents */
-  #frameTL,#frameTR,#frameBL,#frameBR { position:absolute; width:54px; height:54px; border:0 solid #d4af37; }
+  #frameTL,#frameTR,#frameBL,#frameBR { position:absolute; width:54px; height:54px; border:0 solid #d4af37; z-index:3; }
   #frameTL { top:8px; left:8px; border-top-width:4px; border-left-width:4px; border-top-left-radius:14px; }
   #frameTR { top:8px; right:8px; border-top-width:4px; border-right-width:4px; border-top-right-radius:14px; }
   #frameBL { bottom:8px; left:8px; border-bottom-width:4px; border-left-width:4px; border-bottom-left-radius:14px; }
   #frameBR { bottom:8px; right:8px; border-bottom-width:4px; border-right-width:4px; border-bottom-right-radius:14px; }
 
   #live { position:absolute; top:20px; left:24px; background:#c40000; color:#fff; font-weight:900;
-    font-size:17px; letter-spacing:2px; padding:7px 16px; border-radius:999px; animation:pulse 1.6s infinite; }
-  @keyframes pulse { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.07);} }
-
-  #name { position:absolute; top:64px; left:24px; font-size:34px; font-weight:900; letter-spacing:1px; }
+    font-size:17px; letter-spacing:2px; padding:7px 16px; border-radius:999px; animation:pulse 1.6s infinite; z-index:5; }
+  @keyframes pulse { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.08);} }
+  #name { position:absolute; top:64px; left:24px; font-size:36px; font-weight:900; letter-spacing:1px; z-index:5; }
   #name small { display:block; font-size:14px; letter-spacing:3px; color:#f5d76e; margin-top:2px; }
 
-  #goal { position:absolute; top:20px; left:610px; width:700px; padding:14px 0 16px 0; text-align:center; border-radius:999px; }
+  #goal { position:absolute; top:20px; left:610px; width:700px; padding:14px 0 16px 0; text-align:center; border-radius:999px; z-index:5; }
   #goal .row { font-size:24px; font-weight:900; text-transform:uppercase; letter-spacing:1px; padding:0 26px; }
   #goal .track { width:620px; height:16px; background:#2a2a2a; border:1px solid #d4af37; border-radius:999px;
     overflow:hidden; margin:10px auto 0 auto; }
@@ -37,26 +36,46 @@
     animation: shine 2.2s linear infinite; transition: width .8s ease; }
   @keyframes shine { from{ background-position:0 0;} to{ background-position:200% 0;} }
 
-  #timer { position:absolute; top:16px; right:28px; font-size:62px; font-weight:900; letter-spacing:2px; }
+  #timer { position:absolute; top:16px; right:28px; font-size:62px; font-weight:900; letter-spacing:2px; z-index:5; }
 
-  #menu { position:absolute; top:210px; left:24px; width:262px; padding:16px 18px; }
+  #menu { position:absolute; top:200px; left:24px; width:262px; padding:16px 18px; z-index:5; }
   #menu .item { font-size:19px; font-weight:700; padding:7px 0; border-bottom:1px solid #2c2c2c; }
   #menu .item:last-child { border-bottom:none; }
   #menu .item b { float:right; }
   #menu .hot { color:#ffdf6b; }
 
-  #board { position:absolute; top:210px; right:24px; width:262px; padding:16px 18px; }
+  #board { position:absolute; top:200px; right:24px; width:262px; padding:16px 18px; z-index:5; }
   #board .row { padding:6px 0; border-bottom:1px solid #2c2c2c; }
   #board .row:last-child { border-bottom:none; }
   #board .lab { font-size:12px; letter-spacing:2px; color:#bbb; }
   #board .who { font-size:19px; font-weight:800; }
 
-  #hype { position:absolute; bottom:120px; left:24px; width:262px; padding:14px 18px; }
+  #hype { position:absolute; bottom:110px; left:24px; width:262px; padding:14px 18px; z-index:5; }
   #hype .track { height:12px; background:#2a2a2a; border:1px solid #d4af37; border-radius:999px; overflow:hidden; margin-top:8px; }
   #hypeFill { height:100%; width:0%; background:linear-gradient(90deg,#d4af37,#ffdf6b); transition:width .6s ease; }
 
-  #rotate { position:absolute; bottom:120px; right:24px; width:262px; padding:14px 18px; text-align:center; }
-  #rotateMsg { font-size:19px; font-weight:800; line-height:1.35; }
+  /* ===== THE SPINNING STAND — gift-shop / glasses-rack carousel ===== */
+  #stand { position:absolute; right:56px; bottom:96px; width:340px; height:330px; z-index:4; text-align:center; }
+  #stand .cap { display:inline-block; background:#050505; border:2px solid #d4af37; border-radius:999px;
+    padding:7px 22px; font-size:18px; font-weight:900; letter-spacing:1px; position:relative; z-index:6; }
+  #standScene { width:340px; height:230px; perspective:900px; margin-top:6px; }
+  #carousel { width:100%; height:100%; position:relative; transform-style:preserve-3d;
+    animation: spinStand 22s linear infinite; }
+  @keyframes spinStand { from{ transform: rotateY(0deg);} to{ transform: rotateY(360deg);} }
+  .card { position:absolute; left:95px; top:15px; width:150px; height:190px; background:#050505;
+    border:2px solid #d4af37; border-radius:14px; backface-visibility:hidden; text-align:center;
+    box-shadow: 0 4px 18px rgba(0,0,0,.8); }
+  .card .ic { font-size:44px; margin-top:22px; }
+  .card .nm { font-size:19px; font-weight:900; margin-top:10px; letter-spacing:1px; }
+  .card .pr { font-size:21px; font-weight:900; margin-top:8px; }
+  #standPole { width:10px; height:26px; background:#d4af37; margin:-6px auto 0 auto; }
+  #standBase { width:210px; height:34px; background:#050505; border:2px solid #d4af37; border-radius:50%;
+    margin:0 auto; }
+
+  /* drifting gold sparkles */
+  .spark { position:absolute; color:#f5d76e; pointer-events:none; z-index:2; animation: drift linear infinite; }
+  @keyframes drift { from{ transform: translateY(0) rotate(0deg); opacity:0;}
+    12%{ opacity:1;} 88%{ opacity:1;} to{ transform: translateY(-240px) rotate(300deg); opacity:0;} }
 
   #alert { position:absolute; top:380px; left:460px; width:1000px; padding:30px 0 34px 0; text-align:center;
     display:none; border-radius:22px; border:3px solid #f5d76e; z-index:50; }
@@ -65,7 +84,7 @@
   .alertIn { animation: alertIn .45s ease both; }
   @keyframes alertIn { from{ transform:scale(.6); opacity:0;} to{ transform:scale(1); opacity:1;} }
 
-  #bigBanner { position:absolute; top:300px; left:360px; width:1200px; padding:44px 0; text-align:center;
+  #bigBanner { position:absolute; top:290px; left:360px; width:1200px; padding:44px 0; text-align:center;
     display:none; border-radius:26px; border:3px solid #f5d76e; z-index:60; }
   #bigBanner .big { font-size:76px; font-weight:900; }
   #bigBanner .sub { font-size:32px; font-weight:800; margin-top:10px; color:#ffe98a; }
@@ -74,10 +93,10 @@
     border:10px solid #f5d76e; opacity:0; z-index:40; }
   .flashOn { animation: flashA 1.2s ease both; }
   @keyframes flashA { 0%{opacity:0;} 15%{opacity:1;} 100%{opacity:0;} }
-
+  .confetti { position:absolute; width:14px; height:20px; z-index:55; pointer-events:none; }
 
   /* prize wheel */
-  #wheelWrap { position:absolute; top:230px; left:660px; width:600px; text-align:center; display:none; z-index:58; }
+  #wheelWrap { position:absolute; top:220px; left:660px; width:600px; text-align:center; display:none; z-index:58; }
   #wheelWrap .cap { display:inline-block; background:#050505; border:2px solid #d4af37; border-radius:999px;
     padding:8px 26px; font-size:22px; font-weight:900; letter-spacing:1px; margin-bottom:10px; }
   #wheelDisc { width:560px; height:560px; margin:0 auto; transition: transform 5.2s cubic-bezier(.12,.8,.08,1); }
@@ -85,10 +104,8 @@
     border-left:20px solid transparent; border-right:20px solid transparent; border-top:34px solid #ffdf6b; }
   .wheelIn { animation: alertIn .4s ease both; }
 
-  .confetti { position:absolute; width:14px; height:20px; z-index:55; pointer-events:none; }
-
   #ticker { position:absolute; left:0; bottom:0; width:1920px; height:44px; background:#050505;
-    border-top:2px solid #d4af37; overflow:hidden; }
+    border-top:2px solid #d4af37; overflow:hidden; z-index:5; }
   #tickerTrack { white-space:nowrap; font-size:21px; font-weight:800; line-height:44px;
     padding-left:100%; animation: scroll 26s linear infinite; }
   #tickerTrack b { color:#f5d76e; }
@@ -115,7 +132,7 @@
     <div class="item">Song Request <b class="goldtext">25</b></div>
     <div class="item hot">Spin the Wheel <b>45</b></div>
     <div class="item">Flash <b class="goldtext">50</b></div>
-    <div class="item hot">Goal Boost <b>100</b></div>
+    <div class="item hot">Goal Boost <b class="goldtext">100</b></div>
   </div>
 
   <div id="board" class="panel">
@@ -131,11 +148,16 @@
     <div id="hypeText" style="font-size:14px; margin-top:6px;">Tips build the hype...</div>
   </div>
 
-  <div id="rotate" class="panel"><div id="rotateMsg">Say hi in chat &#128172;</div></div>
+  <!-- THE SPINNING STAND -->
+  <div id="stand">
+    <div class="cap goldtext">&#127873; PRIZE STAND — TIP TO WIN</div>
+    <div id="standScene"><div id="carousel"></div></div>
+    <div id="standPole"></div>
+    <div id="standBase"></div>
+  </div>
 
   <div id="alert" class="panel"><div class="big goldtext" id="alertBig">TIP!</div><div class="sub" id="alertSub"></div></div>
   <div id="bigBanner" class="panel"><div class="big goldtext" id="bannerBig">GOAL SMASHED!</div><div class="sub" id="bannerSub"></div></div>
-
 
   <div id="wheelWrap">
     <div class="cap goldtext" id="wheelCap">TIP 45 — SPIN THE WHEEL!</div>
@@ -146,14 +168,42 @@
   <div id="ticker"><div id="tickerTrack"></div></div>
 
 <script>
-  var GOAL_TARGET = 500, RUSH_AT = 250;
+  var GOAL_TARGET = 500;
   var goalCurrent = 0, hype = 0, topAmt = 0, feedItems = [], alertTimer = null, bannerTimer = null;
   var TICKER = ["Welcome to Big Timmy's room","Tip 10 for a shoutout","Tip 25 for a song request","Spin the wheel — 45 tk","Tip 50 for a flash","Tip 100 for a Goal Boost","Be kind, tip big, stay a while"];
-  var ROTATE = ["Say hi in chat \uD83D\uDCAC","Tip from the menu \uD83D\uDCB0","Spin the wheel — 45 tk \uD83C\uDFA1","Follow for more shows \u2B50","Big tips get big reactions \uD83D\uDD25","You could be Top Tipper \uD83C\uDFC6"];
   var COLORS = ["#f5d76e","#d4af37","#ffffff","#ffe98a","#ffb347"];
-
-  function snd(name){ try { var a = new Audio("audio/" + name); a.volume = 0.9; a.play(); } catch(e){} }
   function $(id){ return document.getElementById(id); }
+  function snd(name){ try { var a = new Audio("audio/" + name); a.volume = 0.9; a.play(); } catch(e){} }
+
+  /* build the spinning stand cards */
+  var PRIZES = [
+    ["\uD83D\uDCE3","SHOUTOUT","10 tk"],["\uD83C\uDFB5","SONG","25 tk"],["\uD83C\uDFA1","WHEEL","45 tk"],
+    ["\u26A1","FLASH","50 tk"],["\uD83D\uDE80","BOOST","100 tk"],["\uD83C\uDFAD","CUSTOM","Fan pick"],
+    ["\u2753","TRUTH/DARE","66 tk"],["\uD83D\uDC83","DANCE","75 tk"],["\uD83C\uDF81","MYSTERY","???"],
+    ["\uD83C\uDFC6","TOP FAN","Glory"]
+  ];
+  (function buildStand(){
+    var car = $("carousel"), n = PRIZES.length, radius = 300;
+    PRIZES.forEach(function(p, i){
+      var d = document.createElement("div"); d.className = "card";
+      d.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)";
+      d.innerHTML = '<div class="ic">' + p[0] + '</div><div class="nm goldtext">' + p[1] + '</div><div class="pr">' + p[2] + '</div>';
+      car.appendChild(d);
+    });
+  })();
+
+  /* drifting sparkles */
+  (function sparkles(){
+    for (var i = 0; i < 14; i++){
+      var s = document.createElement("div"); s.className = "spark"; s.textContent = "\u2726";
+      s.style.left = (120 + Math.random() * 1680) + "px";
+      s.style.top = (700 + Math.random() * 300) + "px";
+      s.style.fontSize = (12 + Math.random() * 16) + "px";
+      s.style.animationDuration = (5 + Math.random() * 6) + "s";
+      s.style.animationDelay = (Math.random() * 6) + "s";
+      document.body.appendChild(s);
+    }
+  })();
 
   var track = $("tickerTrack");
   function renderTicker(items){
@@ -163,9 +213,6 @@
     track.innerHTML += track.innerHTML;
   }
   renderTicker(TICKER);
-
-  var ri = 0;
-  setInterval(function(){ ri = (ri+1) % ROTATE.length; $("rotateMsg").textContent = ROTATE[ri]; }, 7000);
 
   function confetti(n){
     for (var i=0;i<n;i++){
@@ -208,16 +255,12 @@
     if (amount > topAmt){ topAmt = amount; $("topUser").textContent = user + " — " + amount + " tk"; }
     feedItems.unshift(user + " — " + amount + " tk");
     $("feed").innerHTML = feedItems.slice(0,3).join("<br>");
-
     hype = Math.min(100, hype + Math.max(8, Math.round(amount/4)));
     $("hypeFill").style.width = hype + "%";
     $("hypeText").textContent = hype >= 100 ? "HYPE MODE! \uD83D\uDD25\uD83D\uDD25\uD83D\uDD25" : (hype >= 50 ? "It's heating up..." : "Tips build the hype...");
-
     if (amount === 45){ spinWheel(user); }
     else if (amount >= 100){ snd("win.wav"); confetti(60); flash(); showBanner("HUGE TIP!", user + " dropped " + amount + " tk!"); }
-    else if (amount >= 45){ snd("tip.wav"); confetti(28); showAlert(user + " TIPPED " + amount + " tk!", "Thank you! \u2764"); }
-    else { snd("tip.wav"); showAlert(user + " TIPPED " + amount + " tk!", "Thank you! \u2764"); }
-
+    else { snd("tip.wav"); confetti(amount >= 45 ? 28 : 0); showAlert(user + " TIPPED " + amount + " tk!", "Thank you! \u2764"); }
     if (goalCurrent >= GOAL_TARGET){
       snd("win.wav"); confetti(80); flash();
       showBanner("GOAL SMASHED!", "You did it — thank you! New goal coming up...");
@@ -228,12 +271,11 @@
     renderTicker(TICKER.slice(0, 9));
   }
 
-
-  // ---- prize wheel ----
+  /* prize wheel */
   var WHEEL = ["DANCE","FLASH","SHOUTOUT","SONG REQUEST","TRUTH OR DARE","CUSTOM REQUEST","TWERK","CAM SHOW","FAN PICK","MYSTERY"];
   var wheelRot = 0, wheelBusy = false;
   (function buildWheel(){
-    var svg = document.getElementById("wheelDisc"), NS = "http://www.w3.org/2000/svg";
+    var svg = $("wheelDisc"), NS = "http://www.w3.org/2000/svg";
     var cx = 280, cy = 280, r = 262;
     var cols = ["#0a0a0a","#d4af37","#1e1e1e","#f5d76e"];
     for (var i = 0; i < WHEEL.length; i++){
@@ -242,8 +284,7 @@
       var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
       var path = document.createElementNS(NS, "path");
       path.setAttribute("d", "M " + cx + " " + cy + " L " + x0 + " " + y0 + " A " + r + " " + r + " 0 0 1 " + x1 + " " + y1 + " Z");
-      path.setAttribute("fill", cols[i % 4]);
-      path.setAttribute("stroke", "#000"); path.setAttribute("stroke-width", "2");
+      path.setAttribute("fill", cols[i % 4]); path.setAttribute("stroke", "#000"); path.setAttribute("stroke-width", "2");
       svg.appendChild(path);
       var am = ((i * 36 + 18) - 90) * Math.PI / 180;
       var tx = cx + (r * 0.62) * Math.cos(am), ty = cy + (r * 0.62) * Math.sin(am);
@@ -280,15 +321,13 @@
 
   function spinWheel(user){
     if (wheelBusy) return; wheelBusy = true;
-    var wrap = document.getElementById("wheelWrap");
-    document.getElementById("wheelCap").textContent = (user || "Fan") + " — SPIN THE WHEEL!";
+    var wrap = $("wheelWrap");
+    $("wheelCap").textContent = (user || "Fan") + " — SPIN THE WHEEL!";
     wrap.style.display = "block"; wrap.classList.remove("wheelIn"); void wrap.offsetWidth; wrap.classList.add("wheelIn");
     snd("spin.wav");
     var idx = Math.floor(Math.random() * WHEEL.length);
-    var target = 360 * 6 + (360 - (idx * 36 + 18));
-    wheelRot += target;
-    var disc = document.getElementById("wheelDisc");
-    disc.style.transform = "rotate(" + wheelRot + "deg)";
+    wheelRot += 360 * 6 + (360 - (idx * 36 + 18));
+    $("wheelDisc").style.transform = "rotate(" + wheelRot + "deg)";
     setTimeout(function(){
       snd("win.wav"); confetti(50); flash();
       showBanner("THE WHEEL SAYS...", WHEEL[idx] + "!");
@@ -304,8 +343,7 @@
   try { window.addEventListener("message", function(e){ handle(e.data); }); } catch(e){}
   try { var bc = new BroadcastChannel("cb-overlays"); bc.onmessage = function(e){ handle(e.data); }; } catch(e){}
 
-  // Click the overlay (in Interact) = test tip, so Michael can hear/see it react.
-  var testTips = [25, 50, 100, 45, 10], ti = 0;
+  var testTips = [25, 50, 100, 10], ti = 0;
   document.addEventListener("click", function(){ if (ti % 3 === 2){ spinWheel("TestFan"); ti++; } else { onTip("TestFan", testTips[ti % testTips.length]); ti++; } });
 
   var elapsed = 0, timerEl = $("timer");
