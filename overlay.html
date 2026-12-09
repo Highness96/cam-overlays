@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v82 — Lap dances are seated only</title>
+<title>Big Timmy — Pro Overlay v83 — Men take seats, laps seated only</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -1338,7 +1338,7 @@
         if (now > m.until){ if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap"){ m.until = now + 5000; } else if (m.chairI >= 0){ chairTaken[m.chairI] = false; m.chairI = -1; } if (!(m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap")){ m.state = "walk"; m.el.style.bottom = "52px"; m.el.classList.remove("sitting"); m.el.classList.add("walk"); m.el.style.zIndex = ""; var fsx = standTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fsx.length && Math.random() < 0.4){ m.standI = fsx[0]; standTaken[m.standI] = true; m.target = [540, 880][m.standI]; m.dir = (m.target > m.x) ? 1 : -1; } else { m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = ""; } } }
       } else if (m.state === "stand"){
         if (now > m.tipAt){ m.tipAt = now + 6000; var sd = pickDanceTarget(); if (sd !== null) throwBill(m.x + 55, sd); }
-        if (now > m.until){ if (m.standI >= 0){ standTaken[m.standI] = false; m.standI = -1; } m.state = "walk"; m.el.classList.add("walk"); m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = ""; }
+        if (now > m.until){ if (m.standI >= 0){ standTaken[m.standI] = false; m.standI = -1; } var fcm = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); m.state = "walk"; m.el.classList.add("walk"); if (fcm.length){ m.chairI = fcm[0]; chairTaken[m.chairI] = true; m.target = [95, 305, 1095, 1245][m.chairI]; m.dir = (m.target > m.x) ? 1 : -1; m.leaving = false; } else { m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = ""; } }
       }
       m.el.style.left = m.x + "px";
       if (m.shadow){ m.shadow.style.left = (m.x + 8) + "px"; m.shadow.style.bottom = (m.state === "walk") ? "20px" : "40px"; }
