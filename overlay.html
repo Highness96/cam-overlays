@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v81 — Every woman dances her own way</title>
+<title>Big Timmy — Pro Overlay v82 — Lap dances are seated only</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -1450,7 +1450,7 @@
   setInterval(function(){
     for (var i = 0; i < men.length; i++){
       var m = men[i];
-      if (m.dead || (m.state !== "sit" && m.state !== "stand") || m.lapGirl) continue;
+      if (m.dead || m.state !== "sit" || m.lapGirl) continue;
       for (var j = 0; j < girls.length; j++){
         var g = girls[j];
         if (!g.dead && g.state === "walk"){
