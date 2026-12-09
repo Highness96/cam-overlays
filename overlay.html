@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v75 — Real mirror disco ball</title>
+<title>Big Timmy — Pro Overlay v76 — LIVE hanging sign + disco</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -21,8 +21,17 @@
   #frameBL { bottom:8px; left:8px; border-bottom-width:4px; border-left-width:4px; border-bottom-left-radius:14px; border-color:#a6ff00; }
   #frameBR { bottom:8px; right:8px; border-bottom-width:4px; border-right-width:4px; border-bottom-right-radius:14px; border-color:#2979ff; }
 
-  #live { position:absolute; top:20px; left:24px; background:#c40000; color:#fff; font-weight:900;
-    font-size:17px; letter-spacing:2px; padding:7px 16px; border-radius:999px; animation:pulse 1.6s infinite; z-index:5; }
+  #live { position:absolute; top:66px; left:24px; color:#fff; font-weight:900; text-align:center;
+    font-size:22px; letter-spacing:2px; padding:10px 18px 12px; border-radius:14px; z-index:5;
+    background:linear-gradient(180deg,#2b0505,#160202); border:2px solid #ff1744;
+    box-shadow:0 0 24px rgba(255,23,68,.45), 0 10px 30px rgba(0,0,0,.55);
+    transform-origin:50% -66px; animation:signSway 5.5s ease-in-out infinite alternate, liveGlow 1.8s ease-in-out infinite; }
+  #live:before, #live:after { content:""; position:absolute; top:-66px; width:5px; height:66px; background:repeating-linear-gradient(180deg,#8a8a95 0 6px,#3a3a42 6px 12px); border-radius:3px; }
+  #live:before { left:24px; } #live:after { right:24px; }
+  #live small { display:block; font-size:10px; letter-spacing:2.5px; color:#ffb3c1; margin-top:3px; font-weight:800; }
+  .livedot { color:#ff5252; animation:liveBlink 1.2s ease-in-out infinite; }
+  @keyframes liveBlink { 0%,100% { opacity:1; } 50% { opacity:.2; } }
+  @keyframes liveGlow { 0%,100% { box-shadow:0 0 18px rgba(255,23,68,.35), 0 10px 30px rgba(0,0,0,.55); } 50% { box-shadow:0 0 34px rgba(255,23,68,.75), 0 10px 30px rgba(0,0,0,.55); } }
   @keyframes pulse { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.08);} }
   #name { position:absolute; top:96px; left:176px; font-size:36px; font-weight:900; letter-spacing:1px; z-index:5; background:linear-gradient(180deg,#1b1b22,#0c0c10); border:2px solid #d4af37; border-radius:14px; padding:10px 22px 12px; box-shadow:0 10px 30px rgba(0,0,0,.55); transform-origin:50% -96px; animation:signSway 6s ease-in-out infinite alternate; }
   #name:before, #name:after { content:""; position:absolute; top:-96px; width:5px; height:96px; background:repeating-linear-gradient(180deg,#8a8a95 0 6px,#3a3a42 6px 12px); border-radius:3px; }
@@ -51,7 +60,7 @@
   .b3 { background:linear-gradient(180deg, rgba(255,213,74,.85), rgba(255,213,74,0)); animation-duration:5.6s; }
   .b4 { background:linear-gradient(180deg, rgba(179,102,255,.85), rgba(179,102,255,0)); animation-duration:6.8s; }
   @keyframes beamSway { from { transform:rotate(-4.5deg); } to { transform:rotate(4.5deg); } }
-  #disco { position:absolute; left:296px; top:168px; width:110px; height:196px; z-index:4; pointer-events:none; transform-origin:50% 0; animation:discoSway 7s ease-in-out infinite alternate; }
+  #disco { position:absolute; left:44px; top:140px; width:110px; height:196px; z-index:4; pointer-events:none; transform-origin:50% 0; animation:discoSway 7s ease-in-out infinite alternate; }
   .dchain { width:4px; height:42px; margin:0 auto; background:repeating-linear-gradient(180deg,#9a9aa5 0 5px,#3a3a42 5px 10px); }
   .dball { width:78px; height:78px; margin:0 auto; border-radius:50%; position:relative; overflow:hidden; background:radial-gradient(circle at 32% 28%, #ffffff, #d7dee3 26%, #8fa3ad 52%, #546e7a 78%, #37474f); box-shadow:0 0 34px rgba(180,220,255,.5), inset 0 0 18px rgba(255,255,255,.35); animation:discoSpin 16s linear infinite; }
   .dball:before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 2px, rgba(0,0,0,.12) 2px 3px, transparent 3px 8px); }
@@ -626,7 +635,7 @@
   <div id="frameTL"></div><div id="frameTR"></div><div id="frameBL"></div><div id="frameBR"></div>
   <div id="flash"></div>
 
-  <div id="live">&#9679; LIVE</div>
+  <div id="live"><span class="livedot">&#9679;</span> LIVE<small>BIG TIMMY IS LIVE</small></div>
   <div id="rig"><div class="truss"></div><div class="spot" style="left:26px"><div class="can"></div><div class="beam b1"></div></div><div class="spot" style="left:186px"><div class="can"></div><div class="beam b2"></div></div><div class="spot" style="left:346px"><div class="can"></div><div class="beam b3"></div></div><div class="spot" style="left:492px"><div class="can"></div><div class="beam b4"></div></div></div><div id="name"><span class="goldtext">BIG TIMMY</span><small>CHATURBATE &#9733; TEXAS</small></div><div id="disco"><div class="dchain"></div><div class="dball"></div><div class="dspark s1">&#10022;</div><div class="dspark s2">&#10022;</div><div class="dglow g1"></div><div class="dglow g2"></div><div class="dglow g3"></div></div>
 
   <div id="goal" class="panel">
