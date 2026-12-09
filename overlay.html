@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v43 — Long couches, poles wide</title>
+<title>Big Timmy — Pro Overlay v44 — Depth lanes</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -901,7 +901,11 @@
 
 
   var POLE_LINES = ["Pole time, boys \uD83D\uDC83", "Watch Barbie work the pole \uD83D\uDE18", "This pole isn't going to dance itself."];
-  function lilGoPole(ms){ lilX = 374; lilDir = 1; lilSetState("pole", ms || 8000); }
+  var lilPolePending = 0;
+  function lilGoPole(ms){
+    if (Math.abs(lilX - 1330) < 24){ lilX = 1330; lilSetState("pole", ms || 8000); }
+    else { lilPolePending = ms || 8000; lilDir = (1330 > lilX) ? 1 : -1; lilSetState("walk", 0); }
+  }
   setInterval(function(){
     if (Date.now() > lilStateUntil && lilState === "walk" && Math.random() < 0.35){
       lilGoPole(8000); lilSayMsg(pick(POLE_LINES), 8000);
@@ -930,6 +934,7 @@
     }
     if (lilX > 1690) { lilX = 1690; lilDir = -1; }
     if (lilX < 30) { lilX = 30; lilDir = 1; }
+    if (lilPolePending && Math.abs(lilX - 1330) < 16){ lilX = 1330; lilSetState("pole", lilPolePending); lilPolePending = 0; }
     lilEl.style.left = lilX + "px";
     lilFlipEl.style.transform = "scale(" + (lilDir * 1.36) + ", 1.36)";
     var lilSh = document.getElementById("lilShadow");
@@ -1030,10 +1035,12 @@
     var now = Date.now();
     girls.forEach(function(g){
       if (g.dead) return;
+      var frontLane = (g.state === "walk" || g.state === "tolap");
+      if (frontLane) g.el.style.bottom = "26px";
       if (g.state === "tolap"){
         if (!g.lapMan || g.lapMan.dead){ g.state = "walk"; }
         else { var tx = g.lapMan.x - 6; g.dir = (tx > g.x) ? 1 : -1; g.x += g.dir * 2.2;
-          if (Math.abs(g.x - tx) < 8){ g.state = "lap"; g.until = now + 90000 + Math.random() * 60000; g.el.classList.remove("walk"); g.el.classList.add("dance"); girlSay(g, "This one is for you, handsome \uD83D\uDC8B", 3600); } }
+          if (Math.abs(g.x - tx) < 8){ g.state = "lap"; g.until = now + 90000 + Math.random() * 60000; g.el.classList.remove("walk"); g.el.classList.add("dance"); g.el.style.bottom = "52px"; girlSay(g, "This one is for you, handsome \uD83D\uDC8B", 3600); } }
       } else if (g.state === "lap"){
         if (Math.random() < 0.006) heartsAt(g.x + 60, 1);
         if (now > g.until){ if (g.lapMan) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; g.el.classList.remove("dance"); g.el.classList.add("walk"); g.dir = (g.x < 960) ? -1 : 1; }
@@ -1053,10 +1060,10 @@
       }
       g.el.style.left = g.x + "px";
       if (g.shadow){ var gl2 = parseFloat(g.el.style.bottom || "52") - 52; if (isNaN(gl2) || gl2 < 0) gl2 = 0;
-        g.shadow.style.left = (g.x + 12) + "px";
+        g.shadow.style.left = (g.x + 12) + "px"; g.shadow.style.bottom = frontLane ? "20px" : "40px";
         g.shadow.style.opacity = String(Math.max(0.15, 0.55 - gl2 / 700));
         g.shadow.style.transform = "scaleX(" + Math.max(0.55, 1 - gl2 / 900) + ")"; }
-      g.flip.style.transform = "scale(" + (g.dir * g.scale) + ", " + g.scale + ")";
+      var gs = g.scale * (((g.state === "walk" || g.state === "tolap")) ? 1.12 : 1); g.flip.style.transform = "scale(" + (g.dir * gs) + ", " + gs + ")";
     });
   }, 30);
 
@@ -1096,6 +1103,7 @@
     var now = Date.now();
     men.forEach(function(m){
       if (m.dead) return;
+      if (m.state === "walk") m.el.style.bottom = "26px";
       if (m.state === "walk"){
         m.x += m.dir * 2.4;
         if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 300000 + Math.random() * 300000; m.el.classList.add("sitting"); m.el.style.bottom = "-25px"; } else { m.state = "tip"; m.until = now + 3600; m.el.classList.add("tip"); } }
@@ -1108,8 +1116,8 @@
         if (now > m.until){ m.state = "walk"; m.el.classList.remove("tip"); m.el.classList.add("walk"); m.dir = (m.x < 960) ? -1 : 1; m.target = (m.dir < 0) ? -260 : 2060; }
       }
       m.el.style.left = m.x + "px";
-      if (m.shadow) m.shadow.style.left = (m.x + 8) + "px";
-      m.flip.style.transform = "scale(" + (m.dir * m.scale) + ", " + m.scale + ")";
+      if (m.shadow){ m.shadow.style.left = (m.x + 8) + "px"; m.shadow.style.bottom = (m.state === "walk") ? "20px" : "40px"; }
+      var msc = m.scale * ((m.state === "walk") ? 1.12 : 1); m.flip.style.transform = "scale(" + (m.dir * msc) + ", " + msc + ")";
     });
   }, 30);
   setTimeout(function(){ spawnGirl({ cls: "blackhair nude deep hair-long build-curvy", s: 1.31 }); }, 1500);
