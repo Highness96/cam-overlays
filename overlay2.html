@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Big Timmy Overlay Simple</title>
+<style>
+  html, body { margin:0; padding:0; width:1920px; height:1080px; background:transparent; overflow:hidden; font-family: Arial, Helvetica, sans-serif; color:#ffffff; }
+  #goal { position:absolute; top:18px; left:680px; width:560px; background:#000000; border:2px solid #d4af37; border-radius:999px; padding:10px 0 12px 0; text-align:center; }
+  #goalTitle { color:#f5d76e; font-size:20px; font-weight:800; }
+  #goalNums { color:#ffffff; font-size:20px; font-weight:800; }
+  #goalTrack { width:520px; height:10px; background:#333333; border:1px solid #d4af37; border-radius:999px; margin:8px auto 0 auto; }
+  #goalFill { height:10px; width:0%; background:#d4af37; border-radius:999px; }
+  #rush { position:absolute; top:18px; left:20px; width:230px; background:#000000; border:2px solid #d4af37; border-radius:14px; padding:10px 14px; }
+  #rush .label { color:#f5d76e; font-size:15px; font-weight:800; }
+  #rush .val { font-size:26px; font-weight:900; }
+  #rush .hint { font-size:12px; }
+  #timer { position:absolute; top:14px; right:26px; font-size:56px; font-weight:900; color:#f5d76e; }
+  #ticker { position:absolute; left:0; bottom:0; width:1920px; height:38px; background:#000000; border-top:2px solid #d4af37; color:#ffffff; font-size:18px; font-weight:700; line-height:38px; text-align:center; }
+  #ticker b { color:#f5d76e; }
+</style>
+</head>
+<body>
+  <div id="rush">
+    <div class="label">TIP RUSH</div>
+    <div class="val"><span id="rushCount">0</span> tk</div>
+    <div class="hint">Next rush at 250 tk</div>
+  </div>
+  <div id="goal">
+    <span id="goalTitle">GET NAKED FOR 5 MINS!</span>
+    <span id="goalNums"> &nbsp; <span id="goalCurrent">0</span> / 500 tk</span>
+    <div id="goalTrack"><div id="goalFill"></div></div>
+  </div>
+  <div id="timer">00:00</div>
+  <div id="ticker">Welcome to <b>Big Timmy's</b> room &nbsp; ★ &nbsp; Tip 10 for a shoutout &nbsp; ★ &nbsp; Tip 25 for a song request &nbsp; ★ &nbsp; Tip 50 for a flash &nbsp; ★ &nbsp; Tip 100 for a goal boost</div>
+<script>
+  var elapsed = 0;
+  var timerEl = document.getElementById("timer");
+  function fmt(s){ var m=Math.floor(s/60), sec=s%60; return (m<10?"0"+m:""+m)+":"+(sec<10?"0"+sec:""+sec); }
+  setInterval(function(){ elapsed+=1; timerEl.textContent = fmt(elapsed); }, 1000);
+</script>
+</body>
+</html>
