@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v59 — Real sitting + front lap approach</title>
+<title>Big Timmy — Pro Overlay v60 — No wink, no stuck men</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -1186,6 +1186,8 @@
   }
   function spawnMan(){
     var fromLeft = true;
+    for (var mg = 0; mg < men.length; mg++){ if (Math.abs(men[mg].x + 150) < 170) return; }
+    for (var gg = 0; gg < girls.length; gg++){ if (girls[gg].x < 40) return; }
     var cls = manShirts[Math.floor(Math.random() * manShirts.length)] + (Math.random() < 0.35 ? " deep" : "");
     var el = makeManEl(cls);
     var targets = [2060];
@@ -1211,9 +1213,11 @@
     var now = Date.now();
     men.forEach(function(m){
       if (m.dead) return;
-      if (m.state === "walk" && !m.leaving) m.el.style.bottom = "26px"; if (m.leaving) m.el.style.bottom = "60px";
+      if (m.state === "walk" && !m.leaving) m.el.style.bottom = (m.backLaneUntil > now) ? "52px" : "26px"; if (m.leaving) m.el.style.bottom = "60px";
       if (m.state === "walk"){
-        if (m.leaving || !crowdBlock(m.x + m.dir * 2, m)) m.x += m.dir * 2.4;
+        var mblk = (m.leaving || m.x < 10) ? null : crowdBlocker(m.x + m.dir * 2, m);
+        if (!mblk) m.x += m.dir * 2.4;
+        else if (mblk.dir !== m.dir){ m.backLaneUntil = now + 900; m.x += m.dir * 2.4; }
         if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 300000 + Math.random() * 300000; m.el.classList.add("sitting"); m.el.style.bottom = "-25px"; } else if (m.standI >= 0){ m.el.classList.remove("walk"); m.state = "stand"; m.until = now + 240000 + Math.random() * 240000; m.el.style.bottom = "52px"; } }
         if (m.x < -220 || m.x > 2020){ m.dead = true; m.el.remove(); if (m.shadow) m.shadow.remove(); }
       } else if (m.state === "sit"){
@@ -1224,7 +1228,7 @@
         if (now > m.until){ if (m.standI >= 0){ standTaken[m.standI] = false; m.standI = -1; } m.state = "walk"; m.el.classList.add("walk"); m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = "41"; }
       }
       m.el.style.left = m.x + "px";
-      if (m.shadow){ m.shadow.style.left = (m.x + 8) + "px"; m.shadow.style.bottom = (m.state === "walk") ? "20px" : "40px"; }
+      if (m.shadow){ m.shadow.style.left = (m.x + 8) + "px"; m.shadow.style.bottom = (m.state === "walk" && !(m.backLaneUntil > now)) ? "20px" : "40px"; }
       var msc = m.scale * ((m.state === "walk") ? 1.12 : 1); m.flip.style.transform = "scale(" + (m.dir * msc) + ", " + msc + ")";
     });
   }, 30);
@@ -1235,7 +1239,7 @@
 
 
   /* ===== the party girls react to chat too, each with her own bubble ===== */
-  var EXPRS = ["expr-smile", "expr-wow", "expr-wink", "expr-grin"];
+  var EXPRS = ["expr-smile", "expr-wow", "expr-grin"];
   function setExpr(el, name){ EXPRS.forEach(function(c){ el.classList.remove(c); }); if (name) el.classList.add(name); }
   function randomExpr(el){ setExpr(el, Math.random() < 0.3 ? "" : EXPRS[Math.floor(Math.random() * EXPRS.length)]); }
   setInterval(function(){
