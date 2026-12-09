@@ -33,6 +33,7 @@
   function send(d){ try { if (bc) bc.postMessage(d); } catch(e){} try { window.postMessage(d, "*"); } catch(e){} }
   function tip(n){ var name = document.getElementById("name").value || "Fan"; send({type:"tip", user:name, amount:n}); }
   function resetAll(){ send({type:"reset"}); }
+  function sendChatText(){ var name = document.getElementById("name").value || "Fan"; var txt = document.getElementById("chatText").value || ""; if (txt) send({type:"chatText", user:name, text:txt}); }
   function chatAct(a){ var name = document.getElementById("name").value || "handsome"; send({type:"chat", user:name, action:a}); }
   function spin(){ var name = document.getElementById("name").value || "Fan"; send({type:"wheel", user:name}); }
 </script>
@@ -42,6 +43,11 @@
     <button onclick="chatAct('kiss')">BLOW KISS &#128139;</button>
     <button onclick="chatAct('pose')">POSE FOR VIEWER</button>
     <div style="font-size:13px; opacity:.75; margin-top:6px;">Type the viewer's name in the name box above, then tap a button when they chat.</div>
+  </div>
+  <div style="margin-top:14px;">
+    <input id="chatText" type="text" placeholder="Type what chat said..." style="width:70%; padding:10px; font-size:16px;">
+    <button onclick="sendChatText()">SEND CHAT</button>
+    <div style="font-size:13px; opacity:.75; margin-top:6px;">Test Barbie's chat brain: put a name above, type a line like "spin the wheel" or "hi barbie", tap SEND CHAT.</div>
   </div>
 </body>
 </html>

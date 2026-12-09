@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v18 — Barbie watches chat</title>
+<title>Big Timmy — Pro Overlay v19 — Barbie chat brain</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -554,10 +554,41 @@
     else { lilSetState("point", 4200); hearts(5); lilSayMsg("Hi " + user + " \uD83D\uDE18 Welcome in, handsome.", 4200); say("Welcome in, " + user + "! Say hi back, room."); }
   }
 
+
+  /* ===== Barbie's chat brain — reacts to what chat says ===== */
+  var lastChatReact = 0;
+  function handleChatText(user, text){
+    if (!user || !text) return;
+    if (/bust1996/i.test(user)) return;
+    var now = Date.now();
+    if (now - lastChatReact < 9000) return;
+    var t = (" " + String(text).toLowerCase() + " ");
+    if (/\b(spin|wheel)\b/.test(t)) { lastChatReact = now; lilSetState("point", 4600); lilSayMsg(user + " wants the WHEEL! 45 tk, baby.", 4600); say(user + " is eyeing the Naughty Wheel — 45 tk spins it!"); }
+    else if (/\b(kiss|love you|marry me)\b/.test(t)) { lastChatReact = now; lilSetState("point", 4200); hearts(9); lilSayMsg("Mwah! For you, " + user + " \uD83D\uDC8B", 4200); }
+    else if (/\b(pose|sexy|beautiful|gorgeous|so hot|cute)\b/.test(t)) { lastChatReact = now; lilSetState("dance", 4600); hearts(5); lilSayMsg("Posing for you, " + user + " \uD83D\uDE18", 4600); }
+    else if (/\b(lol|haha|lmao|funny)\b/.test(t)) { lastChatReact = now; lilSetState("dance", 3600); lilSayMsg("Hehe! " + user + " gets it \uD83D\uDE18", 3600); }
+    else if (/\b(hi|hello|hey|hiya|howdy)\b/.test(t)) { lastChatReact = now; lilSetState("point", 4000); hearts(3); lilSayMsg("Hi " + user + " \uD83D\uDE18 Welcome in, handsome.", 4000); say("Welcome in, " + user + "!"); }
+    else if (/\b(bye|goodbye|goodnight)\b/.test(t)) { lastChatReact = now; lilSayMsg("Bye " + user + ", come back soon \uD83D\uDE18", 4000); }
+  }
+  /* live chat feed — a tiny watcher in his Chaturbate tab sends chat lines here */
+  try {
+    var mqScript = document.createElement("script");
+    mqScript.src = "https://unpkg.com/mqtt@5/dist/mqtt.min.js";
+    mqScript.onload = function(){
+      try {
+        var mq = mqtt.connect("wss://broker.emqx.io:8084/mqtt");
+        mq.on("connect", function(){ mq.subscribe("bigtimmy/bt-7f3k9/chat"); });
+        mq.on("message", function(topic, payload){ try { var m = JSON.parse(payload.toString()); handleChatText(m.user, m.text); } catch(e){} });
+      } catch(e){}
+    };
+    document.body.appendChild(mqScript);
+  } catch(e){}
+
   function handle(d){ if (!d) return;
     if (d.type === "tip") onTip(d.user, d.amount);
     if (d.type === "wheel") spinWheel(d.user);
     if (d.type === "chat") chatReact(d.user, d.action);
+    if (d.type === "chatText") handleChatText(d.user, d.text);
     if (d.type === "reset"){ goalCurrent = 0; hype = 0; $("goalCurrent").textContent = "0"; $("goalFill").style.width = "0%"; $("hypeFill").style.width = "0%"; }
   }
   try { window.addEventListener("message", function(e){ handle(e.data); }); } catch(e){}
