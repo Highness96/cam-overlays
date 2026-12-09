@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v65 — Disco, ceiling rig, stand redesign, QA fixes</title>
+<title>Big Timmy — Pro Overlay v66 — Freeze fix + orbit fix</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -87,7 +87,7 @@
   #carousel { width:100%; height:100%; position:relative; transform-style:preserve-3d;
     animation: spinStand 22s linear infinite; }
   @keyframes spinStand { from{ transform: rotateY(0deg);} to{ transform: rotateY(360deg);} }
-  .card { position:absolute; left:111px; top:26px; width:118px; height:160px; background:#050505;
+  .card { position:absolute; left:118px; top:31px; width:104px; height:150px; background:#050505;
     border:2px solid #d4af37; border-radius:14px; backface-visibility:hidden; text-align:center;
     box-shadow: 0 4px 18px rgba(0,0,0,.8); }
   .card .ic { font-size:36px; margin-top:12px; }
@@ -1071,7 +1071,7 @@
     var now = Date.now();
     if (now < lilStateUntil) {
       if (lilState === "moonwalk") { lilX -= lilDir * 2.0; }
-      if (lilState === "pole") { lilClimb += 0.028; lilX = 708 + Math.sin(lilClimb) * 44; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = Math.cos(lilClimb) < 0 ? "43" : "47"; lilEl.style.bottom = (58 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 120) + "px"; }
+      if (lilState === "pole") { lilClimb += 0.028; lilX = 708 + Math.sin(lilClimb) * 56; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = Math.cos(lilClimb) < 0 ? "43" : "47"; lilEl.style.bottom = (58 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 120) + "px"; }
     } else {
       if (lilState !== "walk") lilSetState("walk", 0);
       if (now >= lilPauseUntil) {
@@ -1216,8 +1216,9 @@
         if (now > g.until){ if (g.lapMan) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; g.el.classList.remove("dance", "lapdance"); g.el.classList.add("walk"); g.el.style.zIndex = ""; if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; } }
       } else if (g.state === "walk"){
         var blk = g.leaving ? null : crowdBlocker(g.x + g.dir * 2, g);
-        if (!blk) g.x += g.dir * 2.0;
-        else if (blk.dir !== g.dir){ g.backLaneUntil = now + 900; g.x += g.dir * 2.0; }
+        if (!blk){ g.x += g.dir * 2.0; g.waitSince = 0; }
+        else if (blk.dir !== g.dir){ g.backLaneUntil = now + 900; g.x += g.dir * 2.0; g.waitSince = 0; }
+        else { if (!g.waitSince) g.waitSince = now; if (now - g.waitSince > 2500){ g.backLaneUntil = now + 1200; g.x += g.dir * 2.0; } }
         if (g.roam && !g.leaving){ if (g.x < 30) g.dir = 1; if (g.x > 1300) g.dir = -1; }
         if (Math.random() < 0.004 && g.chairI < 0 && g.poleX < 0 && Math.abs(g.x - 100) > 170 && Math.abs(g.x - 708) > 170){ g.state = "react"; g.until = now + 6000 + Math.random() * 5000; g.el.classList.remove("walk"); g.el.classList.add("dance"); }
         else if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + (g.sitMs || 7000); g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting", Math.random() < 0.5 ? "sit-a" : "sit-b"); g.el.style.zIndex = "44"; g.el.style.bottom = "11px"; }
@@ -1230,7 +1231,7 @@
       } else if (g.state === "pole"){
         g.climb = (g.climb || 0) + 0.03;
         var ph = g.climb;
-        g.x = (g.poleX + 50) - 55 + Math.sin(ph) * 46;
+        g.x = (g.poleX + 50) - 55 + Math.sin(ph) * 58;
         g.dir = Math.cos(ph) >= 0 ? 1 : -1;
         g.el.style.zIndex = Math.cos(ph) < 0 ? "43" : "47";
         g.el.style.bottom = (60 + (Math.sin(ph * 0.7) * 0.5 + 0.5) * 120) + "px";
@@ -1297,8 +1298,9 @@
       if (m.state === "walk" && !m.leaving) m.el.style.bottom = (m.backLaneUntil > now) ? "52px" : "26px"; if (m.leaving) m.el.style.bottom = "60px";
       if (m.state === "walk"){
         var mblk = (m.leaving || m.x < 10) ? null : crowdBlocker(m.x + m.dir * 2, m);
-        if (!mblk) m.x += m.dir * 2.4;
-        else if (mblk.dir !== m.dir){ m.backLaneUntil = now + 900; m.x += m.dir * 2.4; }
+        if (!mblk){ m.x += m.dir * 2.4; m.waitSince = 0; }
+        else if (mblk.dir !== m.dir){ m.backLaneUntil = now + 900; m.x += m.dir * 2.4; m.waitSince = 0; }
+        else { if (!m.waitSince) m.waitSince = now; if (now - m.waitSince > 2500){ m.backLaneUntil = now + 1200; m.x += m.dir * 2.4; } }
         if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 300000 + Math.random() * 300000; m.el.classList.add("sitting"); m.el.style.zIndex = "44"; m.el.style.bottom = "-25px"; } else if (m.standI >= 0){ m.el.classList.remove("walk"); m.state = "stand"; m.until = now + 240000 + Math.random() * 240000; m.el.style.bottom = "52px"; } }
         if (m.x < -220 || m.x > 2020){ m.dead = true; m.el.remove(); if (m.shadow) m.shadow.remove(); }
       } else if (m.state === "sit"){
@@ -1324,7 +1326,7 @@
     for (var i = 0; i < girls.length; i++){ var a = girls[i]; if (a.dead || a.state === "chair" || a.state === "lap") continue;
       if (lilState === "pole" && Math.abs(a.x - lilX) < 110 && (a.state === "walk" || a.state === "react")){ if (a.state === "react"){ a.state = "walk"; a.el.classList.remove("pose", "dance"); a.el.classList.add("walk"); } a.dir = a.x < lilX ? -1 : 1; }
       for (var j = i + 1; j < girls.length; j++){ var b = girls[j]; if (b.dead || b.state === "chair" || b.state === "lap") continue;
-        if (Math.abs(a.x - b.x) < 85){ var mv = (b.state === "walk" || b.state === "react") ? b : a; if (mv.state === "react"){ mv.state = "walk"; mv.el.classList.remove("pose", "dance"); mv.el.classList.add("walk"); } var ox = (mv === b) ? a.x : b.x; mv.dir = mv.x < ox ? -1 : 1; } }
+        if (Math.abs(a.x - b.x) < 85){ var mv = (b.state === "walk" || b.state === "react") ? b : a; if (mv.state === "react"){ mv.state = "walk"; mv.el.classList.remove("pose", "dance"); mv.el.classList.add("walk"); } var ox = (mv === b) ? a.x : b.x; if (mv.chairI < 0 && mv.poleX < 0) mv.dir = mv.x < ox ? -1 : 1; else mv.x += (mv.x < ox ? -16 : 16); } }
     }
   }, 600);
   var EXPRS = ["expr-smile", "expr-wow", "expr-grin"];
