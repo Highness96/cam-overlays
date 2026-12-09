@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v61 — Depth + personal space</title>
+<title>Big Timmy — Pro Overlay v62 — TV commercials</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -561,6 +561,20 @@
     letter-spacing:2px; color:#ff8a3d; text-shadow:0 2px 0 #b34700, 0 0 14px rgba(255,138,61,.8); }
   #clubTV .tvSub { position:absolute; bottom:8px; left:0; width:100%; text-align:center; font-size:13px;
     font-weight:800; color:#7ee2ff; letter-spacing:2px; }
+  .tvAd { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; z-index:2; overflow:hidden; text-align:center; }
+  #tvAd1 { background:linear-gradient(120deg,#ff6d00,#ff1744,#ff6d00); background-size:200% 100%; animation:shine 3s linear infinite; }
+  #tvAd2 { background:linear-gradient(180deg,#12081f,#2a1052); }
+  #tvAd3 { background:linear-gradient(180deg,#1f040d,#4d0a24); }
+  #tvAd4 { background:linear-gradient(180deg,#04150a,#0a2f16); }
+  .adBig { color:#ffffff; font-size:23px; font-weight:900; text-shadow:0 2px 8px #000; letter-spacing:.5px; }
+  .adSub { color:#ffd54a; font-size:14px; font-weight:800; margin-top:4px; text-shadow:0 2px 6px #000; }
+  #tvAd1 .adBig { animation:pulse .9s ease-in-out infinite; }
+  .adWheel { width:44px; height:44px; border-radius:50%; margin-bottom:6px; border:3px solid #ffd54a; background:conic-gradient(#ff1744 0 36deg,#ffd54a 36deg 72deg,#00e5ff 72deg 108deg,#a6ff00 108deg 144deg,#ff6d00 144deg 180deg,#e040fb 180deg 216deg,#ff1744 216deg 252deg,#ffd54a 252deg 288deg,#00e5ff 288deg 324deg,#a6ff00 324deg 360deg); animation:adSpin 2.6s linear infinite; }
+  @keyframes adSpin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+  @keyframes adScroll { from { transform:translateX(55%); } to { transform:translateX(-55%); } }
+  .adScroll { white-space:nowrap; color:#a6ff00; font-size:20px; font-weight:900; text-shadow:0 2px 6px #000; animation:adScroll 8s linear infinite; }
+  #clubTV.ident .tvField, #clubTV.ident .tvScore { display:none; }
+  #clubTV.ident .tvLogo { top:26px; font-size:37px; }
   #tvTip { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(180deg,#0a1f0a,#04150a); z-index:3; }
   #tvTipName { color:#ffd54a; font-size:21px; font-weight:900; letter-spacing:.5px; text-shadow:0 2px 6px #000; max-width:96%; overflow:hidden; white-space:nowrap; }
   #tvTipAmt { color:#ffffff; font-size:15px; font-weight:700; margin-top:2px; }
@@ -625,7 +639,7 @@
   <div class="longSect" style="left:1000px;width:330px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:50%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
 
   <div id="tvStand"><div class="tsPost"></div><div class="tsBase"></div><div class="tsMount"></div></div>
-  <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div id="tvTip"><div id="tvTipName"></div><div id="tvTipAmt"></div><div id="tvTipWhat"></div></div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
+  <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div class="tvAd" id="tvAd1"><div class="adBig">&#9889; BIG TIMMY ENERGY &#9889;</div><div class="adSub">FEEL THE RUSH</div></div><div class="tvAd" id="tvAd2"><div class="adWheel"></div><div class="adBig">SPIN THE NAUGHTY WHEEL</div><div class="adSub">ONLY 45 TK</div></div><div class="tvAd" id="tvAd3"><div class="adBig">&#128139; TIP 100 TK &#128139;</div><div class="adSub">STRIP TEASE - YOU KNOW YOU WANT TO</div></div><div class="tvAd" id="tvAd4"><div class="adScroll">JOIN THE FAN CLUB &#9733; 300 TK A MONTH &#9733; PRIVATE SHOWS &#9733; JOIN THE FAN CLUB &#9733; 300 TK A MONTH &#9733;</div></div><div id="tvTip"><div id="tvTipName"></div><div id="tvTipAmt"></div><div id="tvTipWhat"></div></div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
   <div id="lilTimmy" class="walking">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
     <div id="lilFlip"><div id="lilGuy">
@@ -826,6 +840,22 @@
     tvShow(user, amount + " tk", what, 6500);
   }
   function tvShowPrize(user, prize){ tvShow(user, "NAUGHTY WHEEL", "WON: " + prize + "!", 5500); }
+  var tvModes = ["sports", "ad1", "ad2", "ident", "ad3", "ad4", "sports", "ident"];
+  var tvModeIdx = 0;
+  function tvSetMode(m){
+    ["tvAd1", "tvAd2", "tvAd3", "tvAd4"].forEach(function(id){ document.getElementById(id).style.display = "none"; });
+    var tv = document.getElementById("clubTV");
+    if (m === "ident") tv.classList.add("ident"); else tv.classList.remove("ident");
+    if (m !== "sports" && m !== "ident") document.getElementById("tv" + m.charAt(0).toUpperCase() + m.slice(1)).style.display = "flex";
+  }
+  function tvCycle(){
+    var tip = document.getElementById("tvTip");
+    if (tip && tip.style.display === "flex"){ setTimeout(tvCycle, 2000); return; }
+    var m = tvModes[tvModeIdx % tvModes.length]; tvModeIdx++;
+    tvSetMode(m);
+    setTimeout(tvCycle, m === "ident" ? 11000 : (m === "sports" ? 8000 : 7000));
+  }
+  setTimeout(tvCycle, 4000);
   function spinWheel(user){
     if (wheelBusy) return; wheelBusy = true;
     var wrap = $("wheelWrap");
