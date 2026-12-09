@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v13 — Fire & Electric</title>
+<title>Big Timmy — Pro Overlay v14 — Hotter</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -178,11 +178,11 @@
 
   <div id="menu" class="panel">
     <div class="head goldtext">&#128176; TIP MENU</div>
-    <div class="item">Shoutout <b class="goldtext">10</b></div>
+    <div class="item">Dirty Shoutout <b class="goldtext">10</b></div>
     <div class="item">Song Request <b class="goldtext">25</b></div>
-    <div class="item hot">Spin the Wheel <b>45</b></div>
-    <div class="item">Flash <b class="goldtext">50</b></div>
-    <div class="item hot">Goal Boost <b class="goldtext">100</b></div>
+    <div class="item hot">Spin the Naughty Wheel <b>45</b></div>
+    <div class="item">Flash — Shirt Off <b class="goldtext">50</b></div>
+    <div class="item hot">Oil Show <b class="goldtext">100</b></div>
   </div>
 
   <div id="board" class="panel">
@@ -200,7 +200,7 @@
 
   <!-- THE SPINNING STAND -->
   <div id="stand">
-    <div class="cap goldtext">&#127873; PRIZE STAND — TIP TO WIN</div>
+    <div class="cap goldtext">&#127873; NAUGHTY PRIZE STAND — TIP TO WIN</div>
     <div id="standScene"><div id="carousel"></div></div>
     <div id="standPole"></div>
     <div id="standBase"></div>
@@ -209,7 +209,7 @@
 
 
   <div id="lilTimmy" class="walking">
-    <div id="lilBubble">Yo! I'm Lil Timmy. Tip and watch me dance.</div>
+    <div id="lilBubble">Yo! I'm Lil Timmy. Tip and watch the show get hot.</div>
     <div id="lilFlip"><div id="lilGuy">
       <div class="lil-cap"></div>
       <div class="lil-head"><div class="lil-shades"></div><div class="lil-grin"></div></div>
@@ -221,14 +221,14 @@
 
   <div id="cohost" class="panel">
     <div id="coFace">&#129302;</div>
-    <div id="coText"><div id="coName">TIMMY AI &#9733; YOUR CO-HOST</div><div id="coMsg">Welcome in! Tip from the stand and let's have some fun.</div></div>
+    <div id="coText"><div id="coName">TIMMY AI &#9733; YOUR CO-HOST</div><div id="coMsg">Welcome in, sexy. Tip from the stand and let's have some fun.</div></div>
   </div>
 
   <div id="alert" class="panel"><div class="big goldtext" id="alertBig">TIP!</div><div class="sub" id="alertSub"></div></div>
   <div id="bigBanner" class="panel"><div class="big goldtext" id="bannerBig">GOAL SMASHED!</div><div class="sub" id="bannerSub"></div></div>
 
   <div id="wheelWrap">
-    <div class="cap goldtext" id="wheelCap">TIP 45 — SPIN THE WHEEL!</div>
+    <div class="cap goldtext" id="wheelCap">TIP 45 — SPIN THE NAUGHTY WHEEL!</div>
     <div id="wheelPointer"></div>
     <svg id="wheelDisc" viewBox="0 0 560 560" width="560" height="560"></svg>
   </div>
@@ -238,17 +238,17 @@
 <script>
   var GOAL_TARGET = 500;
   var goalCurrent = 0, hype = 0, topAmt = 0, feedItems = [], alertTimer = null, bannerTimer = null;
-  var TICKER = ["Welcome to Big Timmy's room","Tip 10 for a shoutout","Tip 25 for a song request","Spin the wheel — 45 tk","Tip 50 for a flash","Tip 100 for a Goal Boost","Be kind, tip big, stay a while"];
+  var TICKER = ["Welcome to Big Timmy's room — things get hot here","Tip 10 for a dirty shoutout","Tip 25 and pick the song","Spin the Naughty Wheel — 45 tk","Tip 50 — flash + shirt off","Tip 100 for the oil show","That goal bar leads straight to naked — feed it!"];
   var COLORS = ["#00e5ff","#00e676","#ffb300","#ff6d00","#ff5252","#ffffff","#ffe600"];
   function $(id){ return document.getElementById(id); }
   function snd(name){ try { var a = new Audio("audio/" + name); a.volume = 0.9; a.play(); } catch(e){} }
 
   /* build the spinning stand cards */
   var PRIZES = [
-    ["\uD83D\uDCE3","SHOUTOUT","10 tk"],["\uD83C\uDFB5","SONG","25 tk"],["\uD83C\uDFA1","WHEEL","45 tk"],
-    ["\u26A1","FLASH","50 tk"],["\uD83D\uDE80","BOOST","100 tk"],["\uD83C\uDFAD","CUSTOM","Fan pick"],
-    ["\u2753","TRUTH/DARE","66 tk"],["\uD83D\uDC83","DANCE","75 tk"],["\uD83C\uDF81","MYSTERY","???"],
-    ["\uD83C\uDFC6","TOP FAN","Glory"]
+    ["\uD83D\uDCE3","DIRTY TALK","10 tk"],["\uD83C\uDFB5","SONG","25 tk"],["\uD83C\uDFA1","SIN WHEEL","45 tk"],
+    ["\u26A1","FLASH","50 tk"],["\uD83D\uDE80","OIL SHOW","100 tk"],["\uD83C\uDFAD","CUSTOM","Fan pick"],
+    ["\u2753","TRUTH/DARE","66 tk"],["\uD83D\uDC83","TWERK","80 tk"],["\uD83C\uDF81","MYSTERY","???"],
+    ["\uD83C\uDFC6","FLEX SHOW","75 tk"]
   ];
   (function buildStand(){
     var car = $("carousel"), n = PRIZES.length, radius = 178;
@@ -330,7 +330,7 @@
     $("hypeText").textContent = hype >= 100 ? "HYPE MODE! \uD83D\uDD25\uD83D\uDD25\uD83D\uDD25" : (hype >= 50 ? "It's heating up..." : "Tips build the hype...");
     if (amount === 45){ spinWheel(user); }
     else if (amount >= 100){ snd("win.wav"); confetti(60); flash(); showBanner("HUGE TIP!", user + " dropped " + amount + " tk!"); }
-    else { snd("tip.wav"); confetti(amount >= 45 ? 28 : 0); showAlert(user + " TIPPED " + amount + " tk!", "Thank you! \u2764"); }
+    else { snd("tip.wav"); confetti(amount >= 45 ? 28 : 0); showAlert(user + " TIPPED " + amount + " tk!", "Thank you, sexy! \u2764"); }
     if (goalCurrent >= GOAL_TARGET){
       snd("win.wav"); confetti(80); flash();
       showBanner("GOAL SMASHED!", "You did it — thank you! New goal coming up..."); coGoalLevel++; say("GOAL SMASHED! New goal set even higher — keep it rolling!");
@@ -343,7 +343,7 @@
   }
 
   /* prize wheel */
-  var WHEEL = ["DANCE","FLASH","SHOUTOUT","SONG REQUEST","TRUTH OR DARE","CUSTOM REQUEST","TWERK","CAM SHOW","FAN PICK","MYSTERY"];
+  var WHEEL = ["STRIP TEASE","FLASH","OIL SHOW","DIRTY TALK","TRUTH OR DARE","CUSTOM REQUEST","TWERK","CAM SHOW","SHIRT OFF","MYSTERY"];
   var wheelRot = 0, wheelBusy = false;
   (function buildWheel(){
     var svg = $("wheelDisc"), NS = "http://www.w3.org/2000/svg";
@@ -393,7 +393,7 @@
   function spinWheel(user){
     if (wheelBusy) return; wheelBusy = true;
     var wrap = $("wheelWrap");
-    $("wheelCap").textContent = (user || "Fan") + " — SPIN THE WHEEL!";
+    $("wheelCap").textContent = (user || "Fan") + " — SPIN THE NAUGHTY WHEEL!";
     wrap.style.display = "block"; wrap.classList.remove("wheelIn"); void wrap.offsetWidth; wrap.classList.add("wheelIn");
     snd("spin.wav"); lilPoint(user);
     var idx = Math.floor(Math.random() * WHEEL.length);
@@ -435,12 +435,12 @@
   /* ===== LIL TIMMY brain — patrol, jokes, tip dances, wheel pointing ===== */
   var lilEl = $("lilTimmy"), lilBubbleEl = $("lilBubble"), lilFlipEl = $("lilFlip");
   var lilX = 120, lilDir = 1, lilState = "walk", lilStateUntil = 0, lilPauseUntil = 0, lilBubbleTimer = null;
-  var LIL_LINES = ["Tip 45 and I'll point at the wheel. No pressure. Okay, pressure.",
-    "I walked 10,000 steps today. All right here.",
-    "The prize stand spins so I don't have to. I'm on break.",
-    "Shoutout is only 10 tk. Cheaper than my shoes.",
-    "I moonwalk when the room gets quiet. You've been warned.",
-    "Big Timmy does the show. I do the cardio."];
+  var LIL_LINES = ["I do the walking. Timmy does the stripping.",
+    "Tip 50 and the shirt comes off. I just carry the sign.",
+    "The Naughty Wheel fears no one. Spin it.",
+    "Oil show at 100 tk. Things get slippery.",
+    "I moonwalk when it's quiet. Make some noise instead.",
+    "That goal? Straight to naked, baby."];
   var LIL_JOKES = ["Why did the token cross the road? To tip Big Timmy, obviously.",
     "I told the wheel a secret. It spun out.",
     "My cardio is just walking away from bad vibes.",
