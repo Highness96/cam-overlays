@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v71 — Glowing links between cards</title>
+<title>Big Timmy — Pro Overlay v72 — Card names wrap clean</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -92,7 +92,7 @@
     border:2px solid #d4af37; border-radius:14px; backface-visibility:hidden; text-align:center;
     box-shadow: 0 4px 18px rgba(0,0,0,.8); }
   .card .ic { font-size:36px; margin-top:12px; }
-  .card .nm { font-size:14px; font-weight:900; margin-top:8px; letter-spacing:.5px; padding:0 6px; line-height:1.2; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  .card .nm { font-size:14px; font-weight:900; margin-top:8px; letter-spacing:.5px; padding:0 6px; line-height:1.2; overflow-wrap:anywhere; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
   .card .pr { position:absolute; bottom:8px; left:0; width:100%; font-size:17px; padding:0 4px; box-sizing:border-box; font-weight:900; margin-top:0; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
   .card.swap { animation:cardSwap .45s ease; } @keyframes cardSwap { 0% { filter:brightness(1); } 50% { filter:brightness(2.4); } 100% { filter:brightness(1); } }
   .card.live .pr { font-size:13px; bottom:10px; letter-spacing:0; }
@@ -717,7 +717,7 @@
     ["\uD83C\uDFC6","TOP TIPPER","be the first!","cardTop"],["\uD83D\uDCB0","LATEST TIP","tip me!","cardLatest"],
     ["\uD83D\uDCE3","DIRTY TALK","10 tk"],["\uD83C\uDFB5","SONG","25 tk"],["\uD83C\uDFA1","SIN WHEEL","45 tk"],
     ["\u26A1","FLASH","50 tk"],["\uD83D\uDE80","STRIP TEASE","100 tk"],["\uD83C\uDFAD","CUSTOM","Fan pick"],
-    ["\u2753","TRUTH/DARE","66 tk"],["\uD83D\uDC83","TWERK","80 tk"],["\uD83C\uDF81","MYSTERY","???"],
+    ["\u2753","TRUTH OR DARE","66 tk"],["\uD83D\uDC83","TWERK","80 tk"],["\uD83C\uDF81","MYSTERY","???"],
     ["\uD83C\uDFC6","FLEX SHOW","75 tk"]
   ];
   var topLine = "be the first!", latestLine = "tip me!";
@@ -726,7 +726,7 @@
     ["\u26A1","TIMMY ENERGY","feel the rush"],["\uD83C\uDFA1","SPIN THE WHEEL","45 tk"],
     ["\uD83D\uDC51","FAN CLUB","300 tk/mo"],["\uD83D\uDCE3","SHOUTOUT","10 tk"],
     ["\uD83C\uDFB5","SONG","25 tk"],["\uD83D\uDC55","FLASH","50 tk"],
-    ["\uD83D\uDC83","STRIP TEASE","100 tk"],["\uD83C\uDFAF","TRUTH/DARE","66 tk"],
+    ["\uD83D\uDC83","STRIP TEASE","100 tk"],["\uD83C\uDFAF","TRUTH OR DARE","66 tk"],
     ["\uD83D\uDD25","TIP RUSH","tip fast!"],["\uD83D\uDC8B","FOLLOW ME","it is free"]
   ];
   var standCards = [];
