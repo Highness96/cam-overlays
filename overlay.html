@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v14 — Hotter</title>
+<title>Big Timmy — Pro Overlay v15 — Strip Tease</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -182,7 +182,7 @@
     <div class="item">Song Request <b class="goldtext">25</b></div>
     <div class="item hot">Spin the Naughty Wheel <b>45</b></div>
     <div class="item">Flash — Shirt Off <b class="goldtext">50</b></div>
-    <div class="item hot">Oil Show <b class="goldtext">100</b></div>
+    <div class="item hot">Strip Tease <b class="goldtext">100</b></div>
   </div>
 
   <div id="board" class="panel">
@@ -238,7 +238,7 @@
 <script>
   var GOAL_TARGET = 500;
   var goalCurrent = 0, hype = 0, topAmt = 0, feedItems = [], alertTimer = null, bannerTimer = null;
-  var TICKER = ["Welcome to Big Timmy's room — things get hot here","Tip 10 for a dirty shoutout","Tip 25 and pick the song","Spin the Naughty Wheel — 45 tk","Tip 50 — flash + shirt off","Tip 100 for the oil show","That goal bar leads straight to naked — feed it!"];
+  var TICKER = ["Welcome to Big Timmy's room — things get hot here","Tip 10 for a dirty shoutout","Tip 25 and pick the song","Spin the Naughty Wheel — 45 tk","Tip 50 — flash + shirt off","Tip 100 for the strip tease","That goal bar leads straight to naked — feed it!"];
   var COLORS = ["#00e5ff","#00e676","#ffb300","#ff6d00","#ff5252","#ffffff","#ffe600"];
   function $(id){ return document.getElementById(id); }
   function snd(name){ try { var a = new Audio("audio/" + name); a.volume = 0.9; a.play(); } catch(e){} }
@@ -246,7 +246,7 @@
   /* build the spinning stand cards */
   var PRIZES = [
     ["\uD83D\uDCE3","DIRTY TALK","10 tk"],["\uD83C\uDFB5","SONG","25 tk"],["\uD83C\uDFA1","SIN WHEEL","45 tk"],
-    ["\u26A1","FLASH","50 tk"],["\uD83D\uDE80","OIL SHOW","100 tk"],["\uD83C\uDFAD","CUSTOM","Fan pick"],
+    ["\u26A1","FLASH","50 tk"],["\uD83D\uDE80","STRIP TEASE","100 tk"],["\uD83C\uDFAD","CUSTOM","Fan pick"],
     ["\u2753","TRUTH/DARE","66 tk"],["\uD83D\uDC83","TWERK","80 tk"],["\uD83C\uDF81","MYSTERY","???"],
     ["\uD83C\uDFC6","FLEX SHOW","75 tk"]
   ];
@@ -343,7 +343,7 @@
   }
 
   /* prize wheel */
-  var WHEEL = ["STRIP TEASE","FLASH","OIL SHOW","DIRTY TALK","TRUTH OR DARE","CUSTOM REQUEST","TWERK","CAM SHOW","SHIRT OFF","MYSTERY"];
+  var WHEEL = ["STRIP TEASE","FLASH","LAP DANCE","DIRTY TALK","TRUTH OR DARE","CUSTOM REQUEST","TWERK","CAM SHOW","SHIRT OFF","MYSTERY"];
   var wheelRot = 0, wheelBusy = false;
   (function buildWheel(){
     var svg = $("wheelDisc"), NS = "http://www.w3.org/2000/svg";
@@ -413,7 +413,7 @@
   function say(msg){ $("coMsg").textContent = msg; }
   var CO_TIP = ["{u} just dropped {a} tk — big energy!", "Let's gooo, {u}! {a} tk!", "{u} is showing love — {a} tk!", "Shoutout to {u} for {a} tk!", "{u} with {a} tk — the room feels it!"];
   var CO_BIG = ["WHOA. {u}. {a} tk. Legend status.", "{u} just changed the game — {a} tk!", "Everyone say thank you {u}! {a} tk!!"];
-  var CO_IDLE = ["Room's warming up — first tipper gets a shoutout!", "Spin the wheel for 45 tk — who's brave?", "The prize stand is loaded. Who's first?", "Say hi in chat — I don't bite. Timmy might.", "Goal is close-ish. A boost would hurt my feelings. Kidding — DO IT."];
+  var CO_IDLE = ["Room's warming up — first tipper gets a dirty shoutout!","Spin the Naughty Wheel for 45 tk — who's feeling lucky?","The stand is loaded with naughty prizes. Who's first?","Tip 50 and the shirt comes off. Just saying.","That goal bar is the road to naked. Feed it."];
   var CO_CLOSE = ["We are SO close to the goal — {r} tk to go!", "Only {r} tk left on the goal. Who's the hero?", "{r} tk and it's goal time. I can feel it."];
   function coOnTip(user, amount){
     coLastTip = Date.now(); coTotal += amount; coTipCount++;
@@ -438,7 +438,7 @@
   var LIL_LINES = ["I do the walking. Timmy does the stripping.",
     "Tip 50 and the shirt comes off. I just carry the sign.",
     "The Naughty Wheel fears no one. Spin it.",
-    "Oil show at 100 tk. Things get slippery.",
+    "Strip tease at 100 tk. It gets good.",
     "I moonwalk when it's quiet. Make some noise instead.",
     "That goal? Straight to naked, baby."];
   var LIL_JOKES = ["Why did the token cross the road? To tip Big Timmy, obviously.",
