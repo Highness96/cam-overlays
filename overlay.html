@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v50 — Pole spins + activities</title>
+<title>Big Timmy — Pro Overlay v51 — Decluttered</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -38,19 +38,19 @@
 
   #timer { position:absolute; top:16px; right:28px; font-size:62px; font-weight:900; letter-spacing:2px; z-index:5; color:#00e5ff; -webkit-text-fill-color:#00e5ff; text-shadow:0 0 18px rgba(0,229,255,.65); }
 
-  #menu { position:absolute; top:296px; left:24px; width:262px; padding:16px 18px; z-index:5; border-color:#ff6d00; box-shadow:0 0 22px rgba(255,109,0,.45); }
-  #menu .item { font-size:19px; font-weight:700; padding:7px 0; border-bottom:1px solid #2c2c2c; }
+  #menu { position:absolute; top:120px; left:24px; width:216px; padding:10px 12px; z-index:5; border-color:#ff6d00; box-shadow:0 0 22px rgba(255,109,0,.45); }
+  #menu .item { font-size:15px; font-weight:700; padding:4px 0; border-bottom:1px solid #2c2c2c; }
   #menu .item:last-child { border-bottom:none; }
   #menu .item b { float:right; }
   #menu .hot { color:#ffdf6b; }
 
-  #board { position:absolute; top:200px; right:24px; width:262px; padding:16px 18px; z-index:5; border-color:#00e5ff; box-shadow:0 0 22px rgba(0,229,255,.45); }
+  #board { position:absolute; top:330px; left:24px; width:216px; padding:10px 12px; z-index:5; border-color:#00e5ff; box-shadow:0 0 22px rgba(0,229,255,.45); }
   #board .row { padding:6px 0; border-bottom:1px solid #2c2c2c; }
   #board .row:last-child { border-bottom:none; }
   #board .lab { font-size:12px; letter-spacing:2px; color:#bbb; }
-  #board .who { font-size:19px; font-weight:800; }
+  #board .who { font-size:15px; font-weight:800; }
 
-  #hype { position:absolute; top:150px; left:24px; width:262px; padding:14px 18px; z-index:5; border-color:#a6ff00; box-shadow:0 0 22px rgba(166,255,0,.4); }
+  #hype { display:none; position:absolute; top:150px; left:24px; width:262px; padding:14px 18px; z-index:5; border-color:#a6ff00; box-shadow:0 0 22px rgba(166,255,0,.4); }
   #hype .track { height:12px; background:#2a2a2a; border:1px solid #d4af37; border-radius:999px; overflow:hidden; margin-top:8px; }
   #hypeFill { height:100%; width:0%; background:linear-gradient(90deg,#a6ff00,#00e676,#00e5ff); transition:width .6s ease; }
 
@@ -1091,7 +1091,7 @@
         if (now > g.until){ if (g.lapMan) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; g.el.classList.remove("dance"); g.el.classList.add("walk"); g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; }
       } else if (g.state === "walk"){
         if (g.leaving || !crowdBlock(g.x + g.dir * 2, g)) g.x += g.dir * 2.0;
-        if (Math.random() < 0.004 && g.chairI < 0 && g.poleX < 0){ g.state = "react"; g.until = now + 6000 + Math.random() * 5000; g.el.classList.remove("walk"); g.el.classList.add("dance"); }
+        if (Math.random() < 0.004 && g.chairI < 0 && g.poleX < 0 && Math.abs(g.x - 100) > 170 && Math.abs(g.x - 708) > 170){ g.state = "react"; g.until = now + 6000 + Math.random() * 5000; g.el.classList.remove("walk"); g.el.classList.add("dance"); }
         else if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + (g.sitMs || 7000); g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting"); g.el.style.bottom = "11px"; }
         else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 60000 + Math.random() * 30000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); if (g.shadow) g.shadow.remove(); }
