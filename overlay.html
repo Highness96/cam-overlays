@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v67 — Sign clear of LIVE</title>
+<title>Big Timmy — Pro Overlay v68 — Stand spaced out, text boxed in</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -83,16 +83,16 @@
   #stand { position:absolute; left:auto; right:170px; bottom:100px; width:340px; height:284px; z-index:4; text-align:center; }
   #stand .cap { display:inline-block; color:#ffe600; -webkit-text-fill-color:#ffe600; background:#050505; border:2px solid #00e5ff; box-shadow:0 0 18px rgba(0,229,255,.5); border-radius:999px;
     padding:7px 22px; font-size:18px; font-weight:900; letter-spacing:1px; position:relative; z-index:6; }
-  #standScene { width:340px; height:230px; perspective:1600px; margin-top:6px; }
+  #standScene { width:340px; height:230px; perspective:2200px; margin-top:6px; }
   #carousel { width:100%; height:100%; position:relative; transform-style:preserve-3d;
     animation: spinStand 22s linear infinite; }
   @keyframes spinStand { from{ transform: rotateY(0deg);} to{ transform: rotateY(360deg);} }
-  .card { position:absolute; left:118px; top:31px; width:104px; height:150px; background:#050505;
+  .card { position:absolute; left:122px; top:33px; width:96px; height:146px; overflow:hidden; box-sizing:border-box; background:#050505;
     border:2px solid #d4af37; border-radius:14px; backface-visibility:hidden; text-align:center;
     box-shadow: 0 4px 18px rgba(0,0,0,.8); }
   .card .ic { font-size:36px; margin-top:12px; }
   .card .nm { font-size:17px; font-weight:900; margin-top:10px; letter-spacing:1px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
-  .card .pr { position:absolute; bottom:8px; left:0; width:100%; font-size:20px; font-weight:900; margin-top:0; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  .card .pr { position:absolute; bottom:8px; left:0; width:100%; font-size:17px; padding:0 4px; box-sizing:border-box; font-weight:900; margin-top:0; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
   .card.swap { animation:cardSwap .45s ease; } @keyframes cardSwap { 0% { filter:brightness(1); } 50% { filter:brightness(2.4); } 100% { filter:brightness(1); } }
   .card.live .pr { font-size:13px; bottom:10px; letter-spacing:0; }
   #stand:after { content:""; position:absolute; bottom:-10px; left:50px; width:240px; height:28px; z-index:-1;
@@ -722,15 +722,15 @@
   var topLine = "be the first!", latestLine = "tip me!";
   var ADS = [
     ["\uD83C\uDFC6","TOP TIPPER","be the first!","cardTop"],["\uD83D\uDCB0","LATEST TIP","tip me!","cardLatest"],
-    ["\u26A1","BIG TIMMY ENERGY","feel the rush"],["\uD83C\uDFA1","SPIN THE WHEEL","45 tk"],
+    ["\u26A1","TIMMY ENERGY","feel the rush"],["\uD83C\uDFA1","SPIN THE WHEEL","45 tk"],
     ["\uD83D\uDC51","FAN CLUB","300 tk/mo"],["\uD83D\uDCE3","SHOUTOUT","10 tk"],
-    ["\uD83C\uDFB5","SONG REQUEST","25 tk"],["\uD83D\uDC55","FLASH","50 tk"],
-    ["\uD83D\uDC83","STRIP TEASE","100 tk"],["\uD83C\uDFAF","TRUTH OR DARE","66 tk"],
+    ["\uD83C\uDFB5","SONG","25 tk"],["\uD83D\uDC55","FLASH","50 tk"],
+    ["\uD83D\uDC83","STRIP TEASE","100 tk"],["\uD83C\uDFAF","TRUTH/DARE","66 tk"],
     ["\uD83D\uDD25","TIP RUSH","tip fast!"],["\uD83D\uDC8B","FOLLOW ME","it is free"]
   ];
   var standCards = [];
   (function buildStand(){
-    var car = $("carousel"), n = PRIZES.length, radius = 205;
+    var car = $("carousel"), n = PRIZES.length, radius = 260;
     PRIZES.forEach(function(p, i){
       var d = document.createElement("div"); d.className = "card"; if (p[3]){ d.id = p[3]; d.classList.add("live"); }
       d.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)";
