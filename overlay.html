@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v25 — Pole climbing and money rain</title>
+<title>Big Timmy — Pro Overlay v26 — Every girl different, nude dancers</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -223,6 +223,29 @@
   .xgirl.teal .g-bottom { background:#00bfa5; border-color:#004d40; }
   .xgirl.tan .g-head,.xgirl.tan .g-torso,.xgirl.tan .g-arm,.xgirl.tan .g-leg { background:linear-gradient(180deg,#e8b07e,#c98a54); }
 
+
+  /* nude body + individual looks */
+  .g-hips { position:absolute; top:100px; left:37px; width:46px; height:25px; z-index:1;
+    background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #6b4f35; border-radius:8px 8px 16px 16px; }
+  .g-nipples { display:none; position:absolute; top:13px; left:0; width:40px; height:10px; z-index:3; }
+  .g-nipples:before,.g-nipples:after { content:""; position:absolute; top:0; width:7px; height:7px;
+    border-radius:50%; background:#c96f6f; border:1px solid #8f4b4b; }
+  .g-nipples:before { left:8px; } .g-nipples:after { left:25px; }
+  .nude .g-bikini-top,.nude .g-bottom { display:none; }
+  .nude .g-nipples { display:block; }
+  .xgirl.redhead .g-hair { background:linear-gradient(180deg,#ffb199,#e64a19 55%,#bf360c); border-color:#6d1b00; }
+  .xgirl.redhead .g-bangs { background:linear-gradient(180deg,#ffb199,#e64a19); border-color:#6d1b00; }
+  .xgirl.platinum .g-hair { background:linear-gradient(180deg,#ffffff,#e0e0e0 55%,#bdbdbd); border-color:#757575; }
+  .xgirl.platinum .g-bangs { background:linear-gradient(180deg,#ffffff,#e0e0e0); border-color:#757575; }
+  .xgirl.hair-short .g-hair { height:98px; border-radius:42px 42px 18px 18px; }
+  .xgirl.fair .g-head,.xgirl.fair .g-torso,.xgirl.fair .g-arm,.xgirl.fair .g-leg,.xgirl.fair .g-hips { background:linear-gradient(180deg,#ffe3c2,#f7cfa5); }
+  .xgirl.deep .g-head,.xgirl.deep .g-torso,.xgirl.deep .g-arm,.xgirl.deep .g-leg,.xgirl.deep .g-hips { background:linear-gradient(180deg,#b07a45,#8d5a2b); border-color:#4a2c14; }
+  .xgirl.deep .g-nipples:before,.xgirl.deep .g-nipples:after { background:#7a3b2e; border-color:#4a2118; }
+  .xgirl.brunette .g-leg:after { background:#e53935; }
+  .xgirl.blackhair .g-leg:after { background:#00bfa5; }
+  .xgirl.redhead .g-leg:after { background:#ff7043; }
+  .xgirl.platinum .g-leg:after { background:#e0e0e0; }
+
   /* drifting gold sparkles */
   .spark { position:absolute; color:#f5d76e; pointer-events:none; z-index:2; animation: drift linear infinite; }
   @keyframes drift { from{ transform: translateY(0) rotate(0deg); opacity:0;}
@@ -312,15 +335,15 @@
   <div id="floor"></div><div id="spot1"></div><div id="spot2"></div>
   <div id="poleProp"></div><div class="poleX" style="left:150px"></div><div class="poleX" style="left:690px"></div>
 
-  <div id="lilTimmy" class="walking">
+  <div id="lilTimmy" class="walking nude">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
     <div id="lilFlip"><div id="lilGuy">
       <div class="g-hair"></div>
       <div class="g-neck"></div>
       <div class="g-head"><div class="g-eye l"></div><div class="g-eye r"></div><div class="g-blush l"></div><div class="g-blush r"></div><div class="g-lips"></div></div><div class="g-bangs"></div>
       <div class="g-arm left"></div><div class="g-arm right"></div>
-      <div class="g-torso"><div class="g-bikini-top"></div></div>
-      <div class="g-bottom"></div>
+      <div class="g-torso"><div class="g-bikini-top"></div><div class="g-nipples"></div></div>
+      <div class="g-hips"></div><div class="g-bottom"></div>
       <div class="g-leg left"></div><div class="g-leg right"></div>
     </div></div>
   </div>
@@ -681,23 +704,23 @@
 
 
   /* ===== party girls — extra dancers walk in, pole dance, walk out ===== */
-  var girls = [], girlVariants = ["brunette red", "blackhair teal tan"];
+  var girls = [], girlVariants = [ { cls: "brunette nude", s: 1.22 }, { cls: "blackhair nude tan", s: 1.34 }, { cls: "redhead nude fair hair-short", s: 1.18 }, { cls: "platinum nude", s: 1.27 }, { cls: "blackhair nude deep", s: 1.31 } ];
   function makeGirlEl(variant){
     var wrap = document.createElement("div"); wrap.className = "xgirl " + variant;
     wrap.innerHTML = '<div class="xflip"><div class="xguy">'
       + '<div class="g-hair"></div><div class="g-neck"></div>'
       + '<div class="g-head"><div class="g-eye l"></div><div class="g-eye r"></div><div class="g-blush l"></div><div class="g-blush r"></div><div class="g-lips"></div></div><div class="g-bangs"></div>'
       + '<div class="g-arm left"></div><div class="g-arm right"></div>'
-      + '<div class="g-torso"><div class="g-bikini-top"></div></div><div class="g-bottom"></div>'
+      + '<div class="g-torso"><div class="g-bikini-top"></div><div class="g-nipples"></div></div><div class="g-hips"></div><div class="g-bottom"></div>'
       + '<div class="g-leg left"></div><div class="g-leg right"></div>'
       + '</div></div>';
     document.body.appendChild(wrap); return wrap;
   }
   function spawnGirl(){
     var fromLeft = Math.random() < 0.5;
-    var el = makeGirlEl(girlVariants[Math.floor(Math.random() * girlVariants.length)]);
+    var gv = girlVariants[Math.floor(Math.random() * girlVariants.length)]; var el = makeGirlEl(gv.cls);
     var g = { el: el, flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
-      state: "walk", until: 0, poleX: [100, 640][Math.floor(Math.random() * 2)], didPole: false, dead: false };
+      scale: gv.s, state: "walk", until: 0, poleX: [100, 640][Math.floor(Math.random() * 2)], didPole: false, dead: false };
     el.classList.add("walk"); el.style.left = g.x + "px";
     girls.push(g);
     say("More dancers hitting the stage — it's a party now!");
@@ -721,7 +744,7 @@
         if (now > g.until){ g.state = "walk"; g.el.style.bottom = "52px"; g.el.classList.remove("pole"); g.el.classList.add("walk"); g.dir = (g.x < 960) ? -1 : 1; }
       }
       g.el.style.left = g.x + "px";
-      g.flip.style.transform = "scale(" + (g.dir * 1.28) + ", 1.28)";
+      g.flip.style.transform = "scale(" + (g.dir * g.scale) + ", " + g.scale + ")";
     });
   }, 30);
 
