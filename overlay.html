@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v30 — All girls chat, men throw money</title>
+<title>Big Timmy — Pro Overlay v31 — One girl per pole</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -821,11 +821,16 @@
       + '</div></div>';
     document.body.appendChild(wrap); return wrap;
   }
+  function pickGirlPole(){
+    var taken = girls.map(function(o){ return o.poleX; });
+    var free = [100, 640].filter(function(x){ return taken.indexOf(x) < 0; });
+    return free.length ? free[Math.floor(Math.random() * free.length)] : -1;
+  }
   function spawnGirl(){
     var fromLeft = Math.random() < 0.5;
     var gv = girlVariants[Math.floor(Math.random() * girlVariants.length)]; var el = makeGirlEl(gv.cls);
     var g = { el: el, bubble: el.querySelector(".xbubble"), flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
-      scale: gv.s, state: "walk", until: 0, poleX: [100, 640][Math.floor(Math.random() * 2)], didPole: false, dead: false };
+      scale: gv.s, state: "walk", until: 0, poleX: pickGirlPole(), didPole: false, dead: false };
     el.classList.add("walk"); el.style.left = g.x + "px";
     girls.push(g);
     say("More dancers hitting the stage — it's a party now!");
@@ -840,14 +845,14 @@
       if (g.dead) return;
       if (g.state === "walk"){
         g.x += g.dir * 2.0;
-        if (!g.didPole && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 9000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
+        if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 9000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); }
       } else if (g.state === "react"){
         if (now > g.until){ g.state = "walk"; g.el.classList.remove("pose", "dance"); g.el.classList.add("walk"); }
       } else if (g.state === "pole"){
         g.climb = (g.climb || 0) + 0.03;
         g.el.style.bottom = (52 + (Math.sin(g.climb) * 0.5 + 0.5) * 250) + "px";
-        if (now > g.until){ g.state = "walk"; g.el.style.bottom = "52px"; g.el.classList.remove("pole"); g.el.classList.add("walk"); g.dir = (g.x < 960) ? -1 : 1; }
+        if (now > g.until){ g.state = "walk"; g.poleX = -1; g.el.style.bottom = "52px"; g.el.classList.remove("pole"); g.el.classList.add("walk"); g.dir = (g.x < 960) ? -1 : 1; }
       }
       g.el.style.left = g.x + "px";
       g.flip.style.transform = "scale(" + (g.dir * g.scale) + ", " + g.scale + ")";
