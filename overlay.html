@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v29 — Illustrated look</title>
+<title>Big Timmy — Pro Overlay v30 — All girls chat, men throw money</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -293,6 +293,16 @@
   .xman.deep .mhead,.xman.deep .marm { background:linear-gradient(180deg,#b07a45,#8d5a2b); border-color:#4a2c14; }
   @keyframes legBob { from { transform:translateY(0); } to { transform:translateY(2px); } }
   @keyframes throwArm { 0%,100% { transform:rotate(-118deg); } 50% { transform:rotate(-168deg); } }
+
+
+  .xbubble { position:absolute; bottom:262px; left:50%; transform:translateX(-50%); max-width:210px; z-index:60;
+    background:rgba(10,10,14,.92); border:2px solid #ff2ea6; color:#fff; border-radius:14px;
+    padding:6px 10px; font-size:14px; font-weight:700; text-align:center; opacity:0; transition:opacity .25s; pointer-events:none; }
+  .xbubble.show { opacity:1; }
+  .xgirl.pose .xguy { animation: poseSway .55s ease-in-out infinite alternate; }
+  .xgirl.pose .g-arm.left { transform:rotate(38deg); }
+  .xgirl.pose .g-arm.right { transform:rotate(-128deg); }
+  .xgirl.dance .xguy { animation: lilDance .3s ease-in-out infinite; }
 
   /* drifting gold sparkles */
   .spark { position:absolute; color:#f5d76e; pointer-events:none; z-index:2; animation: drift linear infinite; }
@@ -677,6 +687,32 @@
     }, 20);
   }
 
+
+  /* a man throws a bill: it arcs from his hand and lands at the dancer's feet */
+  function throwBill(fromX, toX){
+    var b = document.createElement("div"); b.className = "bill";
+    b.textContent = Math.random() < 0.7 ? "\uD83D\uDCB5" : "\uD83D\uDCB8";
+    document.body.appendChild(b);
+    var t = 0;
+    var iv = setInterval(function(){ t += 0.045;
+      var tt = Math.min(t, 1);
+      b.style.left = (fromX + (toX - fromX) * tt) + "px";
+      b.style.top = (830 + (988 - 830) * tt - Math.sin(tt * Math.PI) * 80) + "px";
+      b.style.transform = "rotate(" + (t * 260) + "deg)";
+      if (t >= 1){ clearInterval(iv); setTimeout(function(){ b.remove(); }, 500); }
+    }, 20);
+  }
+  function heartsAt(x, n){
+    for (var i = 0; i < n; i++){
+      var h = document.createElement("div"); h.className = "heartPop"; h.textContent = "\u2764\uFE0F";
+      h.style.left = (x - 25 + Math.random() * 50) + "px"; h.style.bottom = "310px";
+      document.body.appendChild(h);
+      (function(el){ var t = 0; var iv = setInterval(function(){ t += 1;
+        el.style.bottom = (310 + t * 3) + "px"; el.style.opacity = String(1 - t / 28);
+        if (t > 28){ clearInterval(iv); el.remove(); } }, 30); })(h);
+    }
+  }
+
   function hearts(n){
     for (var i = 0; i < n; i++){
       var h = document.createElement("div"); h.className = "heartPop";
@@ -716,7 +752,7 @@
     var now = Date.now();
     if (now < lilStateUntil) {
       if (lilState === "moonwalk") { lilX -= lilDir * 2.0; }
-      if (lilState === "pole") { lilClimb += 0.028; lilEl.style.bottom = (52 + (Math.sin(lilClimb) * 0.5 + 0.5) * 250) + "px"; if (Math.random() < 0.03) spawnBill(lilX + 60); }
+      if (lilState === "pole") { lilClimb += 0.028; lilEl.style.bottom = (52 + (Math.sin(lilClimb) * 0.5 + 0.5) * 250) + "px"; }
     } else {
       if (lilState !== "walk") lilSetState("walk", 0);
       if (now >= lilPauseUntil) {
@@ -743,7 +779,7 @@
 
   /* ===== Barbie's chat brain — reacts to what chat says ===== */
   var lastChatReact = 0;
-  function handleChatText(user, text){
+  function handleChatText(user, text){ girlsChatReact(user, text);
     if (!user || !text) return;
     if (/bust1996/i.test(user)) return;
     var now = Date.now();
@@ -776,7 +812,7 @@
   var girls = [], girlVariants = [ { cls: "brunette bikini", s: 1.22 }, { cls: "blackhair topless tan bust-big", s: 1.34 }, { cls: "redhead nude fair hair-short bust-small", s: 1.18 }, { cls: "platinum bikini bust-big", s: 1.27 }, { cls: "blackhair nude deep", s: 1.31 }, { cls: "purplehair topless fair", s: 1.24 }, { cls: "brunette bikini tan bust-small", s: 1.2 } ];
   function makeGirlEl(variant){
     var wrap = document.createElement("div"); wrap.className = "xgirl " + variant;
-    wrap.innerHTML = '<div class="xflip"><div class="xguy">'
+    wrap.innerHTML = '<div class="xbubble"></div><div class="xflip"><div class="xguy">'
       + '<div class="g-hair"></div><div class="g-neck"></div>'
       + '<div class="g-head"><div class="g-eye l"></div><div class="g-eye r"></div><div class="g-blush l"></div><div class="g-blush r"></div><div class="g-lips"></div></div><div class="g-bangs"></div>'
       + '<div class="g-arm left"></div><div class="g-arm right"></div>'
@@ -788,7 +824,7 @@
   function spawnGirl(){
     var fromLeft = Math.random() < 0.5;
     var gv = girlVariants[Math.floor(Math.random() * girlVariants.length)]; var el = makeGirlEl(gv.cls);
-    var g = { el: el, flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
+    var g = { el: el, bubble: el.querySelector(".xbubble"), flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
       scale: gv.s, state: "walk", until: 0, poleX: [100, 640][Math.floor(Math.random() * 2)], didPole: false, dead: false };
     el.classList.add("walk"); el.style.left = g.x + "px";
     girls.push(g);
@@ -806,10 +842,11 @@
         g.x += g.dir * 2.0;
         if (!g.didPole && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 9000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); }
+      } else if (g.state === "react"){
+        if (now > g.until){ g.state = "walk"; g.el.classList.remove("pose", "dance"); g.el.classList.add("walk"); }
       } else if (g.state === "pole"){
         g.climb = (g.climb || 0) + 0.03;
         g.el.style.bottom = (52 + (Math.sin(g.climb) * 0.5 + 0.5) * 250) + "px";
-        if (Math.random() < 0.03) spawnBill(g.x + 60);
         if (now > g.until){ g.state = "walk"; g.el.style.bottom = "52px"; g.el.classList.remove("pole"); g.el.classList.add("walk"); g.dir = (g.x < 960) ? -1 : 1; }
       }
       g.el.style.left = g.x + "px";
@@ -851,7 +888,7 @@
         if (Math.abs(m.x - m.target) < 8){ m.state = "tip"; m.until = now + 3600; m.tipAt = 0; m.el.classList.remove("walk"); m.el.classList.add("tip"); }
         if (m.x < -220 || m.x > 2020){ m.dead = true; m.el.remove(); }
       } else if (m.state === "tip"){
-        if (now > m.tipAt){ m.tipAt = now + 450; spawnBill(m.target + (Math.random() * 70 - 35)); spawnBill(m.target + (Math.random() * 70 - 35)); }
+        if (now > m.tipAt){ m.tipAt = now + 450; throwBill(m.x + 55, m.target + (Math.random() * 60 - 30)); throwBill(m.x + 55, m.target + (Math.random() * 60 - 30)); }
         if (now > m.until){ m.state = "walk"; m.el.classList.remove("tip"); m.el.classList.add("walk"); m.dir = (m.x < 960) ? -1 : 1; m.target = (m.dir < 0) ? -260 : 2060; }
       }
       m.el.style.left = m.x + "px";
@@ -860,6 +897,45 @@
   }, 30);
   setTimeout(function(){ spawnGirl(); }, 3000);
   setTimeout(function(){ spawnGirl(); }, 9000);
+
+
+  /* ===== the party girls react to chat too, each with her own bubble ===== */
+  var girlsChatAt = 0;
+  function girlSay(g, text, ms){
+    if (!g.bubble) return;
+    g.bubble.textContent = text; g.bubble.classList.add("show");
+    clearTimeout(g.bubbleT);
+    g.bubbleT = setTimeout(function(){ g.bubble.classList.remove("show"); }, ms || 3400);
+  }
+  function girlReact(g, kind, user){
+    if (!g || g.dead || g.state === "pole") return;
+    g.state = "react"; g.until = Date.now() + 3400;
+    g.el.classList.remove("walk"); g.el.classList.remove("pose", "dance");
+    if (kind === "kiss"){ g.el.classList.add("pose"); heartsAt(g.x + 60, 4); girlSay(g, "Mwah, " + user + " \uD83D\uDC8B"); }
+    else if (kind === "pose"){ g.el.classList.add("pose"); girlSay(g, "All for you, " + user + " \uD83D\uDE18"); }
+    else if (kind === "dance"){ g.el.classList.add("dance"); girlSay(g, "Ha! You crack me up, " + user + " \uD83D\uDE02"); }
+    else if (kind === "hi"){ g.el.classList.add("pose"); girlSay(g, "Hi " + user + "! \uD83D\uDE18"); }
+    else if (kind === "bye"){ g.el.classList.add("pose"); girlSay(g, "Bye " + user + " \uD83D\uDC8B"); }
+    else if (kind === "spin"){ g.el.classList.add("pose"); girlSay(g, "Spin that wheel, " + user + "! \uD83C\uDFA1"); }
+  }
+  function girlsChatReact(user, text){
+    if (!user || !text) return;
+    if (String(user).toLowerCase() === "bust1996") return;
+    var now = Date.now();
+    if (now - girlsChatAt < 7000) return;
+    var t = String(text).toLowerCase(), kind = null;
+    if (t.indexOf("spin") >= 0 || t.indexOf("wheel") >= 0) kind = "spin";
+    else if (t.indexOf("kiss") >= 0 || t.indexOf("love you") >= 0 || t.indexOf("marry") >= 0) kind = "kiss";
+    else if (t.indexOf("pose") >= 0 || t.indexOf("sexy") >= 0 || t.indexOf("beautiful") >= 0 || t.indexOf("gorgeous") >= 0 || t.indexOf("so hot") >= 0 || t.indexOf("cute") >= 0) kind = "pose";
+    else if (t.indexOf("lol") >= 0 || t.indexOf("haha") >= 0 || t.indexOf("lmao") >= 0 || t.indexOf("funny") >= 0) kind = "dance";
+    else if (t.indexOf("hi") >= 0 || t.indexOf("hello") >= 0 || t.indexOf("hey") >= 0 || t.indexOf("hiya") >= 0 || t.indexOf("howdy") >= 0) kind = "hi";
+    else if (t.indexOf("bye") >= 0 || t.indexOf("goodbye") >= 0 || t.indexOf("goodnight") >= 0) kind = "bye";
+    if (!kind) return;
+    var cands = girls.filter(function(g){ return !g.dead && g.state === "walk"; });
+    if (!cands.length) return;
+    girlsChatAt = now;
+    girlReact(cands[Math.floor(Math.random() * cands.length)], kind, user);
+  }
 
   function handle(d){ if (!d) return;
     if (d.type === "tip") onTip(d.user, d.amount);
