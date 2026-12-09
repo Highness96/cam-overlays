@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v45 — Plasma TV</title>
+<title>Big Timmy — Pro Overlay v46 — Overlap fixes</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -435,7 +435,7 @@
   @keyframes sitSway { from { transform:rotate(-1.6deg); } to { transform:rotate(1.6deg); } }
 
   /* ===== poles in front of the couches, money gets caught ===== */
-  #poleProp,.poleX { z-index:44; bottom:38px; }
+  #poleProp,.poleX { z-index:46; bottom:38px; }
   .pool { bottom:34px; }
   .catchPop { position:absolute; font-size:20px; z-index:57; pointer-events:none; }
 
@@ -520,7 +520,7 @@
   .longSect:before { left:-16px; } .longSect:after { right:-16px; }
 
   /* ===== v45: low plasma TV between the couches — sports on, stays out of his face ===== */
-  #clubTV { position:absolute; left:585px; bottom:46px; width:440px; height:128px; z-index:42; pointer-events:none; text-align:center; }
+  #clubTV { position:absolute; left:545px; bottom:46px; width:440px; height:128px; z-index:42; pointer-events:none; text-align:center; }
   #clubTV .tvScreen { position:relative; width:440px; height:92px; margin:0 auto; overflow:hidden;
     background:linear-gradient(160deg,#0b2a1a,#14532d 55%,#0b2a1a); border:4px solid #111111; border-radius:10px;
     box-shadow:0 0 26px rgba(0,229,255,.35), 0 12px 22px rgba(0,0,0,.55); }
@@ -589,7 +589,7 @@
   <div id="poleProp"></div><div class="poleX" style="left:150px"></div>
   
   <div class="longSect" style="left:10px;width:520px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:33%"></div><div class="sec-div" style="left:66%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
-  <div class="longSect" style="left:1080px;width:360px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:50%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
+  <div class="longSect" style="left:1000px;width:330px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:50%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
 
   <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
   <div id="lilTimmy" class="walking">
@@ -1037,7 +1037,7 @@
     var seatChance = gv.cls.indexOf("nude") >= 0 ? 0.75 : (gv.cls.indexOf("topless") >= 0 ? 0.5 : 0.35);
     if (forceV || Math.random() < seatChance){
       var freeCh = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [90, 300, 1150, 1300][chairI]; polePick = -1; }
+      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [90, 300, 1090, 1240][chairI]; polePick = -1; }
     }
     var g = { el: el, bubble: el.querySelector(".xbubble"), flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
       cls: gv.cls, scale: gv.s, state: "walk", until: 0, poleX: polePick, chairI: chairI, chairX: chairX, didChair: false, sitMs: (gv.cls.indexOf("nude") >= 0 ? 270000 : (gv.cls.indexOf("topless") >= 0 ? 150000 : 90000)), didPole: false, dead: false };
@@ -1048,7 +1048,7 @@
   }
   setInterval(function(){
     girls = girls.filter(function(g){ return !g.dead; });
-    if (girls.length < 5 && Math.random() < 0.5) spawnGirl();
+    if (girls.length < 4 && Math.random() < 0.5) spawnGirl();
   }, 5000);
   setInterval(function(){
     var now = Date.now();
@@ -1104,7 +1104,7 @@
     var manChair = -1;
     if (Math.random() < 0.45){
       var fc = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[95, 305, 1155, 1305][manChair]]; }
+      if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[95, 305, 1095, 1245][manChair]]; }
     }
     if (manChair < 0) targets = [fromLeft ? 2060 : -260];
     var m = { el: el, bubble: el.querySelector(".mbubble"), flip: el.querySelector(".mflip"), x: fromLeft ? -150 : 1970, dir: fromLeft ? 1 : -1,
