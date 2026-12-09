@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v23 — Strip club</title>
+<title>Big Timmy — Pro Overlay v24 — Poles to the sides</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -309,8 +309,7 @@
 
 
   <div id="floor"></div><div id="spot1"></div><div id="spot2"></div>
-  <div id="poleProp"></div><div class="poleX" style="left:934px"></div><div class="poleX" style="left:1174px"></div>
-  <div id="couchProp"><div class="c-back"></div><div class="c-seat"></div><div class="c-arm l"></div><div class="c-arm r"></div></div>
+  <div id="poleProp"></div><div class="poleX" style="left:150px"></div><div class="poleX" style="left:690px"></div>
 
   <div id="lilTimmy" class="walking">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
@@ -679,7 +678,7 @@
     var fromLeft = Math.random() < 0.5;
     var el = makeGirlEl(girlVariants[Math.floor(Math.random() * girlVariants.length)]);
     var g = { el: el, flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
-      state: "walk", until: 0, poleX: [876, 1116][Math.floor(Math.random() * 2)], didPole: false, dead: false };
+      state: "walk", until: 0, poleX: [100, 640][Math.floor(Math.random() * 2)], didPole: false, dead: false };
     el.classList.add("walk"); el.style.left = g.x + "px";
     girls.push(g);
     say("More dancers hitting the stage — it's a party now!");
