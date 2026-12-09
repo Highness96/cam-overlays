@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v8</title>
+<title>Big Timmy — Pro Overlay v9 + AI Co-Host</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -71,6 +71,16 @@
   #standPole { width:10px; height:26px; background:#d4af37; margin:-6px auto 0 auto; }
   #standBase { width:210px; height:34px; background:#050505; border:2px solid #d4af37; border-radius:50%;
     margin:0 auto; }
+
+
+  /* AI co-host speech bar */
+  #cohost { position:absolute; bottom:56px; left:460px; width:1000px; padding:12px 18px; z-index:45;
+    display:flex; align-items:center; }
+  #coFace { width:58px; height:58px; border-radius:50%; background:#000; border:2px solid #f5d76e;
+    font-size:32px; text-align:center; line-height:58px; flex:none; animation:pulse 2.4s infinite; }
+  #coText { margin-left:16px; }
+  #coName { font-size:13px; letter-spacing:2px; color:#f5d76e; font-weight:900; }
+  #coMsg { font-size:21px; font-weight:800; line-height:1.3; }
 
   /* drifting gold sparkles */
   .spark { position:absolute; color:#f5d76e; pointer-events:none; z-index:2; animation: drift linear infinite; }
@@ -154,6 +164,12 @@
     <div id="standScene"><div id="carousel"></div></div>
     <div id="standPole"></div>
     <div id="standBase"></div>
+  </div>
+
+
+  <div id="cohost" class="panel">
+    <div id="coFace">&#129302;</div>
+    <div id="coText"><div id="coName">TIMMY AI &#9733; YOUR CO-HOST</div><div id="coMsg">Welcome in! Tip from the stand and let's have some fun.</div></div>
   </div>
 
   <div id="alert" class="panel"><div class="big goldtext" id="alertBig">TIP!</div><div class="sub" id="alertSub"></div></div>
@@ -263,10 +279,11 @@
     else { snd("tip.wav"); confetti(amount >= 45 ? 28 : 0); showAlert(user + " TIPPED " + amount + " tk!", "Thank you! \u2764"); }
     if (goalCurrent >= GOAL_TARGET){
       snd("win.wav"); confetti(80); flash();
-      showBanner("GOAL SMASHED!", "You did it — thank you! New goal coming up...");
+      showBanner("GOAL SMASHED!", "You did it — thank you! New goal coming up..."); coGoalLevel++; say("GOAL SMASHED! New goal set even higher — keep it rolling!");
       goalCurrent = 0;
       setTimeout(function(){ $("goalCurrent").textContent = "0"; $("goalFill").style.width = "0%"; }, 4000);
     }
+    coOnTip(user, amount);
     TICKER.unshift("Thanks " + user + " — " + amount + " tk!");
     renderTicker(TICKER.slice(0, 9));
   }
@@ -330,10 +347,35 @@
     $("wheelDisc").style.transform = "rotate(" + wheelRot + "deg)";
     setTimeout(function(){
       snd("win.wav"); confetti(50); flash();
-      showBanner("THE WHEEL SAYS...", WHEEL[idx] + "!");
+      showBanner("THE WHEEL SAYS...", WHEEL[idx] + "!"); say("The wheel landed on " + WHEEL[idx] + " — you know what to do, Timmy!");
       setTimeout(function(){ wrap.style.display = "none"; wheelBusy = false; }, 4500);
     }, 5500);
   }
+
+
+  /* ===== TIMMY AI — virtual co-host brain (built into the overlay) ===== */
+  var coLastTip = Date.now(), coTotal = 0, coTipCount = 0, coGoalLevel = 1, coLastMsg = -1;
+  function pick(arr){ var i; do { i = Math.floor(Math.random()*arr.length); } while (arr.length > 1 && i === coLastMsg); coLastMsg = i; return arr[i]; }
+  function say(msg){ $("coMsg").textContent = msg; }
+  var CO_TIP = ["{u} just dropped {a} tk — big energy!", "Let's gooo, {u}! {a} tk!", "{u} is showing love — {a} tk!", "Shoutout to {u} for {a} tk!", "{u} with {a} tk — the room feels it!"];
+  var CO_BIG = ["WHOA. {u}. {a} tk. Legend status.", "{u} just changed the game — {a} tk!", "Everyone say thank you {u}! {a} tk!!"];
+  var CO_IDLE = ["Room's warming up — first tipper gets a shoutout!", "Spin the wheel for 45 tk — who's brave?", "The prize stand is loaded. Who's first?", "Say hi in chat — I don't bite. Timmy might.", "Goal is close-ish. A boost would hurt my feelings. Kidding — DO IT."];
+  var CO_CLOSE = ["We are SO close to the goal — {r} tk to go!", "Only {r} tk left on the goal. Who's the hero?", "{r} tk and it's goal time. I can feel it."];
+  function coOnTip(user, amount){
+    coLastTip = Date.now(); coTotal += amount; coTipCount++;
+    if (amount >= 100) say(pick(CO_BIG).replace("{u}", user).replace("{a}", amount));
+    else say(pick(CO_TIP).replace("{u}", user).replace("{a}", amount));
+    var left = GOAL_TARGET * coGoalLevel - (coTotal % (GOAL_TARGET * coGoalLevel) || 0);
+    if (coTipCount > 1 && coTipCount % 10 === 0) setTimeout(function(){ say(coTipCount + " tips tonight and counting — this room is on fire!"); }, 6000);
+  }
+  setInterval(function(){
+    if (Date.now() - coLastTip > 90000){
+      var remain = GOAL_TARGET - goalCurrent;
+      if (goalCurrent > GOAL_TARGET * 0.6) say(pick(CO_CLOSE).replace("{r}", remain));
+      else say(pick(CO_IDLE));
+      coLastTip = Date.now() - 45000;
+    }
+  }, 15000);
 
   function handle(d){ if (!d) return;
     if (d.type === "tip") onTip(d.user, d.amount);
