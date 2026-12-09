@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v66 — Freeze fix + orbit fix</title>
+<title>Big Timmy — Pro Overlay v67 — Sign clear of LIVE</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -24,7 +24,7 @@
   #live { position:absolute; top:20px; left:24px; background:#c40000; color:#fff; font-weight:900;
     font-size:17px; letter-spacing:2px; padding:7px 16px; border-radius:999px; animation:pulse 1.6s infinite; z-index:5; }
   @keyframes pulse { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.08);} }
-  #name { position:absolute; top:96px; left:24px; font-size:36px; font-weight:900; letter-spacing:1px; z-index:5; background:linear-gradient(180deg,#1b1b22,#0c0c10); border:2px solid #d4af37; border-radius:14px; padding:10px 22px 12px; box-shadow:0 10px 30px rgba(0,0,0,.55); transform-origin:50% -96px; animation:signSway 6s ease-in-out infinite alternate; }
+  #name { position:absolute; top:96px; left:176px; font-size:36px; font-weight:900; letter-spacing:1px; z-index:5; background:linear-gradient(180deg,#1b1b22,#0c0c10); border:2px solid #d4af37; border-radius:14px; padding:10px 22px 12px; box-shadow:0 10px 30px rgba(0,0,0,.55); transform-origin:50% -96px; animation:signSway 6s ease-in-out infinite alternate; }
   #name:before, #name:after { content:""; position:absolute; top:-96px; width:5px; height:96px; background:repeating-linear-gradient(180deg,#8a8a95 0 6px,#3a3a42 6px 12px); border-radius:3px; }
   #name:before { left:56px; } #name:after { right:56px; }
   #name small { display:block; font-size:14px; letter-spacing:3px; color:#f5d76e; margin-top:2px; }
@@ -51,7 +51,7 @@
   .b3 { background:linear-gradient(180deg, rgba(255,213,74,.85), rgba(255,213,74,0)); animation-duration:5.6s; }
   .b4 { background:linear-gradient(180deg, rgba(179,102,255,.85), rgba(179,102,255,0)); animation-duration:6.8s; }
   @keyframes beamSway { from { transform:rotate(-4.5deg); } to { transform:rotate(4.5deg); } }
-  #disco { position:absolute; left:150px; top:176px; width:110px; height:196px; z-index:4; pointer-events:none; }
+  #disco { position:absolute; left:296px; top:176px; width:110px; height:196px; z-index:4; pointer-events:none; }
   .dchain { width:4px; height:42px; margin:0 auto; background:repeating-linear-gradient(180deg,#9a9aa5 0 5px,#3a3a42 5px 10px); }
   .dball { width:78px; height:78px; margin:0 auto; border-radius:50%; position:relative; overflow:hidden; background:radial-gradient(circle at 32% 28%, #ffffff, #d7dee3 26%, #8fa3ad 52%, #546e7a 78%, #37474f); box-shadow:0 0 34px rgba(180,220,255,.5), inset 0 0 18px rgba(255,255,255,.35); animation:discoSpin 9s linear infinite; }
   .dball:before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(255,255,255,.30) 0 3px, transparent 3px 13px); }
