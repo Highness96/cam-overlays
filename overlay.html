@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v32 — Club chairs</title>
+<title>Big Timmy — Pro Overlay v33 — Arms fixed, sectional, conversations</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -378,6 +378,27 @@
   .g-leg:after { width:15px; }
   #lilGuy,.xguy { filter:drop-shadow(0 6px 5px rgba(0,0,0,.35)); }
   .xman .mflip { filter:drop-shadow(0 6px 5px rgba(0,0,0,.35)); }
+
+  /* ===== v33 fixes: natural arms, bikini over the bust, sectional, man bubbles ===== */
+  .g-arm.left { transform:rotate(5deg); }
+  .g-arm.right { transform:rotate(-5deg); }
+  #lilTimmy.walking .g-arm.right { transform:rotate(-5deg); animation: lilSwing .26s ease-in-out infinite alternate-reverse; }
+  .xgirl.walk .g-arm.right { transform:rotate(-5deg); animation: lilSwing .26s ease-in-out infinite alternate-reverse; }
+  .g-bikini-top { width:36px; z-index:2; }
+  #sectional { position:absolute; left:980px; bottom:48px; width:380px; height:110px; z-index:43; pointer-events:none; }
+  #sectional .sec-back { position:absolute; bottom:46px; left:0; width:380px; height:64px;
+    background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:16px 16px 8px 8px; }
+  #sectional .sec-back:before { content:""; position:absolute; top:6px; bottom:6px; left:124px; width:3px;
+    background:rgba(0,0,0,.35); box-shadow:128px 0 0 rgba(0,0,0,.35); }
+  #sectional .sec-seat { position:absolute; bottom:34px; left:-8px; width:396px; height:22px;
+    background:linear-gradient(180deg,#7b1fa2,#4a105e); border:2px solid #1c0424; border-radius:10px; }
+  #sectional:before,#sectional:after { content:""; position:absolute; bottom:34px; width:26px; height:58px;
+    background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:10px; z-index:2; }
+  #sectional:before { left:-16px; } #sectional:after { right:-16px; }
+  .mbubble { position:absolute; bottom:262px; left:50%; transform:translateX(-50%); max-width:210px; z-index:60;
+    background:rgba(10,10,14,.92); border:2px solid #ffd54a; color:#fff; border-radius:14px;
+    padding:6px 10px; font-size:14px; font-weight:700; text-align:center; opacity:0; transition:opacity .25s; pointer-events:none; }
+  .mbubble.show { opacity:1; }
 </style>
 </head>
 <body>
@@ -428,7 +449,7 @@
 
   <div id="floor"></div><div id="spot1"></div><div id="spot2"></div>
   <div id="poleProp"></div><div class="poleX" style="left:150px"></div><div class="poleX" style="left:690px"></div>
-  <div class="clubChair" style="left:300px"><div class="cback"></div><div class="cseat"></div></div><div class="clubChair chair-red" style="left:1080px"><div class="cback"></div><div class="cseat"></div></div><div class="clubChair chair-teal" style="left:1330px"><div class="cback"></div><div class="cseat"></div></div>
+  <div class="clubChair" style="left:300px"><div class="cback"></div><div class="cseat"></div></div><div id="sectional"><div class="sec-back"></div><div class="sec-seat"></div></div>
 
   <div id="lilTimmy" class="walking">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
@@ -845,11 +866,13 @@
   }
   function spawnGirl(){
     var fromLeft = Math.random() < 0.5;
+    var startEdge = fromLeft ? -160 : 1960;
+    for (var si = 0; si < girls.length; si++){ if (Math.abs(girls[si].x - startEdge) < 150) return; }
     var gv = girlVariants[Math.floor(Math.random() * girlVariants.length)]; var el = makeGirlEl(gv.cls);
     var polePick = pickGirlPole(), chairI = -1, chairX = 0;
     if (Math.random() < 0.4){
       var freeCh = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [282, 1062, 1312][chairI]; polePick = -1; }
+      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [282, 1010, 1240][chairI]; polePick = -1; }
     }
     var g = { el: el, bubble: el.querySelector(".xbubble"), flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
       scale: gv.s, state: "walk", until: 0, poleX: polePick, chairI: chairI, chairX: chairX, didChair: false, didPole: false, dead: false };
@@ -889,7 +912,7 @@
   var men = [], manShirts = ["", "shirt-red", "shirt-blue", "shirt-green"];
   function makeManEl(cls){
     var wrap = document.createElement("div"); wrap.className = "xman " + cls;
-    wrap.innerHTML = '<div class="mflip"><div class="mcap"></div><div class="mhead"></div>'
+    wrap.innerHTML = '<div class="mbubble"></div><div class="mflip"><div class="mcap"></div><div class="mhead"></div>'
       + '<div class="marm left"></div><div class="marm right"></div>'
       + '<div class="mtorso"></div><div class="mlegs"></div></div>';
     document.body.appendChild(wrap); return wrap;
@@ -902,9 +925,9 @@
     var manChair = -1;
     if (Math.random() < 0.45){
       var fc = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[287, 1067, 1317][manChair]]; }
+      if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[287, 1015, 1245][manChair]]; }
     }
-    var m = { el: el, flip: el.querySelector(".mflip"), x: fromLeft ? -150 : 1970, dir: fromLeft ? 1 : -1,
+    var m = { el: el, bubble: el.querySelector(".mbubble"), flip: el.querySelector(".mflip"), x: fromLeft ? -150 : 1970, dir: fromLeft ? 1 : -1,
       chairI: manChair, state: "walk", target: targets[Math.floor(Math.random() * targets.length)], until: 0, tipAt: 0,
       dead: false, scale: 1.22 + Math.random() * 0.12 };
     el.classList.add("walk"); el.style.left = m.x + "px";
@@ -974,6 +997,40 @@
     girlsChatAt = now;
     girlReact(cands[Math.floor(Math.random() * cands.length)], kind, user);
   }
+
+
+  /* ===== full conversations: a seated guy and a dancer talk back and forth ===== */
+  var convoBusy = false;
+  var CONVOS = [
+    ["Hi handsome, enjoying the show?", "Best seat in the house, beautiful.", "You gonna take care of your favorite dancer?", "Already planning on it, sweetheart."],
+    ["You come here often?", "Only when you're on stage.", "Then stick around, the night is young.", "I am not going anywhere."],
+    ["Did you like my pole routine?", "Every second of it.", "Keep watching, it gets better.", "Then keep those tips coming, baby."],
+    ["You look lonely over here.", "Not anymore, gorgeous.", "Good. I like an audience.", "And I like the view."]
+  ];
+  function manSay(m, text, ms){
+    if (!m.bubble) return;
+    m.bubble.textContent = text; m.bubble.classList.add("show");
+    clearTimeout(m.bubbleT);
+    m.bubbleT = setTimeout(function(){ m.bubble.classList.remove("show"); }, ms || 2600);
+  }
+  setInterval(function(){
+    if (convoBusy) return;
+    var sm = null, sg = null, i;
+    for (i = 0; i < men.length; i++){ if (!men[i].dead && men[i].state === "sit"){ sm = men[i]; break; } }
+    if (!sm) return;
+    for (i = 0; i < girls.length; i++){ if (!girls[i].dead && girls[i].state === "chair"){ sg = girls[i]; break; } }
+    if (!sg) return;
+    convoBusy = true;
+    sm.dir = (sg.x > sm.x) ? 1 : -1;
+    sg.dir = (sm.x > sg.x) ? 1 : -1;
+    var lines = CONVOS[Math.floor(Math.random() * CONVOS.length)];
+    lines.forEach(function(line, idx){
+      setTimeout(function(){
+        if (idx % 2 === 0) girlSay(sg, line, 2600); else manSay(sm, line, 2600);
+      }, idx * 2700);
+    });
+    setTimeout(function(){ convoBusy = false; }, lines.length * 2700 + 600);
+  }, 5000);
 
   function handle(d){ if (!d) return;
     if (d.type === "tip") onTip(d.user, d.amount);
