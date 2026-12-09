@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v63 — Every man unique</title>
+<title>Big Timmy — Pro Overlay v64 — Stand ads + hanging sign</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -27,7 +27,10 @@
   #name { position:absolute; top:64px; left:24px; font-size:36px; font-weight:900; letter-spacing:1px; z-index:5; }
   #name small { display:block; font-size:14px; letter-spacing:3px; color:#f5d76e; margin-top:2px; }
 
-  #goal { position:absolute; top:20px; left:610px; width:700px; padding:14px 0 16px 0; text-align:center; border-radius:999px; z-index:5; border-color:#ffb300; box-shadow:0 0 22px rgba(255,179,0,.45); }
+  #goal { position:absolute; top:66px; left:610px; transform-origin:50% -66px; animation:signSway 5s ease-in-out infinite alternate; width:700px; padding:14px 0 16px 0; text-align:center; border-radius:999px; z-index:5; border-color:#ffb300; box-shadow:0 0 22px rgba(255,179,0,.45); }
+  #goal:before, #goal:after { content:""; position:absolute; top:-66px; width:5px; height:66px; background:repeating-linear-gradient(180deg,#8a8a95 0 6px,#3a3a42 6px 12px); border-radius:3px; }
+  #goal:before { left:90px; } #goal:after { right:90px; }
+  @keyframes signSway { from { transform:rotate(-1.1deg); } to { transform:rotate(1.1deg); } }
   #goal .row { font-size:24px; font-weight:900; text-transform:uppercase; letter-spacing:1px; padding:0 26px; }
   #goal .track { width:620px; height:16px; background:#2a2a2a; border:1px solid #d4af37; border-radius:999px;
     overflow:hidden; margin:10px auto 0 auto; }
@@ -38,13 +41,13 @@
 
   #timer { position:absolute; top:16px; right:28px; font-size:62px; font-weight:900; letter-spacing:2px; z-index:5; color:#00e5ff; -webkit-text-fill-color:#00e5ff; text-shadow:0 0 18px rgba(0,229,255,.65); }
 
-  #menu { position:absolute; top:120px; left:24px; width:216px; padding:10px 12px; z-index:5; border-color:#ff6d00; box-shadow:0 0 22px rgba(255,109,0,.45); }
+  #menu { display:none; position:absolute; top:120px; left:24px; width:216px; padding:10px 12px; z-index:5; border-color:#ff6d00; box-shadow:0 0 22px rgba(255,109,0,.45); }
   #menu .item { font-size:15px; font-weight:700; padding:4px 0; border-bottom:1px solid #2c2c2c; }
   #menu .item:last-child { border-bottom:none; }
   #menu .item b { float:right; }
   #menu .hot { color:#ffdf6b; }
 
-  #board { position:absolute; top:330px; left:24px; width:216px; padding:10px 12px; z-index:5; border-color:#00e5ff; box-shadow:0 0 22px rgba(0,229,255,.45); }
+  #board { display:none; position:absolute; top:330px; left:24px; width:216px; padding:10px 12px; z-index:5; border-color:#00e5ff; box-shadow:0 0 22px rgba(0,229,255,.45); }
   #board .row { padding:6px 0; border-bottom:1px solid #2c2c2c; }
   #board .row:last-child { border-bottom:none; }
   #board .lab { font-size:12px; letter-spacing:2px; color:#bbb; }
@@ -68,6 +71,7 @@
   .card .ic { font-size:36px; margin-top:12px; }
   .card .nm { font-size:17px; font-weight:900; margin-top:10px; letter-spacing:1px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
   .card .pr { position:absolute; bottom:8px; left:0; width:100%; font-size:20px; font-weight:900; margin-top:0; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  .card.live .pr { font-size:13px; bottom:10px; letter-spacing:0; }
   #stand:after { content:""; position:absolute; bottom:-10px; left:50px; width:240px; height:28px; z-index:-1;
     background:radial-gradient(ellipse at center, rgba(0,0,0,.7), rgba(0,0,0,0) 70%); border-radius:50%; }
   #standPole { width:10px; height:14px; background:linear-gradient(180deg,#00e5ff,#ffb300); margin:0 auto; }
@@ -685,15 +689,16 @@
 
   /* build the spinning stand cards */
   var PRIZES = [
+    ["\uD83C\uDFC6","TOP TIPPER","be the first!","cardTop"],["\uD83D\uDCB0","LATEST TIP","tip me!","cardLatest"],
     ["\uD83D\uDCE3","DIRTY TALK","10 tk"],["\uD83C\uDFB5","SONG","25 tk"],["\uD83C\uDFA1","SIN WHEEL","45 tk"],
     ["\u26A1","FLASH","50 tk"],["\uD83D\uDE80","STRIP TEASE","100 tk"],["\uD83C\uDFAD","CUSTOM","Fan pick"],
     ["\u2753","TRUTH/DARE","66 tk"],["\uD83D\uDC83","TWERK","80 tk"],["\uD83C\uDF81","MYSTERY","???"],
     ["\uD83C\uDFC6","FLEX SHOW","75 tk"]
   ];
   (function buildStand(){
-    var car = $("carousel"), n = PRIZES.length, radius = 195;
+    var car = $("carousel"), n = PRIZES.length, radius = 215;
     PRIZES.forEach(function(p, i){
-      var d = document.createElement("div"); d.className = "card";
+      var d = document.createElement("div"); d.className = "card"; if (p[3]){ d.id = p[3]; d.classList.add("live"); }
       d.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)";
       var GRADS = ['linear-gradient(160deg,#2979ff,#00e5ff)','linear-gradient(160deg,#00c853,#a6ff00)','linear-gradient(160deg,#ff6d00,#ffb300)','linear-gradient(160deg,#ff1744,#ff6d00)','linear-gradient(160deg,#00bfa5,#00e5ff)','linear-gradient(160deg,#1565c0,#00b0ff)','linear-gradient(160deg,#33691e,#00c853)','linear-gradient(160deg,#e65100,#ffb300)','linear-gradient(160deg,#00897b,#00e676)','linear-gradient(160deg,#b71c1c,#ff5252)'];
       d.style.background = GRADS[i % GRADS.length]; d.style.borderColor = '#ffffff';
@@ -777,7 +782,7 @@
       goalCurrent = 0;
       setTimeout(function(){ $("goalCurrent").textContent = "0"; $("goalFill").style.width = "0%"; }, 4000);
     }
-    tvShowTip(user, amount); setExpr(lilEl, amount >= 100 ? "expr-grin" : "expr-wow"); girls.forEach(function(g){ if (!g.dead) setExpr(g.el, Math.random() < 0.5 ? "expr-wow" : "expr-grin"); }); men.forEach(function(m){ if (!m.dead) setExpr(m.el, "expr-grin"); }); coOnTip(user, amount); lilReactTip(user, amount);
+    tvShowTip(user, amount); var ctp = document.querySelector("#cardTop .pr"); if (ctp) ctp.textContent = $("topUser").textContent; var clp = document.querySelector("#cardLatest .pr"); if (clp) clp.textContent = user + " " + amount + "tk"; setExpr(lilEl, amount >= 100 ? "expr-grin" : "expr-wow"); girls.forEach(function(g){ if (!g.dead) setExpr(g.el, Math.random() < 0.5 ? "expr-wow" : "expr-grin"); }); men.forEach(function(m){ if (!m.dead) setExpr(m.el, "expr-grin"); }); coOnTip(user, amount); lilReactTip(user, amount);
     TICKER.unshift("Thanks " + user + " — " + amount + " tk!");
     renderTicker(TICKER.slice(0, 9));
   }
