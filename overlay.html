@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v62 — TV commercials</title>
+<title>Big Timmy — Pro Overlay v63 — Every man unique</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -287,6 +287,12 @@
     background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #5d4126; border-radius:45% 45% 48% 48%; }
   .xman .mcap { position:absolute; top:-7px; left:31px; width:48px; height:18px; z-index:4;
     background:#263238; border:2px solid #10181c; border-radius:16px 16px 4px 4px; }
+  .xman.cap-red .mcap { background:#b71c1c; border-color:#5d0d0d; }
+  .xman.cap-blue .mcap { background:#1565c0; border-color:#0d2f57; }
+  .xman.cap-white .mcap { background:#e8e8ec; border-color:#9a9aa2; }
+  .xman.cap-red .mcap:after { background:#b71c1c; }
+  .xman.cap-blue .mcap:after { background:#1565c0; }
+  .xman.cap-white .mcap:after { background:#e8e8ec; }
   .xman .mcap:after { content:""; position:absolute; right:-16px; top:10px; width:20px; height:6px;
     background:#263238; border:2px solid #10181c; border-radius:4px; }
   .xman .mtorso { position:absolute; top:44px; left:28px; width:54px; height:62px; z-index:2;
@@ -1218,7 +1224,10 @@
     var fromLeft = true;
     for (var mg = 0; mg < men.length; mg++){ if (Math.abs(men[mg].x + 150) < 170) return; }
     for (var gg = 0; gg < girls.length; gg++){ if (girls[gg].x < 40) return; }
-    var cls = manShirts[Math.floor(Math.random() * manShirts.length)] + (Math.random() < 0.35 ? " deep" : "");
+    var manVariants = ["", "shirt-red cap-red", "shirt-blue cap-blue", "shirt-green cap-white", "shirt-red deep", "shirt-blue deep cap-red", "shirt-green deep cap-blue", "deep cap-white"];
+    var inUseM = men.map(function(o){ return o.cls; });
+    var poolM = manVariants.filter(function(v){ return inUseM.indexOf(v) < 0; });
+    var cls = poolM.length ? poolM[Math.floor(Math.random() * poolM.length)] : manVariants[Math.floor(Math.random() * manVariants.length)];
     var el = makeManEl(cls);
     var targets = [2060];
     var manChair = -1;
@@ -1230,7 +1239,7 @@
     if (manChair < 0){ var fs = standTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fs.length){ standI = fs[Math.floor(Math.random() * fs.length)]; standTaken[standI] = true; targets = [[540, 880][standI]]; } }
     var m = { el: el, bubble: el.querySelector(".mbubble"), flip: el.querySelector(".mflip"), x: fromLeft ? -150 : 1970, dir: fromLeft ? 1 : -1,
       chairI: manChair, standI: standI, lapGirl: null, state: "walk", target: targets[Math.floor(Math.random() * targets.length)], until: 0, tipAt: 0,
-      dead: false, scale: 1.22 + Math.random() * 0.12 };
+      cls: cls, dead: false, scale: 1.22 + Math.random() * 0.12 };
     el.classList.add("walk"); el.style.left = m.x + "px";
     m.shadow = document.createElement("div"); m.shadow.className = "charShadow"; document.body.appendChild(m.shadow);
     men.push(m);
