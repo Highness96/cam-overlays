@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v46 — Overlap fixes</title>
+<title>Big Timmy — Pro Overlay v47 — No-overlap pass</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -161,7 +161,7 @@
     box-shadow:0 0 26px rgba(255,179,0,.65); }
   #lampProp:after { content:""; position:absolute; bottom:-4px; left:-11px; width:32px; height:9px;
     background:#4e342e; border-radius:50%; }
-  #poleProp { position:absolute; left:1380px; bottom:48px; width:12px; height:470px; z-index:3;
+  #poleProp { position:absolute; left:1340px; bottom:48px; width:12px; height:470px; z-index:3;
     background:linear-gradient(90deg,#9e9e9e,#ffffff 45%,#bdbdbd 60%,#757575); border-radius:6px;
     box-shadow:0 0 14px rgba(255,255,255,.35); }
   .poleX { position:absolute; bottom:48px; width:12px; height:470px; z-index:3;
@@ -1025,7 +1025,7 @@
     return free.length ? free[Math.floor(Math.random() * free.length)] : -1;
   }
   function spawnGirl(forceV){
-    var fromLeft = Math.random() < 0.5;
+    var fromLeft = true;
     var startEdge = fromLeft ? -160 : 1960;
     for (var si = 0; si < girls.length; si++){ if (Math.abs(girls[si].x - startEdge) < 150) return; }
     var inUse = girls.map(function(o){ return o.cls; });
@@ -1097,7 +1097,7 @@
     document.body.appendChild(wrap); return wrap;
   }
   function spawnMan(){
-    var fromLeft = Math.random() < 0.5;
+    var fromLeft = true;
     var cls = manShirts[Math.floor(Math.random() * manShirts.length)] + (Math.random() < 0.35 ? " deep" : "");
     var el = makeManEl(cls);
     var targets = [160, 434, 700, 900];
