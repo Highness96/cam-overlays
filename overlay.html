@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v33 — Arms fixed, sectional, conversations</title>
+<title>Big Timmy — Pro Overlay v34 — 3D club</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -399,6 +399,31 @@
     background:rgba(10,10,14,.92); border:2px solid #ffd54a; color:#fff; border-radius:14px;
     padding:6px 10px; font-size:14px; font-weight:700; text-align:center; opacity:0; transition:opacity .25s; pointer-events:none; }
   .mbubble.show { opacity:1; }
+
+  /* ===== v34: full 3D-depth upgrade ===== */
+  #stageTop { position:absolute; left:40px; bottom:52px; width:1340px; height:16px; z-index:2; pointer-events:none;
+    background:linear-gradient(180deg,#46204e,#24102a); clip-path:polygon(2% 0, 98% 0, 100% 100%, 0 100%); }
+  #stageFront { position:absolute; left:40px; bottom:40px; width:1340px; height:12px; z-index:2; pointer-events:none;
+    background:linear-gradient(180deg,#170a1c,#0d0510); }
+  .pool { position:absolute; bottom:46px; width:76px; height:16px; z-index:2; pointer-events:none; border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(255,46,166,.4), rgba(255,46,166,0) 70%); }
+  #pit { position:absolute; left:60px; bottom:48px; width:760px; height:110px; z-index:43; pointer-events:none; }
+  #pit .sec-back { position:absolute; bottom:46px; left:0; width:760px; height:64px;
+    background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:16px 16px 8px 8px; }
+  #pit .sec-back:before { content:""; position:absolute; top:6px; bottom:6px; left:250px; width:3px;
+    background:rgba(0,0,0,.35); box-shadow:253px 0 0 rgba(0,0,0,.35); }
+  #pit .sec-seat { position:absolute; bottom:34px; left:-8px; width:776px; height:22px;
+    background:linear-gradient(180deg,#7b1fa2,#4a105e); border:2px solid #1c0424; border-radius:10px; }
+  #pit:before,#pit:after { content:""; position:absolute; bottom:34px; width:26px; height:58px; z-index:2;
+    background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:10px; }
+  #pit:before { left:-16px; } #pit:after { right:-16px; }
+  .sec-top { position:absolute; bottom:104px; left:6px; height:16px; z-index:1;
+    background:linear-gradient(180deg,#a844c4,#5e1a75); border:2px solid #1c0424; border-radius:6px; transform:skewX(-24deg); }
+  #sectional .sec-top { width:368px; }
+  #pit .sec-top { width:748px; }
+  #menu,#board,#hype,#goal,#cohost,#alertBox { box-shadow:0 14px 30px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -10px 18px rgba(0,0,0,.35); }
+  #standCap { box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.2); }
+  .clubChair,#sectional,#pit { filter:drop-shadow(0 10px 10px rgba(0,0,0,.5)); }
 </style>
 </head>
 <body>
@@ -447,9 +472,10 @@
 
 
 
-  <div id="floor"></div><div id="spot1"></div><div id="spot2"></div>
+  <div id="floor"></div><div id="stageFront"></div><div id="stageTop"></div><div class="pool" style="left:118px"></div><div class="pool" style="left:392px"></div><div class="pool" style="left:658px"></div><div id="spot1"></div><div id="spot2"></div>
   <div id="poleProp"></div><div class="poleX" style="left:150px"></div><div class="poleX" style="left:690px"></div>
-  <div class="clubChair" style="left:300px"><div class="cback"></div><div class="cseat"></div></div><div id="sectional"><div class="sec-back"></div><div class="sec-seat"></div></div>
+  <div class="clubChair" style="left:860px"><div class="cback"></div><div class="cseat"></div></div><div id="sectional"><div class="sec-top"></div><div class="sec-back"></div><div class="sec-seat"></div></div>
+  <div id="pit"><div class="sec-top"></div><div class="sec-back"></div><div class="sec-seat"></div></div>
 
   <div id="lilTimmy" class="walking">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
@@ -858,7 +884,7 @@
       + '</div></div>';
     document.body.appendChild(wrap); return wrap;
   }
-  var chairTaken = [false, false, false];
+  var chairTaken = [false, false, false, false];
   function pickGirlPole(){
     var taken = girls.map(function(o){ return o.poleX; });
     var free = [100, 640].filter(function(x){ return taken.indexOf(x) < 0; });
@@ -872,7 +898,7 @@
     var polePick = pickGirlPole(), chairI = -1, chairX = 0;
     if (Math.random() < 0.4){
       var freeCh = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [282, 1010, 1240][chairI]; polePick = -1; }
+      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [190, 570, 1130, 842][chairI]; polePick = -1; }
     }
     var g = { el: el, bubble: el.querySelector(".xbubble"), flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
       scale: gv.s, state: "walk", until: 0, poleX: polePick, chairI: chairI, chairX: chairX, didChair: false, didPole: false, dead: false };
@@ -925,7 +951,7 @@
     var manChair = -1;
     if (Math.random() < 0.45){
       var fc = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[287, 1015, 1245][manChair]]; }
+      if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[195, 575, 1135, 847][manChair]]; }
     }
     var m = { el: el, bubble: el.querySelector(".mbubble"), flip: el.querySelector(".mflip"), x: fromLeft ? -150 : 1970, dir: fromLeft ? 1 : -1,
       chairI: manChair, state: "walk", target: targets[Math.floor(Math.random() * targets.length)], until: 0, tipAt: 0,
