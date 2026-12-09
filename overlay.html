@@ -4,117 +4,162 @@
 <meta charset="UTF-8">
 <title>Big Timmy — Full Scene 1920x1080</title>
 <style>
-  /* OBS-SAFE: no blur filters (breaks OBS CEF), no gradients, no external fonts.
-     Transparent page, solid dark panels only where text sits. Cam shows through. */
+  /* SOLID version for Chaturbate: opaque black panels, gold borders, big readable text.
+     No see-through panels, no blur. Middle stays clear so the cam shows. */
   html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; background: transparent;
     overflow: hidden; font-family: Arial, Helvetica, sans-serif; color: #ffffff; }
   .panel { background: #000000; border: 2px solid #d4af37; }
-  .shadow-text { text-shadow: 0 1px 3px #000000; }
-  #goal { position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
-    width: 560px; padding: 10px 18px 12px; border-radius: 999px;
-    display: flex; flex-direction: column; gap: 6px; }
-  #goal .row { display: flex; justify-content: space-between; font-size: 19px; font-weight: 800;
-    text-transform: uppercase; letter-spacing: 1px; }
-  #goal .row .t { color: #f5d76e; }
-  #goal .track { width: 100%; height: 10px; background: #000000; border-radius: 999px;
-    overflow: hidden; border: 2px solid #d4af37; }
+  .gold { color: #f5d76e; }
+
+  #goal { position: absolute; top: 18px; left: 660px; width: 600px; padding: 12px 0 14px 0;
+    border-radius: 999px; text-align: center; }
+  #goal .row { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+  #goal .track { width: 540px; height: 12px; background: #333333; border: 1px solid #d4af37;
+    border-radius: 999px; overflow: hidden; margin: 8px auto 0 auto; }
   #goal .fill { height: 100%; width: 0%; background: #d4af37; }
-  #rush { position: absolute; top: 18px; left: 20px; width: 220px; padding: 10px 14px; border-radius: 14px; }
-  #rush .label { font-size: 14px; font-weight: 800; letter-spacing: 2px; color: #f5d76e;
-    text-transform: uppercase; }
-  #rush .val { font-size: 26px; font-weight: 900; }
-  #rush .track { height: 8px; background: #000000; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+
+  #rush { position: absolute; top: 18px; left: 20px; width: 250px; padding: 12px 16px; border-radius: 14px; }
+  #rush .label { font-size: 16px; font-weight: 900; letter-spacing: 2px; color: #f5d76e; }
+  #rush .val { font-size: 30px; font-weight: 900; }
+  #rush .track { height: 9px; background: #333333; border-radius: 999px; overflow: hidden; margin-top: 6px; }
   #rush .fill { height: 100%; width: 0%; background: #d4af37; }
-  #rush .hint { font-size: 12px; margin-top: 4px; }
-  #timer { position: absolute; top: 18px; right: 24px; font-size: 56px; font-weight: 900;
-    color: #f5d76e; letter-spacing: 2px; text-shadow: 0 2px 6px #000000; }
-  #latest { position: absolute; top: 92px; left: 50%; transform: translateX(-50%);
-    padding: 6px 18px; border-radius: 999px; font-size: 16px; font-weight: 700; display: none; }
-  #latest b { color: #f5d76e; }
-  #next { position: absolute; top: 50%; right: 24px; transform: translateY(-50%);
-    width: 260px; padding: 16px; border-radius: 16px; text-align: center; display: none; }
-  #next .lock { font-size: 28px; }
-  #next .t { font-size: 18px; font-weight: 900; color: #f5d76e; text-transform: uppercase; letter-spacing: 1px; }
-  #next .d { font-size: 15px; margin-top: 6px; }
-  #ticker { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; display: flex;
-    align-items: center; overflow: hidden; border-top: 1px solid #d4af37; background: #000000; }
-  #tickerTrack { display: flex; gap: 48px; white-space: nowrap; padding-left: 100%;
-    animation: scroll 30s linear infinite; font-size: 17px; font-weight: 700; }
+  #rush .hint { font-size: 13px; margin-top: 5px; }
+
+  #timer { position: absolute; top: 14px; right: 26px; font-size: 60px; font-weight: 900;
+    color: #f5d76e; letter-spacing: 2px; }
+
+  #menu { position: absolute; top: 200px; left: 20px; width: 250px; padding: 14px 16px; border-radius: 14px; }
+  #menu .head { font-size: 18px; font-weight: 900; color: #f5d76e; letter-spacing: 1px; margin-bottom: 8px; }
+  #menu .item { font-size: 18px; font-weight: 700; padding: 5px 0; }
+  #menu .item b { float: right; color: #f5d76e; }
+
+  #tippers { position: absolute; top: 200px; right: 20px; width: 250px; padding: 14px 16px; border-radius: 14px; }
+  #tippers .head { font-size: 18px; font-weight: 900; color: #f5d76e; letter-spacing: 1px; margin-bottom: 8px; }
+  #tippers .row { font-size: 16px; font-weight: 700; padding: 4px 0; }
+  #tippers .row span { color: #cccccc; font-size: 13px; display: block; }
+
+  #alert { position: absolute; top: 420px; left: 560px; width: 800px; padding: 22px 0;
+    border-radius: 18px; text-align: center; display: none; }
+  #alert .big { font-size: 44px; font-weight: 900; color: #f5d76e; }
+  #alert .sub { font-size: 24px; font-weight: 700; margin-top: 6px; }
+
+  #next { position: absolute; bottom: 70px; right: 20px; width: 250px; padding: 14px 16px;
+    border-radius: 14px; text-align: center; }
+  #next .t { font-size: 17px; font-weight: 900; color: #f5d76e; text-transform: uppercase; }
+  #next .d { font-size: 15px; margin-top: 6px; color: #eeeeee; }
+
+  #welcome { position: absolute; bottom: 70px; left: 20px; width: 250px; padding: 14px 16px; border-radius: 14px; }
+  #welcome .t { font-size: 17px; font-weight: 900; color: #f5d76e; }
+  #welcome .d { font-size: 15px; margin-top: 6px; line-height: 1.45; }
+
+  #ticker { position: absolute; left: 0; bottom: 0; width: 1920px; height: 40px; background: #000000;
+    border-top: 2px solid #d4af37; overflow: hidden; }
+  #tickerTrack { white-space: nowrap; font-size: 19px; font-weight: 700; line-height: 40px;
+    padding-left: 100%; animation: scroll 28s linear infinite; }
   #tickerTrack b { color: #f5d76e; }
   @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 </style>
 </head>
 <body>
-  <div id="rush" class="panel shadow-text">
-    <div class="label">Tip Rush</div>
+  <div id="rush" class="panel">
+    <div class="label">&#9889; TIP RUSH</div>
     <div class="val"><span id="rushCount">0</span> tk</div>
     <div class="track"><div id="rushFill" class="fill"></div></div>
-    <div class="hint">Next rush at 250 tk — double shoutouts</div>
+    <div class="hint">Next rush at 250 tk — double shoutouts!</div>
   </div>
-  <div id="goal" class="panel shadow-text">
-    <div class="row"><span class="t" id="goalTitle">Get Naked For 5 Mins!</span><span><span id="goalCurrent">0</span> / <span id="goalTarget">500</span> tk</span></div>
+
+  <div id="goal" class="panel">
+    <div class="row"><span class="gold" id="goalTitle">Get Naked For 5 Mins!</span>
+      &nbsp; <span id="goalCurrent">0</span> / <span id="goalTarget">500</span> tk</div>
     <div class="track"><div id="goalFill" class="fill"></div></div>
   </div>
+
   <div id="timer">00:00</div>
-  <div id="latest" class="panel shadow-text">Latest tip: <b id="latestUser">—</b> · <b id="latestAmt">0</b> tk</div>
-  <div id="next" class="panel shadow-text">
-    <div class="lock">&#128275;</div>
-    <div class="t">Next Goal Unlocked</div>
-    <div class="d" id="nextText">Goal reached — set your next goal in the CONFIG below.</div>
+
+  <div id="menu" class="panel">
+    <div class="head">&#128176; TIP MENU</div>
+    <div class="item">Shoutout <b>10 tk</b></div>
+    <div class="item">Song Request <b>25 tk</b></div>
+    <div class="item">Spin the Wheel <b>45 tk</b></div>
+    <div class="item">Flash <b>50 tk</b></div>
+    <div class="item">Goal Boost <b>100 tk</b></div>
   </div>
+
+  <div id="tippers" class="panel">
+    <div class="head">&#127942; TIPPERS</div>
+    <div class="row"><span>LATEST TIPPER</span><b id="latestUser">— be the first!</b></div>
+    <div class="row"><span>TOP TODAY</span><b id="topUser">—</b></div>
+  </div>
+
+  <div id="alert" class="panel">
+    <div class="big" id="alertBig">TIP!</div>
+    <div class="sub" id="alertSub"></div>
+  </div>
+
+  <div id="welcome" class="panel">
+    <div class="t">WELCOME IN</div>
+    <div class="d">Say hi in chat. Tip from the menu and let's have some fun. &#128293;</div>
+  </div>
+
+  <div id="next" class="panel">
+    <div class="t">&#128 🔒 Next Goal — Locked</div>
+    <div class="d">Hit the goal to unlock what's next...</div>
+  </div>
+
   <div id="ticker"><div id="tickerTrack"></div></div>
+
 <script>
-  var GOAL_TITLE = "Get Naked For 5 Mins!";
-  var GOAL_TARGET = 500;
-  var RUSH_TARGET = 250;
-  var NEXT_GOAL_TEXT = "Goal reached — set your next goal in the CONFIG below.";
-  var TICKER_ITEMS = ["Welcome to Big Timmy's room", "Tip 10 for a shoutout", "Tip 25 for a song request", "Tip the wheel — 45 tk a spin", "Be kind, tip big, stay a while"];
-  var params = new URLSearchParams(location.search);
-  var goalTarget = parseInt(params.get("goal") || GOAL_TARGET, 10);
-  document.getElementById("goalTitle").textContent = params.get("title") || GOAL_TITLE;
-  document.getElementById("goalTarget").textContent = goalTarget;
-  document.getElementById("nextText").textContent = NEXT_GOAL_TEXT;
-  var goalCurrent = 0, rushTotal = 0;
+  var GOAL_TARGET = 500, RUSH_TARGET = 250;
+  var TICKER_ITEMS = ["Welcome to Big Timmy's room", "Tip 10 for a shoutout", "Tip 25 for a song request", "Spin the wheel — 45 tk", "Tip 50 for a flash", "Be kind, tip big, stay a while"];
+  var goalCurrent = 0, rushTotal = 0, topAmt = 0, alertTimer = null;
+
   var track = document.getElementById("tickerTrack");
   function renderTicker(items) {
     track.innerHTML = "";
     items.forEach(function(s) {
       var span = document.createElement("span");
-      span.innerHTML = '<b>&#9733;</b> ';
+      span.innerHTML = "<b>&#9733;</b> ";
       span.appendChild(document.createTextNode(s));
       track.appendChild(span);
+      track.appendChild(document.createTextNode("   "));
     });
     track.innerHTML += track.innerHTML;
   }
   renderTicker(TICKER_ITEMS);
+
   function onTip(user, amount) {
     amount = parseInt(amount, 10); if (isNaN(amount) || amount <= 0) return;
+    user = user || "Anonymous";
     goalCurrent += amount; rushTotal += amount;
     document.getElementById("goalCurrent").textContent = goalCurrent;
-    document.getElementById("goalFill").style.width = Math.min(100, goalCurrent / goalTarget * 100) + "%";
+    document.getElementById("goalFill").style.width = Math.min(100, goalCurrent / GOAL_TARGET * 100) + "%";
     document.getElementById("rushCount").textContent = rushTotal;
     document.getElementById("rushFill").style.width = Math.min(100, rushTotal / RUSH_TARGET * 100) + "%";
     if (rushTotal >= RUSH_TARGET) { rushTotal = 0; document.getElementById("rushCount").textContent = "RUSH!"; }
-    var latest = document.getElementById("latest");
-    document.getElementById("latestUser").textContent = user || "Anonymous";
-    document.getElementById("latestAmt").textContent = amount;
-    latest.style.display = "block";
-    if (goalCurrent >= goalTarget) document.getElementById("next").style.display = "block";
-    TICKER_ITEMS.unshift("Thanks " + (user || "Anonymous") + " — " + amount + " tk!");
+    document.getElementById("latestUser").textContent = user + " — " + amount + " tk";
+    if (amount > topAmt) { topAmt = amount; document.getElementById("topUser").textContent = user + " — " + amount + " tk"; }
+    var alertBox = document.getElementById("alert");
+    document.getElementById("alertBig").textContent = user + " TIPPED " + amount + " tk!";
+    document.getElementById("alertSub").textContent = "Thank you! \u2764";
+    alertBox.style.display = "block";
+    if (alertTimer) clearTimeout(alertTimer);
+    alertTimer = setTimeout(function(){ alertBox.style.display = "none"; }, 5000);
+    if (goalCurrent >= GOAL_TARGET) {
+      document.querySelector("#next .t").textContent = "Next Goal — Unlocked!";
+      document.querySelector("#next .d").textContent = "Goal smashed! New goal coming up...";
+    }
+    TICKER_ITEMS.unshift("Thanks " + user + " — " + amount + " tk!");
     renderTicker(TICKER_ITEMS.slice(0, 8));
   }
   function handle(data) {
     if (!data) return;
     if (data.type === "tip") onTip(data.user, data.amount);
-    if (data.type === "reset") { goalCurrent = 0; rushTotal = 0; document.getElementById("next").style.display = "none"; document.getElementById("latest").style.display = "none"; document.getElementById("goalCurrent").textContent = "0"; document.getElementById("goalFill").style.width = "0%"; }
+    if (data.type === "reset") { goalCurrent = 0; rushTotal = 0; document.getElementById("goalCurrent").textContent = "0"; document.getElementById("goalFill").style.width = "0%"; }
   }
-  try {
-    window.addEventListener("message", function(e) { handle(e.data); });
-  } catch (err) {}
-  var elapsed = 0;
-  var timerEl = document.getElementById("timer");
+  try { window.addEventListener("message", function(e) { handle(e.data); }); } catch (err) {}
+
+  var elapsed = 0, timerEl = document.getElementById("timer");
   function fmt(s) { var m = Math.floor(s / 60), sec = s % 60; return (m < 10 ? "0" + m : "" + m) + ":" + (sec < 10 ? "0" + sec : "" + sec); }
-  timerEl.textContent = fmt(0);
   setInterval(function() { elapsed += 1; timerEl.textContent = fmt(elapsed); }, 1000);
 </script>
 </body>
