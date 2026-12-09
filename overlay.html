@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v77 — Signs spaced clear</title>
+<title>Big Timmy — Pro Overlay v78 — Signs rocking, Timmy centered</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -25,7 +25,7 @@
     font-size:22px; letter-spacing:2px; padding:10px 18px 12px; border-radius:14px; z-index:5;
     background:linear-gradient(180deg,#2b0505,#160202); border:2px solid #ff1744;
     box-shadow:0 0 24px rgba(255,23,68,.45), 0 10px 30px rgba(0,0,0,.55);
-    transform-origin:50% -66px; animation:signSway 5.5s ease-in-out infinite alternate, liveGlow 1.8s ease-in-out infinite; }
+    transform-origin:50% -66px; animation:liveSway 5.5s ease-in-out infinite alternate, liveGlow 1.8s ease-in-out infinite; }
   #live:before, #live:after { content:""; position:absolute; top:-66px; width:5px; height:66px; background:repeating-linear-gradient(180deg,#8a8a95 0 6px,#3a3a42 6px 12px); border-radius:3px; }
   #live:before { left:24px; } #live:after { right:24px; }
   #live small { display:block; font-size:10px; letter-spacing:2.5px; color:#ffb3c1; margin-top:3px; font-weight:800; }
@@ -33,15 +33,17 @@
   @keyframes liveBlink { 0%,100% { opacity:1; } 50% { opacity:.2; } }
   @keyframes liveGlow { 0%,100% { box-shadow:0 0 18px rgba(255,23,68,.35), 0 10px 30px rgba(0,0,0,.55); } 50% { box-shadow:0 0 34px rgba(255,23,68,.75), 0 10px 30px rgba(0,0,0,.55); } }
   @keyframes pulse { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.08);} }
-  #name { position:absolute; top:96px; left:252px; font-size:36px; font-weight:900; letter-spacing:1px; z-index:5; background:linear-gradient(180deg,#1b1b22,#0c0c10); border:2px solid #d4af37; border-radius:14px; padding:10px 22px 12px; box-shadow:0 10px 30px rgba(0,0,0,.55); transform-origin:50% -96px; animation:signSway 6s ease-in-out infinite alternate; }
-  #name:before, #name:after { content:""; position:absolute; top:-96px; width:5px; height:96px; background:repeating-linear-gradient(180deg,#8a8a95 0 6px,#3a3a42 6px 12px); border-radius:3px; }
+  #name { position:absolute; top:172px; left:330px; font-size:36px; font-weight:900; letter-spacing:1px; z-index:5; background:linear-gradient(180deg,#1b1b22,#0c0c10); border:2px solid #d4af37; border-radius:14px; padding:10px 22px 12px; box-shadow:0 10px 30px rgba(0,0,0,.55); transform-origin:50% -172px; animation:nameSway 7s ease-in-out infinite alternate; }
+  #name:before, #name:after { content:""; position:absolute; top:-172px; width:5px; height:172px; background:repeating-linear-gradient(180deg,#8a8a95 0 6px,#3a3a42 6px 12px); border-radius:3px; }
   #name:before { left:56px; } #name:after { right:56px; }
   #name small { display:block; font-size:14px; letter-spacing:3px; color:#f5d76e; margin-top:2px; }
 
   #goal { position:absolute; top:66px; left:610px; transform-origin:50% -66px; animation:signSway 5s ease-in-out infinite alternate; width:700px; padding:14px 0 16px 0; text-align:center; border-radius:999px; z-index:5; border-color:#ffb300; box-shadow:0 0 22px rgba(255,179,0,.45); }
   #goal:before, #goal:after { content:""; position:absolute; top:-66px; width:5px; height:66px; background:repeating-linear-gradient(180deg,#8a8a95 0 6px,#3a3a42 6px 12px); border-radius:3px; }
   #goal:before { left:90px; } #goal:after { right:90px; }
-  @keyframes signSway { from { transform:rotate(-1.1deg); } to { transform:rotate(1.1deg); } }
+  @keyframes signSway { from { transform:rotate(-3.2deg); } to { transform:rotate(3.2deg); } }
+  @keyframes nameSway { from { transform:rotate(-4deg); } to { transform:rotate(4deg); } }
+  @keyframes liveSway { from { transform:rotate(-2.8deg); } to { transform:rotate(2.8deg); } }
   #goal .row { font-size:24px; font-weight:900; text-transform:uppercase; letter-spacing:1px; padding:0 26px; }
   #goal .track { width:620px; height:16px; background:#2a2a2a; border:1px solid #d4af37; border-radius:999px;
     overflow:hidden; margin:10px auto 0 auto; }
