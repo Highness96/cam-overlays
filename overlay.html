@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v27 — Stand grounded</title>
+<title>Big Timmy — Pro Overlay v28 — Mixed outfits, more girls, guys tipping</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -234,6 +234,8 @@
     border-radius:50%; background:#c96f6f; border:1px solid #8f4b4b; }
   .g-nipples:before { left:8px; } .g-nipples:after { left:25px; }
   .nude .g-bikini-top,.nude .g-bottom { display:none; }
+  .topless .g-bikini-top { display:none; }
+  .topless .g-nipples { display:block; }
   .nude .g-nipples { display:block; }
   .xgirl.redhead .g-hair { background:linear-gradient(180deg,#ffb199,#e64a19 55%,#bf360c); border-color:#6d1b00; }
   .xgirl.redhead .g-bangs { background:linear-gradient(180deg,#ffb199,#e64a19); border-color:#6d1b00; }
@@ -247,6 +249,50 @@
   .xgirl.blackhair .g-leg:after { background:#00bfa5; }
   .xgirl.redhead .g-leg:after { background:#ff7043; }
   .xgirl.platinum .g-leg:after { background:#e0e0e0; }
+
+
+  /* shaped, natural bust — sized per girl */
+  .g-bust { position:absolute; top:8px; left:1px; width:38px; height:22px; z-index:1; transform-origin:50% 0; }
+  .g-bust:before,.g-bust:after { content:""; position:absolute; top:0; width:20px; height:20px;
+    background:radial-gradient(circle at 50% 32%, #ffe0bd, #f2bd8d 72%); border:1.5px solid #6b4f35;
+    border-radius:46% 46% 54% 54% / 58% 58% 42% 42%; }
+  .g-bust:before { left:0; transform:rotate(5deg); } .g-bust:after { right:0; transform:rotate(-5deg); }
+  .g-bikini-top:before,.g-bikini-top:after { top:7px; width:20px; height:17px; border-radius:50% 50% 46% 46%; }
+  .g-nipples { top:16px; } .g-nipples:before { left:7px; } .g-nipples:after { left:26px; }
+  .bust-big .g-bust { transform:scale(1.2); } .bust-small .g-bust { transform:scale(.84); }
+  .xgirl.fair .g-bust:before,.xgirl.fair .g-bust:after { background:radial-gradient(circle at 50% 32%, #ffedd6, #f7cfa5 72%); }
+  .xgirl.tan .g-bust:before,.xgirl.tan .g-bust:after { background:radial-gradient(circle at 50% 32%, #eec39c, #d69f66 72%); }
+  .xgirl.deep .g-bust:before,.xgirl.deep .g-bust:after { background:radial-gradient(circle at 50% 32%, #c98d55, #8d5a2b 72%); border-color:#4a2c14; }
+  .xgirl.purplehair .g-hair { background:linear-gradient(180deg,#ce93d8,#7b1fa2 60%,#4a105e); border-color:#38074d; }
+  .xgirl.purplehair .g-bangs { background:linear-gradient(180deg,#ce93d8,#7b1fa2); border-color:#38074d; }
+  .xgirl.purplehair .g-leg:after { background:#ba68c8; }
+  /* ===== guys who walk in and tip the dancers ===== */
+  .xman { position:absolute; bottom:52px; left:-200px; width:110px; height:250px; z-index:44; pointer-events:none; }
+  .xman .mflip { position:absolute; bottom:0; left:0; width:110px; height:205px; transform-origin:50% 100%; }
+  .xman .mhead { position:absolute; top:0; left:35px; width:40px; height:42px; z-index:3;
+    background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #5d4126; border-radius:45% 45% 48% 48%; }
+  .xman .mcap { position:absolute; top:-7px; left:31px; width:48px; height:18px; z-index:4;
+    background:#263238; border:2px solid #10181c; border-radius:16px 16px 4px 4px; }
+  .xman .mcap:after { content:""; position:absolute; right:-16px; top:10px; width:20px; height:6px;
+    background:#263238; border:2px solid #10181c; border-radius:4px; }
+  .xman .mtorso { position:absolute; top:44px; left:28px; width:54px; height:62px; z-index:2;
+    background:linear-gradient(180deg,#37474f,#263238); border:2px solid #10181c; border-radius:10px 10px 6px 6px; }
+  .xman.shirt-red .mtorso { background:linear-gradient(180deg,#c62828,#7f1414); }
+  .xman.shirt-blue .mtorso { background:linear-gradient(180deg,#1565c0,#0d3870); }
+  .xman.shirt-green .mtorso { background:linear-gradient(180deg,#2e7d32,#17471a); }
+  .xman .marm { position:absolute; top:50px; width:13px; height:58px; z-index:1;
+    background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #5d4126; border-radius:8px; transform-origin:50% 6px; }
+  .xman .marm.left { left:17px; transform:rotate(10deg); }
+  .xman .marm.right { right:17px; transform:rotate(-10deg); }
+  .xman.walk .marm.left { animation: lilSwing .3s ease-in-out infinite alternate; }
+  .xman.walk .marm.right { animation: lilSwing .3s ease-in-out infinite alternate-reverse; }
+  .xman.walk .mlegs { animation: legBob .3s ease-in-out infinite alternate; }
+  .xman.tip .marm.right { animation: throwArm .45s ease-in-out infinite; }
+  .xman .mlegs { position:absolute; top:104px; left:30px; width:50px; height:78px;
+    background:linear-gradient(180deg,#1c2b39,#101820); border:2px solid #05090c; border-radius:8px 8px 4px 4px; }
+  .xman.deep .mhead,.xman.deep .marm { background:linear-gradient(180deg,#b07a45,#8d5a2b); border-color:#4a2c14; }
+  @keyframes legBob { from { transform:translateY(0); } to { transform:translateY(2px); } }
+  @keyframes throwArm { 0%,100% { transform:rotate(-118deg); } 50% { transform:rotate(-168deg); } }
 
   /* drifting gold sparkles */
   .spark { position:absolute; color:#f5d76e; pointer-events:none; z-index:2; animation: drift linear infinite; }
@@ -337,14 +383,14 @@
   <div id="floor"></div><div id="spot1"></div><div id="spot2"></div>
   <div id="poleProp"></div><div class="poleX" style="left:150px"></div><div class="poleX" style="left:690px"></div>
 
-  <div id="lilTimmy" class="walking nude">
+  <div id="lilTimmy" class="walking">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
     <div id="lilFlip"><div id="lilGuy">
       <div class="g-hair"></div>
       <div class="g-neck"></div>
       <div class="g-head"><div class="g-eye l"></div><div class="g-eye r"></div><div class="g-blush l"></div><div class="g-blush r"></div><div class="g-lips"></div></div><div class="g-bangs"></div>
       <div class="g-arm left"></div><div class="g-arm right"></div>
-      <div class="g-torso"><div class="g-bikini-top"></div><div class="g-nipples"></div></div>
+      <div class="g-torso"><div class="g-bust"></div><div class="g-bikini-top"></div><div class="g-nipples"></div></div>
       <div class="g-hips"></div><div class="g-bottom"></div>
       <div class="g-leg left"></div><div class="g-leg right"></div>
     </div></div>
@@ -706,14 +752,14 @@
 
 
   /* ===== party girls — extra dancers walk in, pole dance, walk out ===== */
-  var girls = [], girlVariants = [ { cls: "brunette nude", s: 1.22 }, { cls: "blackhair nude tan", s: 1.34 }, { cls: "redhead nude fair hair-short", s: 1.18 }, { cls: "platinum nude", s: 1.27 }, { cls: "blackhair nude deep", s: 1.31 } ];
+  var girls = [], girlVariants = [ { cls: "brunette bikini", s: 1.22 }, { cls: "blackhair topless tan bust-big", s: 1.34 }, { cls: "redhead nude fair hair-short bust-small", s: 1.18 }, { cls: "platinum bikini bust-big", s: 1.27 }, { cls: "blackhair nude deep", s: 1.31 }, { cls: "purplehair topless fair", s: 1.24 }, { cls: "brunette bikini tan bust-small", s: 1.2 } ];
   function makeGirlEl(variant){
     var wrap = document.createElement("div"); wrap.className = "xgirl " + variant;
     wrap.innerHTML = '<div class="xflip"><div class="xguy">'
       + '<div class="g-hair"></div><div class="g-neck"></div>'
       + '<div class="g-head"><div class="g-eye l"></div><div class="g-eye r"></div><div class="g-blush l"></div><div class="g-blush r"></div><div class="g-lips"></div></div><div class="g-bangs"></div>'
       + '<div class="g-arm left"></div><div class="g-arm right"></div>'
-      + '<div class="g-torso"><div class="g-bikini-top"></div><div class="g-nipples"></div></div><div class="g-hips"></div><div class="g-bottom"></div>'
+      + '<div class="g-torso"><div class="g-bust"></div><div class="g-bikini-top"></div><div class="g-nipples"></div></div><div class="g-hips"></div><div class="g-bottom"></div>'
       + '<div class="g-leg left"></div><div class="g-leg right"></div>'
       + '</div></div>';
     document.body.appendChild(wrap); return wrap;
@@ -729,8 +775,8 @@
   }
   setInterval(function(){
     girls = girls.filter(function(g){ return !g.dead; });
-    if (girls.length < 2 && Math.random() < 0.30) spawnGirl();
-  }, 6000);
+    if (girls.length < 4 && Math.random() < 0.5) spawnGirl();
+  }, 5000);
   setInterval(function(){
     var now = Date.now();
     girls.forEach(function(g){
@@ -749,6 +795,50 @@
       g.flip.style.transform = "scale(" + (g.dir * g.scale) + ", " + g.scale + ")";
     });
   }, 30);
+
+
+  /* ===== guys walk in, throw money on a dancer, walk out ===== */
+  var men = [], manShirts = ["", "shirt-red", "shirt-blue", "shirt-green"];
+  function makeManEl(cls){
+    var wrap = document.createElement("div"); wrap.className = "xman " + cls;
+    wrap.innerHTML = '<div class="mflip"><div class="mcap"></div><div class="mhead"></div>'
+      + '<div class="marm left"></div><div class="marm right"></div>'
+      + '<div class="mtorso"></div><div class="mlegs"></div></div>';
+    document.body.appendChild(wrap); return wrap;
+  }
+  function spawnMan(){
+    var fromLeft = Math.random() < 0.5;
+    var cls = manShirts[Math.floor(Math.random() * manShirts.length)] + (Math.random() < 0.35 ? " deep" : "");
+    var el = makeManEl(cls);
+    var targets = [160, 434, 700, 900];
+    var m = { el: el, flip: el.querySelector(".mflip"), x: fromLeft ? -150 : 1970, dir: fromLeft ? 1 : -1,
+      state: "walk", target: targets[Math.floor(Math.random() * targets.length)], until: 0, tipAt: 0,
+      dead: false, scale: 1.22 + Math.random() * 0.12 };
+    el.classList.add("walk"); el.style.left = m.x + "px";
+    men.push(m);
+  }
+  setInterval(function(){
+    men = men.filter(function(m){ return !m.dead; });
+    if (men.length < 2 && Math.random() < 0.35) spawnMan();
+  }, 7000);
+  setInterval(function(){
+    var now = Date.now();
+    men.forEach(function(m){
+      if (m.dead) return;
+      if (m.state === "walk"){
+        m.x += m.dir * 2.4;
+        if (Math.abs(m.x - m.target) < 8){ m.state = "tip"; m.until = now + 3600; m.tipAt = 0; m.el.classList.remove("walk"); m.el.classList.add("tip"); }
+        if (m.x < -220 || m.x > 2020){ m.dead = true; m.el.remove(); }
+      } else if (m.state === "tip"){
+        if (now > m.tipAt){ m.tipAt = now + 450; spawnBill(m.target + (Math.random() * 70 - 35)); spawnBill(m.target + (Math.random() * 70 - 35)); }
+        if (now > m.until){ m.state = "walk"; m.el.classList.remove("tip"); m.el.classList.add("walk"); m.dir = (m.x < 960) ? -1 : 1; m.target = (m.dir < 0) ? -260 : 2060; }
+      }
+      m.el.style.left = m.x + "px";
+      m.flip.style.transform = "scale(" + (m.dir * m.scale) + ", " + m.scale + ")";
+    });
+  }, 30);
+  setTimeout(function(){ spawnGirl(); }, 3000);
+  setTimeout(function(){ spawnGirl(); }, 9000);
 
   function handle(d){ if (!d) return;
     if (d.type === "tip") onTip(d.user, d.amount);
