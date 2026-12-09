@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v56 — Dance + cluster fixes</title>
+<title>Big Timmy — Pro Overlay v57 — Faces + expressions</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -107,6 +107,20 @@
   .g-blush { position:absolute; top:31px; width:11px; height:6px; background:#ff9eb5; border-radius:50%; opacity:.85; }
   .g-blush.l { left:4px; } .g-blush.r { left:33px; }
   .g-lips { position:absolute; top:36px; left:17px; width:14px; height:7px; background:#ff2e7e; border:1px solid #c2185b; border-radius:50%; }
+  .xman .meye { position:absolute; top:19px; width:6px; height:9px; background:#14100c; border-radius:50%; z-index:5; }
+  .xman .meye.l { left:9px; } .xman .meye.r { right:9px; }
+  .xman .mmouth { position:absolute; bottom:7px; left:50%; width:15px; height:8px; margin-left:-8px; border-bottom:3px solid #7a3b2e; border-radius:0 0 12px 12px; z-index:5; }
+  .expr-smile .g-lips { width:22px; height:9px; }
+  .expr-smile .g-eye, .expr-smile .meye { transform:scaleY(.55); }
+  .expr-smile .mmouth { width:21px; margin-left:-11px; }
+  .expr-grin .g-lips { width:24px; height:11px; background:#ffffff; border-color:#8e0e3c; border-radius:4px 4px 10px 10px; }
+  .expr-grin .mmouth { width:22px; height:11px; margin-left:-12px; background:#ffffff; border:2px solid #7a3b2e; border-radius:3px 3px 10px 10px; }
+  .expr-wow .g-lips { width:11px; height:12px; border-radius:50%; }
+  .expr-wow .g-eye, .expr-wow .meye { transform:scale(1.45); }
+  .expr-wow .mmouth { width:10px; height:11px; margin-left:-6px; background:transparent; border:3px solid #7a3b2e; border-radius:50%; }
+  .expr-wink .g-eye.r, .expr-wink .meye.r { transform:scaleY(.12); }
+  .expr-wink .g-lips { width:18px; transform:rotate(-6deg); }
+  .expr-wink .mmouth { transform:rotate(-5deg); }
   .g-neck { position:absolute; top:60px; left:54px; width:12px; height:12px; background:#f7cfa5; z-index:1; }
   .g-torso { position:absolute; top:70px; left:40px; width:40px; height:34px; background:linear-gradient(180deg,#ffd9ae,#f2bd8d);
     border:2px solid #6b4f35; border-radius:14px 14px 8px 8px; z-index:2; overflow:hidden; }
@@ -739,7 +753,7 @@
       goalCurrent = 0;
       setTimeout(function(){ $("goalCurrent").textContent = "0"; $("goalFill").style.width = "0%"; }, 4000);
     }
-    tvShowTip(user, amount); coOnTip(user, amount); lilReactTip(user, amount);
+    tvShowTip(user, amount); setExpr(lilEl, amount >= 100 ? "expr-grin" : "expr-wow"); girls.forEach(function(g){ if (!g.dead) setExpr(g.el, Math.random() < 0.5 ? "expr-wow" : "expr-grin"); }); men.forEach(function(m){ if (!m.dead) setExpr(m.el, "expr-grin"); }); coOnTip(user, amount); lilReactTip(user, amount);
     TICKER.unshift("Thanks " + user + " — " + amount + " tk!");
     renderTicker(TICKER.slice(0, 9));
   }
@@ -1114,7 +1128,7 @@
       if (g.state === "tolap"){
         if (!g.lapMan || g.lapMan.dead){ g.state = "walk"; }
         else { var tx = g.lapMan.x - 6; g.dir = (tx > g.x) ? 1 : -1; g.x += g.dir * 2.2;
-          if (Math.abs(g.x - tx) < 8){ g.state = "lap"; g.until = now + 90000 + Math.random() * 60000; g.el.classList.remove("walk"); g.el.classList.add("lapdance"); g.el.style.bottom = "26px"; g.el.style.zIndex = "47"; girlSay(g, "This one is for you, handsome \uD83D\uDC8B", 3600); } }
+          if (Math.abs(g.x - tx) < 8){ g.state = "lap"; g.until = now + 90000 + Math.random() * 60000; g.el.classList.remove("walk"); g.el.classList.add("lapdance"); g.el.style.bottom = "26px"; g.el.style.zIndex = "47"; setExpr(g.el, "expr-grin"); if (g.lapMan) setExpr(g.lapMan.el, "expr-grin"); girlSay(g, "This one is for you, handsome \uD83D\uDC8B", 3600); } }
       } else if (g.state === "lap"){
         if (Math.random() < 0.006) heartsAt(g.x + 60, 1);
         if (now > g.until){ if (g.lapMan) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; g.el.classList.remove("dance", "lapdance"); g.el.classList.add("walk"); g.el.style.zIndex = ""; if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; } }
@@ -1217,6 +1231,14 @@
 
 
   /* ===== the party girls react to chat too, each with her own bubble ===== */
+  var EXPRS = ["expr-smile", "expr-wow", "expr-wink", "expr-grin"];
+  function setExpr(el, name){ EXPRS.forEach(function(c){ el.classList.remove(c); }); if (name) el.classList.add(name); }
+  function randomExpr(el){ setExpr(el, Math.random() < 0.3 ? "" : EXPRS[Math.floor(Math.random() * EXPRS.length)]); }
+  setInterval(function(){
+    girls.forEach(function(g){ if (!g.dead && Math.random() < 0.35) randomExpr(g.el); });
+    men.forEach(function(m){ if (!m.dead && Math.random() < 0.35) randomExpr(m.el); });
+    if (Math.random() < 0.35) randomExpr(lilEl);
+  }, 2800);
   var girlsChatAt = 0;
   function girlSay(g, text, ms){
     if (!g.bubble) return;
