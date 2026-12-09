@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v74 — No more teleporting</title>
+<title>Big Timmy — Pro Overlay v75 — Real mirror disco ball</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -51,15 +51,16 @@
   .b3 { background:linear-gradient(180deg, rgba(255,213,74,.85), rgba(255,213,74,0)); animation-duration:5.6s; }
   .b4 { background:linear-gradient(180deg, rgba(179,102,255,.85), rgba(179,102,255,0)); animation-duration:6.8s; }
   @keyframes beamSway { from { transform:rotate(-4.5deg); } to { transform:rotate(4.5deg); } }
-  #disco { position:absolute; left:296px; top:176px; width:110px; height:196px; z-index:4; pointer-events:none; }
+  #disco { position:absolute; left:296px; top:168px; width:110px; height:196px; z-index:4; pointer-events:none; transform-origin:50% 0; animation:discoSway 7s ease-in-out infinite alternate; }
   .dchain { width:4px; height:42px; margin:0 auto; background:repeating-linear-gradient(180deg,#9a9aa5 0 5px,#3a3a42 5px 10px); }
-  .dball { width:78px; height:78px; margin:0 auto; border-radius:50%; position:relative; overflow:hidden; background:radial-gradient(circle at 32% 28%, #ffffff, #d7dee3 26%, #8fa3ad 52%, #546e7a 78%, #37474f); box-shadow:0 0 34px rgba(180,220,255,.5), inset 0 0 18px rgba(255,255,255,.35); animation:discoSpin 9s linear infinite; }
-  .dball:before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(255,255,255,.30) 0 3px, transparent 3px 13px); }
-  .dball:after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 3px, transparent 3px 13px); }
+  .dball { width:78px; height:78px; margin:0 auto; border-radius:50%; position:relative; overflow:hidden; background:radial-gradient(circle at 32% 28%, #ffffff, #d7dee3 26%, #8fa3ad 52%, #546e7a 78%, #37474f); box-shadow:0 0 34px rgba(180,220,255,.5), inset 0 0 18px rgba(255,255,255,.35); animation:discoSpin 16s linear infinite; }
+  .dball:before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 2px, rgba(0,0,0,.12) 2px 3px, transparent 3px 8px); }
+  .dball:after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(255,255,255,.13) 0 2px, rgba(0,0,0,.10) 2px 3px, transparent 3px 8px); }
+  @keyframes discoSway { from { transform:rotate(-2deg); } to { transform:rotate(2deg); } }
   @keyframes discoSpin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
   .dspark { position:absolute; color:#ffffff; font-size:16px; text-shadow:0 0 8px #fff; animation:pulse 1.6s ease-in-out infinite; }
   .dspark.s1 { left:0; top:54px; } .dspark.s2 { right:0; top:100px; animation-delay:.7s; }
-  .dglow { position:absolute; width:26px; height:26px; border-radius:50%; filter:blur(7px); opacity:.75; animation:pulse 2.2s ease-in-out infinite; }
+  .dglow { position:absolute; width:18px; height:18px; border-radius:50%; filter:blur(6px); opacity:.5; animation:pulse 2.2s ease-in-out infinite; }
   .dglow.g1 { left:4px; bottom:20px; background:#ff2ea6; } .dglow.g2 { left:42px; bottom:2px; background:#00e5ff; animation-delay:.6s; } .dglow.g3 { right:4px; bottom:20px; background:#ffd54a; animation-delay:1.1s; }
   #timer { display:none; position:absolute; top:16px; right:28px; font-size:62px; font-weight:900; letter-spacing:2px; z-index:5; color:#00e5ff; -webkit-text-fill-color:#00e5ff; text-shadow:0 0 18px rgba(0,229,255,.65); }
 
