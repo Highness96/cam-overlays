@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v10 + AI Co-Host</title>
+<title>Big Timmy — Pro Overlay v11 — Color Pop</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -11,15 +11,15 @@
     overflow:hidden; font-family: Arial, Helvetica, sans-serif; color:#fff; }
   .panel { background:#050505; border:2px solid #d4af37; border-radius:16px;
     box-shadow: 0 6px 24px rgba(0,0,0,.85); }
-  .goldtext { background: linear-gradient(180deg,#fff3c4 0%,#f5d76e 35%,#d4af37 60%,#9a7b1e 100%);
+  .goldtext { background: linear-gradient(90deg,#ff2ea6,#ffb300,#ffe600,#00e676,#00e5ff,#7c4dff);
     -webkit-background-clip:text; background-clip:text; color:transparent; }
   .head { font-size:17px; font-weight:900; letter-spacing:2px; }
 
   #frameTL,#frameTR,#frameBL,#frameBR { position:absolute; width:54px; height:54px; border:0 solid #d4af37; z-index:3; }
-  #frameTL { top:8px; left:8px; border-top-width:4px; border-left-width:4px; border-top-left-radius:14px; }
-  #frameTR { top:8px; right:8px; border-top-width:4px; border-right-width:4px; border-top-right-radius:14px; }
-  #frameBL { bottom:8px; left:8px; border-bottom-width:4px; border-left-width:4px; border-bottom-left-radius:14px; }
-  #frameBR { bottom:8px; right:8px; border-bottom-width:4px; border-right-width:4px; border-bottom-right-radius:14px; }
+  #frameTL { top:8px; left:8px; border-top-width:4px; border-left-width:4px; border-top-left-radius:14px; border-color:#ff2ea6; }
+  #frameTR { top:8px; right:8px; border-top-width:4px; border-right-width:4px; border-top-right-radius:14px; border-color:#00e5ff; }
+  #frameBL { bottom:8px; left:8px; border-bottom-width:4px; border-left-width:4px; border-bottom-left-radius:14px; border-color:#a6ff00; }
+  #frameBR { bottom:8px; right:8px; border-bottom-width:4px; border-right-width:4px; border-bottom-right-radius:14px; border-color:#7c4dff; }
 
   #live { position:absolute; top:20px; left:24px; background:#c40000; color:#fff; font-weight:900;
     font-size:17px; letter-spacing:2px; padding:7px 16px; border-radius:999px; animation:pulse 1.6s infinite; z-index:5; }
@@ -27,54 +27,54 @@
   #name { position:absolute; top:64px; left:24px; font-size:36px; font-weight:900; letter-spacing:1px; z-index:5; }
   #name small { display:block; font-size:14px; letter-spacing:3px; color:#f5d76e; margin-top:2px; }
 
-  #goal { position:absolute; top:20px; left:610px; width:700px; padding:14px 0 16px 0; text-align:center; border-radius:999px; z-index:5; }
+  #goal { position:absolute; top:20px; left:610px; width:700px; padding:14px 0 16px 0; text-align:center; border-radius:999px; z-index:5; border-color:#ffb300; box-shadow:0 0 22px rgba(255,179,0,.45); }
   #goal .row { font-size:24px; font-weight:900; text-transform:uppercase; letter-spacing:1px; padding:0 26px; }
   #goal .track { width:620px; height:16px; background:#2a2a2a; border:1px solid #d4af37; border-radius:999px;
     overflow:hidden; margin:10px auto 0 auto; }
   #goalFill { height:100%; width:0%; border-radius:999px;
-    background: linear-gradient(90deg,#9a7b1e,#d4af37,#ffe98a,#d4af37); background-size:200% 100%;
+    background: linear-gradient(90deg,#ff2ea6,#ffb300,#ffe600,#00e676,#00e5ff,#7c4dff,#ff2ea6); background-size:200% 100%;
     animation: shine 2.2s linear infinite; transition: width .8s ease; }
   @keyframes shine { from{ background-position:0 0;} to{ background-position:200% 0;} }
 
-  #timer { position:absolute; top:16px; right:28px; font-size:62px; font-weight:900; letter-spacing:2px; z-index:5; }
+  #timer { position:absolute; top:16px; right:28px; font-size:62px; font-weight:900; letter-spacing:2px; z-index:5; color:#00e5ff; -webkit-text-fill-color:#00e5ff; text-shadow:0 0 18px rgba(0,229,255,.65); }
 
-  #menu { position:absolute; top:200px; left:24px; width:262px; padding:16px 18px; z-index:5; }
+  #menu { position:absolute; top:200px; left:24px; width:262px; padding:16px 18px; z-index:5; border-color:#ff2ea6; box-shadow:0 0 22px rgba(255,46,166,.45); }
   #menu .item { font-size:19px; font-weight:700; padding:7px 0; border-bottom:1px solid #2c2c2c; }
   #menu .item:last-child { border-bottom:none; }
   #menu .item b { float:right; }
   #menu .hot { color:#ffdf6b; }
 
-  #board { position:absolute; top:200px; right:24px; width:262px; padding:16px 18px; z-index:5; }
+  #board { position:absolute; top:200px; right:24px; width:262px; padding:16px 18px; z-index:5; border-color:#00e5ff; box-shadow:0 0 22px rgba(0,229,255,.45); }
   #board .row { padding:6px 0; border-bottom:1px solid #2c2c2c; }
   #board .row:last-child { border-bottom:none; }
   #board .lab { font-size:12px; letter-spacing:2px; color:#bbb; }
   #board .who { font-size:19px; font-weight:800; }
 
-  #hype { position:absolute; bottom:110px; left:24px; width:262px; padding:14px 18px; z-index:5; }
+  #hype { position:absolute; bottom:110px; left:24px; width:262px; padding:14px 18px; z-index:5; border-color:#a6ff00; box-shadow:0 0 22px rgba(166,255,0,.4); }
   #hype .track { height:12px; background:#2a2a2a; border:1px solid #d4af37; border-radius:999px; overflow:hidden; margin-top:8px; }
-  #hypeFill { height:100%; width:0%; background:linear-gradient(90deg,#d4af37,#ffdf6b); transition:width .6s ease; }
+  #hypeFill { height:100%; width:0%; background:linear-gradient(90deg,#a6ff00,#00e676,#00e5ff); transition:width .6s ease; }
 
   /* ===== THE SPINNING STAND — gift-shop / glasses-rack carousel ===== */
   #stand { position:absolute; left:790px; bottom:158px; width:340px; height:330px; z-index:4; text-align:center; }
-  #stand .cap { display:inline-block; background:#050505; border:2px solid #d4af37; border-radius:999px;
+  #stand .cap { display:inline-block; background:#050505; border:2px solid #00e5ff; box-shadow:0 0 18px rgba(0,229,255,.5); border-radius:999px;
     padding:7px 22px; font-size:18px; font-weight:900; letter-spacing:1px; position:relative; z-index:6; }
-  #standScene { width:340px; height:230px; perspective:900px; margin-top:6px; }
+  #standScene { width:340px; height:230px; perspective:1250px; margin-top:6px; }
   #carousel { width:100%; height:100%; position:relative; transform-style:preserve-3d;
     animation: spinStand 22s linear infinite; }
   @keyframes spinStand { from{ transform: rotateY(0deg);} to{ transform: rotateY(360deg);} }
-  .card { position:absolute; left:95px; top:15px; width:150px; height:190px; background:#050505;
+  .card { position:absolute; left:104px; top:22px; width:132px; height:168px; background:#050505;
     border:2px solid #d4af37; border-radius:14px; backface-visibility:hidden; text-align:center;
     box-shadow: 0 4px 18px rgba(0,0,0,.8); }
-  .card .ic { font-size:44px; margin-top:22px; }
-  .card .nm { font-size:19px; font-weight:900; margin-top:10px; letter-spacing:1px; }
-  .card .pr { font-size:21px; font-weight:900; margin-top:8px; }
-  #standPole { width:10px; height:26px; background:#d4af37; margin:-6px auto 0 auto; }
-  #standBase { width:210px; height:34px; background:#050505; border:2px solid #d4af37; border-radius:50%;
+  .card .ic { font-size:40px; margin-top:18px; }
+  .card .nm { font-size:19px; font-weight:900; margin-top:10px; letter-spacing:1px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  .card .pr { font-size:21px; font-weight:900; margin-top:8px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  #standPole { width:10px; height:26px; background:linear-gradient(180deg,#00e5ff,#ff2ea6); margin:-6px auto 0 auto; }
+  #standBase { width:210px; height:34px; background:#050505; border:2px solid #ff2ea6; border-radius:50%;
     margin:0 auto; }
 
 
   /* AI co-host speech bar */
-  #cohost { position:absolute; bottom:56px; left:460px; width:1000px; padding:12px 18px; z-index:45;
+  #cohost { position:absolute; bottom:56px; left:460px; width:1000px; padding:12px 18px; z-index:45; border-color:#7c4dff; box-shadow:0 0 22px rgba(124,77,255,.5);
     display:flex; align-items:center; }
   #coFace { width:58px; height:58px; border-radius:50%; background:#000; border:2px solid #f5d76e;
     font-size:32px; text-align:center; line-height:58px; flex:none; animation:pulse 2.4s infinite; }
@@ -88,7 +88,7 @@
     12%{ opacity:1;} 88%{ opacity:1;} to{ transform: translateY(-240px) rotate(300deg); opacity:0;} }
 
   #alert { position:absolute; top:380px; left:460px; width:1000px; padding:30px 0 34px 0; text-align:center;
-    display:none; border-radius:22px; border:3px solid #f5d76e; z-index:50; }
+    display:none; border-radius:22px; border:3px solid #ff2ea6; box-shadow:0 0 34px rgba(255,46,166,.6); z-index:50; }
   #alert .big { font-size:58px; font-weight:900; }
   #alert .sub { font-size:28px; font-weight:800; margin-top:8px; color:#ffe98a; }
   .alertIn { animation: alertIn .45s ease both; }
@@ -115,7 +115,7 @@
   .wheelIn { animation: alertIn .4s ease both; }
 
   #ticker { position:absolute; left:0; bottom:0; width:1920px; height:44px; background:#050505;
-    border-top:2px solid #d4af37; overflow:hidden; z-index:5; }
+    border-top:3px solid #ff2ea6; overflow:hidden; z-index:5; }
   #tickerTrack { white-space:nowrap; font-size:21px; font-weight:800; line-height:44px;
     padding-left:100%; animation: scroll 26s linear infinite; }
   #tickerTrack b { color:#f5d76e; }
@@ -187,7 +187,7 @@
   var GOAL_TARGET = 500;
   var goalCurrent = 0, hype = 0, topAmt = 0, feedItems = [], alertTimer = null, bannerTimer = null;
   var TICKER = ["Welcome to Big Timmy's room","Tip 10 for a shoutout","Tip 25 for a song request","Spin the wheel — 45 tk","Tip 50 for a flash","Tip 100 for a Goal Boost","Be kind, tip big, stay a while"];
-  var COLORS = ["#f5d76e","#d4af37","#ffffff","#ffe98a","#ffb347"];
+  var COLORS = ["#ff2ea6","#00e5ff","#a6ff00","#ffb300","#7c4dff","#ffffff","#ffe600"];
   function $(id){ return document.getElementById(id); }
   function snd(name){ try { var a = new Audio("audio/" + name); a.volume = 0.9; a.play(); } catch(e){} }
 
@@ -199,11 +199,13 @@
     ["\uD83C\uDFC6","TOP FAN","Glory"]
   ];
   (function buildStand(){
-    var car = $("carousel"), n = PRIZES.length, radius = 300;
+    var car = $("carousel"), n = PRIZES.length, radius = 178;
     PRIZES.forEach(function(p, i){
       var d = document.createElement("div"); d.className = "card";
       d.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)";
-      d.innerHTML = '<div class="ic">' + p[0] + '</div><div class="nm goldtext">' + p[1] + '</div><div class="pr">' + p[2] + '</div>';
+      var GRADS = ['linear-gradient(160deg,#ff2ea6,#7c4dff)','linear-gradient(160deg,#00b0ff,#00e5ff)','linear-gradient(160deg,#00c853,#a6ff00)','linear-gradient(160deg,#ff6d00,#ffb300)','linear-gradient(160deg,#d500f9,#ff2ea6)','linear-gradient(160deg,#ff1744,#ff6d00)','linear-gradient(160deg,#00bfa5,#00e5ff)','linear-gradient(160deg,#651fff,#00b0ff)','linear-gradient(160deg,#c51162,#ff9100)','linear-gradient(160deg,#33691e,#a6ff00)'];
+      d.style.background = GRADS[i % GRADS.length]; d.style.borderColor = '#ffffff';
+      d.innerHTML = '<div class="ic">' + p[0] + '</div><div class="nm">' + p[1] + '</div><div class="pr">' + p[2] + '</div>';
       car.appendChild(d);
     });
   })();
@@ -214,7 +216,7 @@
       var s = document.createElement("div"); s.className = "spark"; s.textContent = "\u2726";
       s.style.left = (120 + Math.random() * 1680) + "px";
       s.style.top = (700 + Math.random() * 300) + "px";
-      s.style.fontSize = (12 + Math.random() * 16) + "px";
+      s.style.fontSize = (12 + Math.random() * 16) + "px"; s.style.color = COLORS[Math.floor(Math.random()*COLORS.length)];
       s.style.animationDuration = (5 + Math.random() * 6) + "s";
       s.style.animationDelay = (Math.random() * 6) + "s";
       document.body.appendChild(s);
@@ -294,20 +296,20 @@
   (function buildWheel(){
     var svg = $("wheelDisc"), NS = "http://www.w3.org/2000/svg";
     var cx = 280, cy = 280, r = 262;
-    var cols = ["#0a0a0a","#d4af37","#1e1e1e","#f5d76e"];
+    var cols = ["#ff2ea6","#00b0ff","#00c853","#ffb300","#7c4dff","#ff5252","#00bfa5","#d500f9","#ff6d00","#33691e"];
     for (var i = 0; i < WHEEL.length; i++){
       var a0 = (i * 36 - 90) * Math.PI / 180, a1 = ((i + 1) * 36 - 90) * Math.PI / 180;
       var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
       var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
       var path = document.createElementNS(NS, "path");
       path.setAttribute("d", "M " + cx + " " + cy + " L " + x0 + " " + y0 + " A " + r + " " + r + " 0 0 1 " + x1 + " " + y1 + " Z");
-      path.setAttribute("fill", cols[i % 4]); path.setAttribute("stroke", "#000"); path.setAttribute("stroke-width", "2");
+      path.setAttribute("fill", cols[i % cols.length]); path.setAttribute("stroke", "#000"); path.setAttribute("stroke-width", "2");
       svg.appendChild(path);
       var am = ((i * 36 + 18) - 90) * Math.PI / 180;
       var tx = cx + (r * 0.62) * Math.cos(am), ty = cy + (r * 0.62) * Math.sin(am);
       var text = document.createElementNS(NS, "text");
       text.setAttribute("x", tx); text.setAttribute("y", ty);
-      text.setAttribute("fill", (i % 4 === 1 || i % 4 === 3) ? "#000" : "#f5d76e");
+      text.setAttribute("fill", "#ffffff");
       text.setAttribute("font-size", "21"); text.setAttribute("font-weight", "900");
       text.setAttribute("text-anchor", "middle"); text.setAttribute("dominant-baseline", "middle");
       text.setAttribute("transform", "rotate(" + (i * 36 + 18) + " " + tx + " " + ty + ")");
