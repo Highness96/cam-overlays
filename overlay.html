@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v78 — Signs rocking, Timmy centered</title>
+<title>Big Timmy — Pro Overlay v79 — Final fixes from the 20-min watch</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -61,7 +61,7 @@
   .b2 { background:linear-gradient(180deg, rgba(0,229,255,.85), rgba(0,229,255,0)); animation-duration:7.4s; }
   .b3 { background:linear-gradient(180deg, rgba(255,213,74,.85), rgba(255,213,74,0)); animation-duration:5.6s; }
   .b4 { background:linear-gradient(180deg, rgba(179,102,255,.85), rgba(179,102,255,0)); animation-duration:6.8s; }
-  @keyframes beamSway { from { transform:rotate(-4.5deg); } to { transform:rotate(4.5deg); } }
+  @keyframes beamSway { from { transform:rotate(-6deg); } to { transform:rotate(6deg); } }
   #disco { position:absolute; left:44px; top:140px; width:110px; height:196px; z-index:4; pointer-events:none; transform-origin:50% 0; animation:discoSway 7s ease-in-out infinite alternate; }
   .dchain { width:4px; height:42px; margin:0 auto; background:repeating-linear-gradient(180deg,#9a9aa5 0 5px,#3a3a42 5px 10px); }
   .dball { width:78px; height:78px; margin:0 auto; border-radius:50%; position:relative; overflow:hidden; background:radial-gradient(circle at 32% 28%, #ffffff, #d7dee3 26%, #8fa3ad 52%, #546e7a 78%, #37474f); box-shadow:0 0 34px rgba(180,220,255,.5), inset 0 0 18px rgba(255,255,255,.35); animation:discoSpin 16s linear infinite; }
@@ -92,7 +92,7 @@
   #hypeFill { height:100%; width:0%; background:linear-gradient(90deg,#a6ff00,#00e676,#00e5ff); transition:width .6s ease; }
 
   /* ===== THE SPINNING STAND — gift-shop / glasses-rack carousel ===== */
-  #stand { position:absolute; left:auto; right:170px; bottom:100px; width:340px; height:284px; z-index:4; text-align:center; }
+  #stand { position:absolute; left:auto; right:185px; bottom:100px; width:340px; height:284px; z-index:4; text-align:center; }
   #stand .cap { display:inline-block; color:#ffe600; -webkit-text-fill-color:#ffe600; background:#050505; border:2px solid #00e5ff; box-shadow:0 0 18px rgba(0,229,255,.5); border-radius:999px;
     padding:7px 22px; font-size:18px; font-weight:900; letter-spacing:1px; position:relative; z-index:6; }
   #standScene { width:340px; height:230px; perspective:2200px; margin-top:6px; }
@@ -104,8 +104,8 @@
     border:2px solid #d4af37; border-radius:14px; backface-visibility:hidden; text-align:center;
     box-shadow: 0 4px 18px rgba(0,0,0,.8); }
   .card .ic { font-size:36px; margin-top:12px; }
-  .card .nm { font-size:14px; font-weight:900; margin-top:8px; letter-spacing:.5px; padding:0 6px; line-height:1.2; overflow-wrap:anywhere; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
-  .card .pr { position:absolute; bottom:8px; left:0; width:100%; font-size:17px; padding:0 4px; box-sizing:border-box; font-weight:900; margin-top:0; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  .card .nm { font-size:13px; font-weight:900; margin-top:8px; letter-spacing:.5px; padding:0 6px; line-height:1.2; overflow-wrap:anywhere; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  .card .pr { position:absolute; bottom:8px; left:0; width:100%; font-size:16px; padding:0 4px; box-sizing:border-box; font-weight:900; margin-top:0; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.9); }
   .card.swap { animation:cardSwap .45s ease; } @keyframes cardSwap { 0% { filter:brightness(1); } 50% { filter:brightness(2.4); } 100% { filter:brightness(1); } }
   .card.live .pr { font-size:13px; bottom:10px; letter-spacing:0; }
   #stand:after { content:""; position:absolute; bottom:-10px; left:50px; width:240px; height:28px; z-index:-1;
@@ -527,7 +527,7 @@
 
   /* ===== v40: no two women alike, co-host bar gone, stand on a table ===== */
   #cohost { display:none !important; }
-  #standTable { position:absolute; left:1440px; bottom:44px; width:280px; height:56px; z-index:3; pointer-events:none; }
+  #standTable { position:absolute; left:1425px; bottom:44px; width:280px; height:56px; z-index:3; pointer-events:none; }
   #standTable .ttop { position:absolute; top:0; left:0; width:280px; height:14px;
     background:linear-gradient(180deg,#6d4c2f,#3a2413); border:2px solid #d4af37; border-radius:8px; }
   #standTable .tleg { position:absolute; top:14px; left:132px; width:16px; height:30px;
@@ -687,7 +687,7 @@
   <div class="longSect" style="left:1000px;width:330px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:50%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
 
   <div id="tvStand"><div class="tsPost"></div><div class="tsBase"></div><div class="tsMount"></div></div>
-  <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div class="tvAd" id="tvAd1"><div class="adBig">&#9889; BIG TIMMY ENERGY &#9889;</div><div class="adSub">FEEL THE RUSH</div></div><div class="tvAd" id="tvAd2"><div class="adWheel"></div><div class="adBig">SPIN THE NAUGHTY WHEEL</div><div class="adSub">ONLY 45 TK</div></div><div class="tvAd" id="tvAd3"><div class="adBig">&#128139; TIP 100 TK &#128139;</div><div class="adSub">STRIP TEASE - YOU KNOW YOU WANT TO</div></div><div class="tvAd" id="tvAd4"><div class="adScroll">JOIN THE FAN CLUB &#9733; 300 TK A MONTH &#9733; PRIVATE SHOWS &#9733; JOIN THE FAN CLUB &#9733; 300 TK A MONTH &#9733;</div></div><div id="tvTip"><div id="tvTipName"></div><div id="tvTipAmt"></div><div id="tvTipWhat"></div></div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
+  <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div class="tvAd" id="tvAd1"><div class="adBig">&#9889; BIG TIMMY ENERGY &#9889;</div><div class="adSub">FEEL THE RUSH</div></div><div class="tvAd" id="tvAd2"><div class="adWheel"></div><div class="adBig">SPIN THE NAUGHTY WHEEL</div><div class="adSub">ONLY 45 TK</div></div><div class="tvAd" id="tvAd3"><div class="adBig">&#128139; TIP 100 TK &#128139;</div><div class="adSub">STRIP TEASE - YOU KNOW YOU WANT TO</div></div><div class="tvAd" id="tvAd4"><div class="adScroll">JOIN THE FAN CLUB &#9733; 300 TK/MO &#9733; PRIVATE SHOWS &#9733;</div></div><div id="tvTip"><div id="tvTipName"></div><div id="tvTipAmt"></div><div id="tvTipWhat"></div></div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
   <div id="lilTimmy" class="walking">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
     <div id="lilFlip"><div id="lilGuy">
@@ -744,7 +744,7 @@
   ];
   var standCards = [];
   (function buildStand(){
-    var car = $("carousel"), n = PRIZES.length, radius = 260;
+    var car = $("carousel"), n = PRIZES.length, radius = 240;
     PRIZES.forEach(function(p, i){
       var d = document.createElement("div"); d.className = "card"; if (p[3]){ d.id = p[3]; d.classList.add("live"); }
       d.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)"; var lk = document.createElement("div"); lk.className = "link"; lk.style.transform = "rotateY(" + ((i + 0.5) * 360 / n) + "deg) translateZ(" + radius + "px)"; car.appendChild(lk);
@@ -836,7 +836,7 @@
   }
 
   /* prize wheel */
-  var WHEEL = ["STRIP TEASE","FLASH","LAP DANCE","DIRTY TALK","TRUTH OR DARE","CUSTOM REQUEST","TWERK","CAM SHOW","SHIRT OFF","MYSTERY"];
+  var WHEEL = ["STRIP TEASE","FLASH","LAP DANCE","DIRTY TALK","TRUTH OR DARE","CUSTOM REQ","TWERK","CAM SHOW","SHIRT OFF","MYSTERY"];
   var wheelRot = 0, wheelBusy = false;
   (function buildWheel(){
     var svg = $("wheelDisc"), NS = "http://www.w3.org/2000/svg";
@@ -1185,7 +1185,7 @@
     g.roam = true; g.leaving = false; g.el.style.zIndex = "";
     var pp = pickGirlPole();
     if (pp >= 0 && g.poleX < 0){ g.poleX = pp; g.didPole = false; }
-    else { var fch = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fch.length && Math.random() < 0.7){ var ci = fch[Math.floor(Math.random() * fch.length)]; chairTaken[ci] = true; g.chairI = ci; g.chairX = [210, 390, 1090, 1240][ci]; g.didChair = false; } }
+    else { var fch = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fch.length && Math.random() < 0.7){ var leftBusy = chairTaken[0] || chairTaken[1]; var rfch = fch.filter(function(i){ return i >= 2; }); var pickFrom = (leftBusy && rfch.length) ? rfch : fch; var ci = pickFrom[Math.floor(Math.random() * pickFrom.length)]; chairTaken[ci] = true; g.chairI = ci; g.chairX = [210, 390, 1090, 1240][ci]; g.didChair = false; } }
     g.state = "walk"; g.el.classList.add("walk"); g.dir = (g.x < 650) ? 1 : -1;
     return true;
   }
@@ -1220,7 +1220,7 @@
     girls.forEach(function(g){
       if (g.dead) return;
       var frontLane = (g.state === "walk" || g.state === "tolap") && !(g.backLaneUntil > now);
-      if (g.state === "walk" || g.state === "tolap") g.el.style.bottom = frontLane ? "26px" : "52px";
+      if (g.state === "walk" || g.state === "tolap"){ g.el.style.bottom = "26px"; g.el.style.zIndex = frontLane ? "" : "43"; }
       if (g.state === "tolap"){ if (g.leaving){ g.leaving = false; g.el.style.zIndex = ""; g.backLaneUntil = 0; }
         if (!g.lapMan || g.lapMan.dead){ g.state = "walk"; }
         else { var tx = g.lapMan.x - 6; g.dir = (tx > g.x) ? 1 : -1; g.x += g.dir * 2.2;
@@ -1309,7 +1309,7 @@
     var now = Date.now();
     men.forEach(function(m){
       if (m.dead) return;
-      if (m.state === "walk") m.el.style.bottom = (m.backLaneUntil > now) ? "52px" : "26px";
+      if (m.state === "walk"){ m.el.style.bottom = "26px"; m.el.style.zIndex = (m.backLaneUntil > now) ? "43" : ""; }
       if (m.state === "walk"){
         var mblk = (m.leaving || m.x < 10) ? null : crowdBlocker(m.x + m.dir * 2, m);
         if (!mblk){ m.x += m.dir * 2.4; m.waitSince = 0; }
@@ -1318,14 +1318,14 @@
         if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 300000 + Math.random() * 300000; m.el.classList.add("sitting"); m.el.style.zIndex = "44"; m.el.style.bottom = "-25px"; } else if (m.standI >= 0){ m.el.classList.remove("walk"); m.state = "stand"; m.until = now + 240000 + Math.random() * 240000; m.el.style.bottom = "52px"; } }
         if (m.x < -220 || m.x > 2020){ m.dead = true; m.el.remove(); if (m.shadow) m.shadow.remove(); }
       } else if (m.state === "sit"){
-        if (now > m.tipAt){ m.tipAt = now + 10000; var pd = null; if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap") pd = m.lapGirl.x + 60; if (pd === null) pd = pickDanceTarget(); if (pd !== null) throwBill(m.x + 55, pd); }
+        if (now > m.tipAt){ m.tipAt = now + 6000; var pd = null; if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap") pd = m.lapGirl.x + 60; if (pd === null) pd = pickDanceTarget(); if (pd !== null) throwBill(m.x + 55, pd); }
         if (now > m.until){ if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap"){ m.until = now + 5000; } else if (m.chairI >= 0){ chairTaken[m.chairI] = false; m.chairI = -1; } if (!(m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap")){ m.state = "walk"; m.el.style.bottom = "52px"; m.el.classList.remove("sitting"); m.el.classList.add("walk"); m.el.style.zIndex = ""; var fsx = standTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fsx.length && Math.random() < 0.4){ m.standI = fsx[0]; standTaken[m.standI] = true; m.target = [540, 880][m.standI]; m.dir = (m.target > m.x) ? 1 : -1; } else { m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = ""; } } }
       } else if (m.state === "stand"){
-        if (now > m.tipAt){ m.tipAt = now + 10000; var sd = pickDanceTarget(); if (sd !== null) throwBill(m.x + 55, sd); }
+        if (now > m.tipAt){ m.tipAt = now + 6000; var sd = pickDanceTarget(); if (sd !== null) throwBill(m.x + 55, sd); }
         if (now > m.until){ if (m.standI >= 0){ standTaken[m.standI] = false; m.standI = -1; } m.state = "walk"; m.el.classList.add("walk"); m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = ""; }
       }
       m.el.style.left = m.x + "px";
-      if (m.shadow){ m.shadow.style.left = (m.x + 8) + "px"; m.shadow.style.bottom = (m.state === "walk" && !(m.backLaneUntil > now)) ? "20px" : "40px"; }
+      if (m.shadow){ m.shadow.style.left = (m.x + 8) + "px"; m.shadow.style.bottom = (m.state === "walk") ? "20px" : "40px"; }
       var msc = m.scale * ((m.state === "walk") ? 1.12 : 1); m.flip.style.transform = "scale(" + (m.dir * msc) + ", " + msc + ")";
     });
   }, 30);
@@ -1343,6 +1343,7 @@
         if (Math.abs(a.x - b.x) < 85){ var mv = (b.state === "walk" || b.state === "react") ? b : a; if (mv.state === "react"){ mv.state = "walk"; mv.el.classList.remove("pose", "dance"); mv.el.classList.add("walk"); } var ox = (mv === b) ? a.x : b.x; if (mv.chairI < 0 && mv.poleX < 0) mv.dir = mv.x < ox ? -1 : 1; else mv.x += (mv.x < ox ? -16 : 16); } }
     }
   }, 600);
+  setInterval(function(){ girls.forEach(function(g){ if (g.dead || g.state !== "walk") return; men.forEach(function(m){ if (m.dead || m.state === "walk") return; if (Math.abs(g.x - m.x) < 80) g.x += (g.x < m.x ? -14 : 14); }); }); }, 700);
   var EXPRS = ["expr-smile", "expr-wow", "expr-grin"];
   function setExpr(el, name){ EXPRS.forEach(function(c){ el.classList.remove(c); }); if (name) el.classList.add(name); }
   function randomExpr(el){ setExpr(el, Math.random() < 0.3 ? "" : EXPRS[Math.floor(Math.random() * EXPRS.length)]); }
@@ -1427,7 +1428,7 @@
   setInterval(function(){
     for (var i = 0; i < men.length; i++){
       var m = men[i];
-      if (m.dead || m.state !== "sit" || m.lapGirl) continue;
+      if (m.dead || (m.state !== "sit" && m.state !== "stand") || m.lapGirl) continue;
       for (var j = 0; j < girls.length; j++){
         var g = girls[j];
         if (!g.dead && g.state === "walk"){
@@ -1440,6 +1441,7 @@
     }
   }, 4000);
 
+  setInterval(function(){ if (lilState === "walk" && Math.random() < 0.7) lilSayMsg(LIL_LINES[Math.floor(Math.random() * LIL_LINES.length)], 4200); }, 26000);
   function handle(d){ if (!d) return;
     if (d.type === "tip") onTip(d.user, d.amount);
     if (d.type === "wheel") spinWheel(d.user);
