@@ -33,7 +33,15 @@
   function send(d){ try { if (bc) bc.postMessage(d); } catch(e){} try { window.postMessage(d, "*"); } catch(e){} }
   function tip(n){ var name = document.getElementById("name").value || "Fan"; send({type:"tip", user:name, amount:n}); }
   function resetAll(){ send({type:"reset"}); }
+  function chatAct(a){ var name = document.getElementById("name").value || "handsome"; send({type:"chat", user:name, action:a}); }
   function spin(){ var name = document.getElementById("name").value || "Fan"; send({type:"wheel", user:name}); }
 </script>
+  <div style="margin-top:18px;">
+    <div style="font-weight:900; letter-spacing:1px; margin-bottom:8px;">CHAT — BARBIE REACTS</div>
+    <button onclick="chatAct('greet')">GREET VIEWER</button>
+    <button onclick="chatAct('kiss')">BLOW KISS &#128139;</button>
+    <button onclick="chatAct('pose')">POSE FOR VIEWER</button>
+    <div style="font-size:13px; opacity:.75; margin-top:6px;">Type the viewer's name in the name box above, then tap a button when they chat.</div>
+  </div>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v17 — Stand spacing fix</title>
+<title>Big Timmy — Pro Overlay v18 — Barbie watches chat</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -545,9 +545,19 @@
   }, 30);
   setInterval(function(){ if (Date.now() > lilStateUntil) lilSayMsg(pick(LIL_LINES), 7000); }, 20000);
 
+
+  /* ===== chat reactions — Barbie watches chat events from the control page ===== */
+  function chatReact(user, action){
+    user = user || "handsome";
+    if (action === "kiss"){ lilSetState("point", 4200); hearts(9); lilSayMsg("Mwah! That one's for you, " + user + " \uD83D\uDC8B", 4200); say(user + " just got a kiss from Barbie \uD83D\uDC8B"); }
+    else if (action === "pose"){ lilSetState("dance", 4600); hearts(6); lilSayMsg("Posing for you, " + user + " \uD83D\uDE18", 4600); say("Barbie is posing for " + user + "!"); }
+    else { lilSetState("point", 4200); hearts(5); lilSayMsg("Hi " + user + " \uD83D\uDE18 Welcome in, handsome.", 4200); say("Welcome in, " + user + "! Say hi back, room."); }
+  }
+
   function handle(d){ if (!d) return;
     if (d.type === "tip") onTip(d.user, d.amount);
     if (d.type === "wheel") spinWheel(d.user);
+    if (d.type === "chat") chatReact(d.user, d.action);
     if (d.type === "reset"){ goalCurrent = 0; hype = 0; $("goalCurrent").textContent = "0"; $("goalFill").style.width = "0%"; $("hypeFill").style.width = "0%"; }
   }
   try { window.addEventListener("message", function(e){ handle(e.data); }); } catch(e){}
