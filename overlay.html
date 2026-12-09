@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v20 — Layout, bangs, bed poses</title>
+<title>Big Timmy — Pro Overlay v21 — Strip pole</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -147,6 +147,17 @@
   #lilTimmy.lay1 .g-leg.left { transform:rotate(5deg); } #lilTimmy.lay1 .g-leg.right { transform:rotate(-5deg); }
   #lilTimmy.lay2 .g-leg.left { transform:rotate(42deg); } #lilTimmy.lay2 .g-leg.right { transform:rotate(-42deg); }
   #lilTimmy.lay3 .g-leg.left { transform:rotate(60deg); } #lilTimmy.lay3 .g-leg.right { transform:rotate(3deg); }
+  #poleProp { position:absolute; left:424px; bottom:48px; width:12px; height:470px; z-index:3;
+    background:linear-gradient(90deg,#9e9e9e,#ffffff 45%,#bdbdbd 60%,#757575); border-radius:6px;
+    box-shadow:0 0 14px rgba(255,255,255,.35); }
+  #poleProp:after { content:""; position:absolute; bottom:-5px; left:-19px; width:50px; height:13px;
+    background:radial-gradient(ellipse at center,#eeeeee,#9e9e9e 70%,#616161); border-radius:50%; }
+  #lilTimmy.poledance #lilGuy { animation: poleDance 1.15s ease-in-out infinite; }
+  @keyframes poleDance { 0%,100%{ transform:rotate(-4deg) translateX(0) scaleX(1);} 25%{ transform:rotate(0deg) translateX(2px) scaleX(.3);} 50%{ transform:rotate(4deg) translateX(0) scaleX(1);} 75%{ transform:rotate(0deg) translateX(-2px) scaleX(.3);} }
+  #lilTimmy.poledance .g-arm.right { transform:rotate(-170deg); }
+  #lilTimmy.poledance .g-arm.left { transform:rotate(-38deg); }
+  #lilTimmy.poledance .g-leg.left { transform:rotate(-62deg); }
+  #lilTimmy.poledance .g-leg.right { transform:rotate(14deg); }
   /* her couch (left) and bed (very right corner) */
   #couchProp { position:absolute; left:24px; bottom:212px; width:250px; height:88px; z-index:3; }
   #couchProp .c-back { position:absolute; top:0; left:12px; width:226px; height:46px;
@@ -252,6 +263,7 @@
 
 
 
+  <div id="poleProp"></div>
   <div id="couchProp"><div class="c-back"></div><div class="c-seat"></div><div class="c-arm l"></div><div class="c-arm r"></div></div>
   <div id="bedProp"><div class="b-head"></div><div class="b-mattress"></div><div class="b-blanket"></div><div class="b-pillow"></div></div>
 
@@ -502,12 +514,13 @@
   }
   function lilSetState(state, ms){
     lilState = state; lilStateUntil = Date.now() + (ms || 3000);
-    lilEl.classList.remove("walking","dancing","wild","pointing","moonwalk","lay1","lay2","lay3"); lilPoseTimers.forEach(function(t){ clearTimeout(t); }); lilPoseTimers = [];
+    lilEl.classList.remove("walking","dancing","wild","pointing","moonwalk","lay1","lay2","lay3","poledance"); lilPoseTimers.forEach(function(t){ clearTimeout(t); }); lilPoseTimers = [];
     if (state === "walk") lilEl.classList.add("walking");
     if (state === "dance") lilEl.classList.add("dancing");
     if (state === "wild") lilEl.classList.add("wild");
     if (state === "point") lilEl.classList.add("pointing");
     if (state === "moonwalk") lilEl.classList.add("moonwalk");
+    if (state === "pole") lilEl.classList.add("poledance");
   }
 
   function hearts(n){
@@ -528,7 +541,17 @@
     }
   }
 
+
+  var POLE_LINES = ["Pole time, boys \uD83D\uDC83", "Watch Barbie work the pole \uD83D\uDE18", "This pole isn't going to dance itself."];
+  function lilGoPole(ms){ lilX = 374; lilDir = 1; lilSetState("pole", ms || 8000); }
+  setInterval(function(){
+    if (Date.now() > lilStateUntil && lilState === "walk" && Math.random() < 0.35){
+      lilGoPole(8000); lilSayMsg(pick(POLE_LINES), 8000);
+    }
+  }, 5000);
+
   function lilReactTip(user, amount){
+    if (amount >= 50 && Math.random() < 0.5){ lilGoPole(6000); hearts(8); lilSayMsg("For you, " + user + " — " + amount + " tk pole dance! \uD83D\uDC83", 6000); return; }
     if (amount >= 100){ lilSetState("wild", 5200); hearts(14); lilSayMsg("WHOA " + user + "! " + amount + " tk! Barbie's going wild!", 5200); }
     else { lilSetState("dance", 4200); hearts(7); lilSayMsg("Thanks " + user + "! " + amount + " tk — striking a pose for you!", 4200); }
   }
@@ -571,7 +594,8 @@
     var now = Date.now();
     if (now - lastChatReact < 9000) return;
     var t = (" " + String(text).toLowerCase() + " ");
-    if (/\b(spin|wheel)\b/.test(t)) { lastChatReact = now; lilSetState("point", 4600); lilSayMsg(user + " wants the WHEEL! 45 tk, baby.", 4600); say(user + " is eyeing the Naughty Wheel — 45 tk spins it!"); }
+    if (/\bpole\b/.test(t)) { lastChatReact = now; lilGoPole(7000); lilSayMsg(user + " wants the pole! \uD83D\uDC83", 7000); }
+    else if (/\b(spin|wheel)\b/.test(t)) { lastChatReact = now; lilSetState("point", 4600); lilSayMsg(user + " wants the WHEEL! 45 tk, baby.", 4600); say(user + " is eyeing the Naughty Wheel — 45 tk spins it!"); }
     else if (/\b(kiss|love you|marry me)\b/.test(t)) { lastChatReact = now; lilSetState("point", 4200); hearts(9); lilSayMsg("Mwah! For you, " + user + " \uD83D\uDC8B", 4200); }
     else if (/\b(pose|sexy|beautiful|gorgeous|so hot|cute)\b/.test(t)) { lastChatReact = now; lilSetState("dance", 4600); hearts(5); lilSayMsg("Posing for you, " + user + " \uD83D\uDE18", 4600); }
     else if (/\b(lol|haha|lmao|funny)\b/.test(t)) { lastChatReact = now; lilSetState("dance", 3600); lilSayMsg("Hehe! " + user + " gets it \uD83D\uDE18", 3600); }
