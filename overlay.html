@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v70 — Glowing links between cards</title>
+<title>Big Timmy — Pro Overlay v71 — Glowing links between cards</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -734,7 +734,7 @@
     var car = $("carousel"), n = PRIZES.length, radius = 260;
     PRIZES.forEach(function(p, i){
       var d = document.createElement("div"); d.className = "card"; if (p[3]){ d.id = p[3]; d.classList.add("live"); }
-      d.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)";
+      d.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)"; var lk = document.createElement("div"); lk.className = "link"; lk.style.transform = "rotateY(" + ((i + 0.5) * 360 / n) + "deg) translateZ(" + radius + "px)"; car.appendChild(lk);
       var GRADS = ['linear-gradient(160deg,#2979ff,#00e5ff)','linear-gradient(160deg,#00c853,#a6ff00)','linear-gradient(160deg,#ff6d00,#ffb300)','linear-gradient(160deg,#ff1744,#ff6d00)','linear-gradient(160deg,#00bfa5,#00e5ff)','linear-gradient(160deg,#1565c0,#00b0ff)','linear-gradient(160deg,#33691e,#00c853)','linear-gradient(160deg,#e65100,#ffb300)','linear-gradient(160deg,#00897b,#00e676)','linear-gradient(160deg,#b71c1c,#ff5252)'];
       d.style.background = GRADS[i % GRADS.length]; d.style.borderColor = '#ffffff';
       d.innerHTML = '<div class="ic">' + p[0] + '</div><div class="nm">' + p[1] + '</div><div class="pr">' + p[2] + '</div>';
