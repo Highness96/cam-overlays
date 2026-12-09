@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v42 — Stand fixed</title>
+<title>Big Timmy — Pro Overlay v43 — Long couches, poles wide</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -161,7 +161,7 @@
     box-shadow:0 0 26px rgba(255,179,0,.65); }
   #lampProp:after { content:""; position:absolute; bottom:-4px; left:-11px; width:32px; height:9px;
     background:#4e342e; border-radius:50%; }
-  #poleProp { position:absolute; left:424px; bottom:48px; width:12px; height:470px; z-index:3;
+  #poleProp { position:absolute; left:1380px; bottom:48px; width:12px; height:470px; z-index:3;
     background:linear-gradient(90deg,#9e9e9e,#ffffff 45%,#bdbdbd 60%,#757575); border-radius:6px;
     box-shadow:0 0 14px rgba(255,255,255,.35); }
   .poleX { position:absolute; bottom:48px; width:12px; height:470px; z-index:3;
@@ -503,6 +503,21 @@
   /* ===== v42: stand sits clean on its table ===== */
   #stand:after { bottom:0; left:70px; width:200px; height:16px;
     background:radial-gradient(ellipse at center, rgba(0,0,0,.45), rgba(0,0,0,0) 70%); }
+
+  /* ===== v43: long couches, poles wide apart, no stray boxes ===== */
+  .longSect { position:absolute; bottom:48px; height:110px; z-index:43; pointer-events:none;
+    filter:drop-shadow(0 10px 10px rgba(0,0,0,.5)); }
+  .longSect .sec-back { position:absolute; bottom:46px; left:0; width:100%; height:64px;
+    background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:16px 16px 8px 8px; }
+  .longSect .sec-div { position:absolute; top:6px; bottom:6px; width:3px; background:rgba(0,0,0,.35); }
+  .longSect .sec-seat { position:absolute; bottom:34px; left:-8px; width:calc(100% + 16px); height:22px;
+    background:linear-gradient(180deg,#7b1fa2,#4a105e); border:2px solid #1c0424; border-radius:10px; z-index:2; }
+  .longSect .sec-front { position:absolute; bottom:12px; left:0; width:100%; height:24px;
+    background:linear-gradient(180deg,#32083f,#1c0424); border:2px solid #1c0424; border-radius:0 0 10px 10px; }
+  .longSect .sec-top { width:calc(100% - 12px); }
+  .longSect:before,.longSect:after { content:""; position:absolute; bottom:34px; width:26px; height:58px; z-index:3;
+    background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:10px; }
+  .longSect:before { left:-16px; } .longSect:after { right:-16px; }
 </style>
 </head>
 <body>
@@ -552,11 +567,11 @@
 
 
 
-  <div id="floor"></div><div id="clubLights"></div><div id="sweep"></div><div id="lilShadow" class="charShadow"></div><div id="stageFront"></div><div id="stageTop"></div><div class="pool" style="left:118px"></div><div class="pool" style="left:392px"></div><div id="spot1"></div><div id="spot2"></div>
+  <div id="floor"></div><div id="clubLights"></div><div id="sweep"></div><div id="lilShadow" class="charShadow"></div><div id="stageFront"></div><div id="stageTop"></div><div class="pool" style="left:118px"></div><div class="pool" style="left:1348px"></div><div id="spot1"></div><div id="spot2"></div>
   <div id="poleProp"></div><div class="poleX" style="left:150px"></div>
   
-  <div class="wrapSect" style="left:20px"><div class="sec-top"></div><div class="sec-back"></div><div class="sec-seat"></div><div class="chaise"><div class="ch-top"></div><div class="ch-front"></div></div></div>
-  <div class="wrapSect" style="left:294px"><div class="sec-top"></div><div class="sec-back"></div><div class="sec-seat"></div><div class="chaise"><div class="ch-top"></div><div class="ch-front"></div></div></div>
+  <div class="longSect" style="left:10px;width:520px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:33%"></div><div class="sec-div" style="left:66%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
+  <div class="longSect" style="left:1080px;width:360px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:50%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
 
   <div id="lilTimmy" class="walking">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
@@ -998,7 +1013,7 @@
     var seatChance = gv.cls.indexOf("nude") >= 0 ? 0.75 : (gv.cls.indexOf("topless") >= 0 ? 0.5 : 0.35);
     if (forceV || Math.random() < seatChance){
       var freeCh = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [60, 190, 334, 464][chairI]; polePick = -1; }
+      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [90, 300, 1150, 1300][chairI]; polePick = -1; }
     }
     var g = { el: el, bubble: el.querySelector(".xbubble"), flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
       cls: gv.cls, scale: gv.s, state: "walk", until: 0, poleX: polePick, chairI: chairI, chairX: chairX, didChair: false, sitMs: (gv.cls.indexOf("nude") >= 0 ? 270000 : (gv.cls.indexOf("topless") >= 0 ? 150000 : 90000)), didPole: false, dead: false };
@@ -1063,7 +1078,7 @@
     var manChair = -1;
     if (Math.random() < 0.45){
       var fc = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[65, 195, 339, 469][manChair]]; }
+      if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[95, 305, 1155, 1305][manChair]]; }
     }
     if (manChair < 0) targets = [fromLeft ? 2060 : -260];
     var m = { el: el, bubble: el.querySelector(".mbubble"), flip: el.querySelector(".mflip"), x: fromLeft ? -150 : 1970, dir: fromLeft ? 1 : -1,
