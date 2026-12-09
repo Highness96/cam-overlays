@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v51 — Decluttered</title>
+<title>Big Timmy — Pro Overlay v52 — TV stand</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -520,6 +520,10 @@
   .longSect:before { left:-16px; } .longSect:after { right:-16px; }
 
   /* ===== v45: low plasma TV between the couches — sports on, stays out of his face ===== */
+  #tvStand { position:absolute; left:1158px; bottom:40px; width:14px; height:308px; z-index:41; pointer-events:none; }
+  #tvStand .tsPost { position:absolute; left:0; top:0; width:14px; height:100%; background:linear-gradient(90deg,#101014,#4a4a55 45%,#c9c9d4 50%,#4a4a55 55%,#101014); border-radius:6px; box-shadow:0 0 10px rgba(0,0,0,.6); }
+  #tvStand .tsBase { position:absolute; bottom:-4px; left:-36px; width:86px; height:15px; border-radius:50%; background:radial-gradient(ellipse at 50% 35%, #3c3c46, #101014 75%); box-shadow:0 4px 8px rgba(0,0,0,.6); }
+  #tvStand .tsMount { position:absolute; top:-6px; left:-13px; width:40px; height:16px; border-radius:4px; background:linear-gradient(180deg,#3c3c46,#141418); }
   #clubTV { position:absolute; left:945px; bottom:340px; width:440px; height:128px; z-index:42; pointer-events:none; text-align:center; }
   #clubTV .tvScreen { position:relative; width:440px; height:92px; margin:0 auto; overflow:hidden;
     background:linear-gradient(160deg,#0b2a1a,#14532d 55%,#0b2a1a); border:4px solid #111111; border-radius:10px;
@@ -595,6 +599,7 @@
   <div class="longSect" style="left:10px;width:520px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:33%"></div><div class="sec-div" style="left:66%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
   <div class="longSect" style="left:1000px;width:330px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:50%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
 
+  <div id="tvStand"><div class="tsPost"></div><div class="tsBase"></div><div class="tsMount"></div></div>
   <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div id="tvTip"><div id="tvTipName"></div><div id="tvTipAmt"></div><div id="tvTipWhat"></div></div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
   <div id="lilTimmy" class="walking">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
@@ -723,7 +728,7 @@
     else { snd("tip.wav"); confetti(amount >= 45 ? 28 : 0); showAlert(user + " TIPPED " + amount + " tk!", "Thank you, sexy! \u2764"); }
     if (goalCurrent >= GOAL_TARGET){
       snd("win.wav"); confetti(80); flash();
-      showBanner("GOAL SMASHED!", "You did it — thank you! New goal coming up..."); coGoalLevel++; say("GOAL SMASHED! New goal set even higher — keep it rolling!");
+      showBanner("GOAL SMASHED!", "You did it — thank you! New goal coming up..."); tvShow("BIG TIMMY", "GOAL!", "GOAL SMASHED!", 6000); coGoalLevel++; say("GOAL SMASHED! New goal set even higher — keep it rolling!");
       goalCurrent = 0;
       setTimeout(function(){ $("goalCurrent").textContent = "0"; $("goalFill").style.width = "0%"; }, 4000);
     }
@@ -787,8 +792,9 @@
     document.getElementById("tvTipAmt").textContent = amtLine;
     document.getElementById("tvTipWhat").textContent = what;
     t.style.display = "flex";
+    var sc = document.querySelector("#clubTV .tvScreen"); if (sc) sc.style.boxShadow = "0 0 34px rgba(255,145,0,.9)";
     if (tvTipTimer) clearTimeout(tvTipTimer);
-    tvTipTimer = setTimeout(function(){ t.style.display = "none"; }, ms || 6500);
+    tvTipTimer = setTimeout(function(){ t.style.display = "none"; var sc2 = document.querySelector("#clubTV .tvScreen"); if (sc2) sc2.style.boxShadow = ""; }, ms || 6500);
   }
   function tvShowTip(user, amount){
     var what = amount === 10 ? "DIRTY SHOUTOUT!" : amount === 25 ? "SONG REQUEST!" : amount === 45 ? "SPINNING THE NAUGHTY WHEEL..." : amount === 50 ? "FLASH - SHIRT OFF!" : amount === 100 ? "STRIP TEASE!" : amount >= 250 ? "HUGE TIP!!" : amount >= 100 ? "BIG TIP!" : "THANK YOU!";
