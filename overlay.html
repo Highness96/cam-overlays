@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v79 — Final fixes from the 20-min watch</title>
+<title>Big Timmy — Pro Overlay v80 — A living club</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -1249,7 +1249,7 @@
         g.dir = Math.cos(ph) >= 0 ? 1 : -1;
         g.el.style.zIndex = Math.cos(ph) < 0 ? "43" : "47";
         g.el.style.bottom = (60 + (Math.sin(ph * 0.7) * 0.5 + 0.5) * 120) + "px";
-        if (now > g.until){ g.poleX = -1; g.el.classList.remove("pole"); g.el.style.bottom = "52px"; if (!g.didDance && Math.random() < 0.5){ g.didDance = true; g.leaveAfter = true; g.state = "react"; g.until = now + 6000 + Math.random() * 3000; g.el.classList.add("dance"); } else { g.state = "walk"; g.el.classList.add("walk"); if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = ""; } } }
+        if (now > g.until){ if (Math.random() < 0.55){ for (var mi = 0; mi < men.length; mi++){ var mm = men[mi]; if (!mm.dead && (mm.state === "sit" || mm.state === "stand") && Math.abs(mm.x - g.x) < 700){ throwBill(mm.x + 55, g.x + 55); break; } } } g.poleX = -1; g.el.classList.remove("pole"); g.el.style.bottom = "52px"; if (!g.didDance && Math.random() < 0.5){ g.didDance = true; g.leaveAfter = true; g.state = "react"; g.until = now + 6000 + Math.random() * 3000; g.el.classList.add("dance"); } else { g.state = "walk"; g.el.classList.add("walk"); if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = ""; } } }
       }
       g.el.style.left = g.x + "px";
       if (g.shadow){ var gl2 = parseFloat(g.el.style.bottom || "52") - 52; if (isNaN(gl2) || gl2 < 0) gl2 = 0;
@@ -1344,6 +1344,12 @@
     }
   }, 600);
   setInterval(function(){ girls.forEach(function(g){ if (g.dead || g.state !== "walk") return; men.forEach(function(m){ if (m.dead || m.state === "walk") return; if (Math.abs(g.x - m.x) < 80) g.x += (g.x < m.x ? -14 : 14); }); }); }, 700);
+  var DUO_LINES = ["Love your outfit, girl!", "You are killing it tonight!", "Dance with me!", "We run this stage!", "Shake it, sister!"];
+  var MAN_WATCH = ["\uD83D\uDD25\uD83D\uDD25\uD83D\uDD25", "Take my money!", "Damn, girl!", "Encore!", "You are a star!"];
+  var BARBIE_TO_GIRLS = ["Work it, girl!", "That is my girl!", "Stage looks good on you!", "Get it, gorgeous!"];
+  setInterval(function(){ for (var i = 0; i < girls.length; i++){ var a = girls[i]; if (a.dead || a.state !== "walk" || a.leaving) continue; for (var j = i + 1; j < girls.length; j++){ var b = girls[j]; if (b.dead || b.state !== "walk" || b.leaving) continue; if (Math.abs(a.x - b.x) < 130 && Math.random() < 0.30){ a.state = "react"; a.until = Date.now() + 5000 + Math.random() * 3000; a.el.classList.remove("walk"); a.el.classList.add("dance"); a.dir = a.x < b.x ? 1 : -1; b.state = "react"; b.until = a.until; b.el.classList.remove("walk"); b.el.classList.add("dance"); b.dir = -a.dir; girlSay(Math.random() < 0.5 ? a : b, DUO_LINES[Math.floor(Math.random() * DUO_LINES.length)], 3200); return; } } } }, 6000);
+  setInterval(function(){ men.forEach(function(m){ if (m.dead || (m.state !== "sit" && m.state !== "stand")) return; var best = null; girls.forEach(function(g){ if (!g.dead && g.state === "pole" && (best === null || Math.abs(g.x - m.x) < Math.abs(best.x - m.x))) best = g; }); if (best && Math.abs(best.x - m.x) < 620){ m.dir = best.x >= m.x ? 1 : -1; if (Math.random() < 0.18) manSay(m, MAN_WATCH[Math.floor(Math.random() * MAN_WATCH.length)], 2600); } }); }, 3500);
+  setInterval(function(){ if (lilState === "pole") return; for (var i = 0; i < girls.length; i++){ var g = girls[i]; if (!g.dead && Math.abs(g.x - lilX) < 170 && Math.random() < 0.35){ lilSayMsg(BARBIE_TO_GIRLS[Math.floor(Math.random() * BARBIE_TO_GIRLS.length)], 3000); break; } } }, 11000);
   var EXPRS = ["expr-smile", "expr-wow", "expr-grin"];
   function setExpr(el, name){ EXPRS.forEach(function(c){ el.classList.remove(c); }); if (name) el.classList.add(name); }
   function randomExpr(el){ setExpr(el, Math.random() < 0.3 ? "" : EXPRS[Math.floor(Math.random() * EXPRS.length)]); }
