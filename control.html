@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Big Timmy — Tip Control</title>
+<style>
+  body { background:#0a0a0a; color:#fff; font-family:Arial,sans-serif; text-align:center; padding:24px; }
+  h1 { color:#f5d76e; font-size:26px; letter-spacing:1px; }
+  button { background:#000; color:#f5d76e; border:2px solid #d4af37; border-radius:14px;
+    font-size:22px; font-weight:900; padding:18px 10px; margin:8px; width:42%; cursor:pointer; }
+  button:active { background:#d4af37; color:#000; }
+  input { font-size:20px; padding:12px; border-radius:10px; border:2px solid #d4af37; background:#111; color:#fff; width:42%; margin:8px; text-align:center; }
+  .small { width:88%; font-size:17px; }
+</style>
+</head>
+<body>
+  <h1>&#128176; BIG TIMMY — TIP CONTROL</h1>
+  <p>Tap a button when someone tips. The overlay reacts with sound, confetti and the goal bar.</p>
+  <input id="name" placeholder="Tipper name" value="Fan">
+  <br>
+  <button onclick="tip(10)">TIP 10</button>
+  <button onclick="tip(25)">TIP 25</button>
+  <button onclick="tip(45)">WHEEL 45</button>
+  <button onclick="tip(50)">TIP 50</button>
+  <button onclick="tip(100)">BIG 100</button>
+  <button onclick="tip(250)">HUGE 250</button>
+  <br>
+  <button class="small" onclick="resetAll()">Reset goal &amp; hype</button>
+<script>
+  var bc = null;
+  try { bc = new BroadcastChannel("cb-overlays"); } catch(e){}
+  function send(d){ try { if (bc) bc.postMessage(d); } catch(e){} try { window.postMessage(d, "*"); } catch(e){} }
+  function tip(n){ var name = document.getElementById("name").value || "Fan"; send({type:"tip", user:name, amount:n}); }
+  function resetAll(){ send({type:"reset"}); }
+</script>
+</body>
+</html>

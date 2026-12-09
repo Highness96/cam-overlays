@@ -2,165 +2,228 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Full Scene 1920x1080</title>
+<title>Big Timmy — Pro Overlay</title>
 <style>
-  /* SOLID version for Chaturbate: opaque black panels, gold borders, big readable text.
-     No see-through panels, no blur. Middle stays clear so the cam shows. */
-  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; background: transparent;
-    overflow: hidden; font-family: Arial, Helvetica, sans-serif; color: #ffffff; }
-  .panel { background: #000000; border: 2px solid #d4af37; }
-  .gold { color: #f5d76e; }
+  /* BIG TIMMY PRO — black & gold luxury. Solid panels, gradients and shadows only.
+     No blur / backdrop-filter (OBS-safe). Middle stays clear for the cam. */
+  html, body { margin:0; padding:0; width:1920px; height:1080px; background:transparent;
+    overflow:hidden; font-family: Arial, Helvetica, sans-serif; color:#fff; }
+  .panel { background:#050505; border:2px solid #d4af37; border-radius:16px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.85), inset 0 0 0 1px #000; }
+  .goldtext { background: linear-gradient(180deg,#fff3c4 0%,#f5d76e 35%,#d4af37 60%,#9a7b1e 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .head { font-size:17px; font-weight:900; letter-spacing:2px; }
 
-  #goal { position: absolute; top: 18px; left: 660px; width: 600px; padding: 12px 0 14px 0;
-    border-radius: 999px; text-align: center; }
-  #goal .row { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
-  #goal .track { width: 540px; height: 12px; background: #333333; border: 1px solid #d4af37;
-    border-radius: 999px; overflow: hidden; margin: 8px auto 0 auto; }
-  #goal .fill { height: 100%; width: 0%; background: #d4af37; }
+  /* frame accents */
+  #frameTL,#frameTR,#frameBL,#frameBR { position:absolute; width:54px; height:54px; border:0 solid #d4af37; }
+  #frameTL { top:8px; left:8px; border-top-width:4px; border-left-width:4px; border-top-left-radius:14px; }
+  #frameTR { top:8px; right:8px; border-top-width:4px; border-right-width:4px; border-top-right-radius:14px; }
+  #frameBL { bottom:8px; left:8px; border-bottom-width:4px; border-left-width:4px; border-bottom-left-radius:14px; }
+  #frameBR { bottom:8px; right:8px; border-bottom-width:4px; border-right-width:4px; border-bottom-right-radius:14px; }
 
-  #rush { position: absolute; top: 18px; left: 20px; width: 250px; padding: 12px 16px; border-radius: 14px; }
-  #rush .label { font-size: 16px; font-weight: 900; letter-spacing: 2px; color: #f5d76e; }
-  #rush .val { font-size: 30px; font-weight: 900; }
-  #rush .track { height: 9px; background: #333333; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-  #rush .fill { height: 100%; width: 0%; background: #d4af37; }
-  #rush .hint { font-size: 13px; margin-top: 5px; }
+  #live { position:absolute; top:20px; left:24px; background:#c40000; color:#fff; font-weight:900;
+    font-size:17px; letter-spacing:2px; padding:7px 16px; border-radius:999px; animation:pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.07);} }
 
-  #timer { position: absolute; top: 14px; right: 26px; font-size: 60px; font-weight: 900;
-    color: #f5d76e; letter-spacing: 2px; }
+  #name { position:absolute; top:64px; left:24px; font-size:34px; font-weight:900; letter-spacing:1px; }
+  #name small { display:block; font-size:14px; letter-spacing:3px; color:#f5d76e; margin-top:2px; }
 
-  #menu { position: absolute; top: 200px; left: 20px; width: 250px; padding: 14px 16px; border-radius: 14px; }
-  #menu .head { font-size: 18px; font-weight: 900; color: #f5d76e; letter-spacing: 1px; margin-bottom: 8px; }
-  #menu .item { font-size: 18px; font-weight: 700; padding: 5px 0; }
-  #menu .item b { float: right; color: #f5d76e; }
+  #goal { position:absolute; top:20px; left:610px; width:700px; padding:14px 0 16px 0; text-align:center; border-radius:999px; }
+  #goal .row { font-size:24px; font-weight:900; text-transform:uppercase; letter-spacing:1px; padding:0 26px; }
+  #goal .track { width:620px; height:16px; background:#2a2a2a; border:1px solid #d4af37; border-radius:999px;
+    overflow:hidden; margin:10px auto 0 auto; }
+  #goalFill { height:100%; width:0%; border-radius:999px;
+    background: linear-gradient(90deg,#9a7b1e,#d4af37,#ffe98a,#d4af37); background-size:200% 100%;
+    animation: shine 2.2s linear infinite; transition: width .8s ease; }
+  @keyframes shine { from{ background-position:0 0;} to{ background-position:200% 0;} }
 
-  #tippers { position: absolute; top: 200px; right: 20px; width: 250px; padding: 14px 16px; border-radius: 14px; }
-  #tippers .head { font-size: 18px; font-weight: 900; color: #f5d76e; letter-spacing: 1px; margin-bottom: 8px; }
-  #tippers .row { font-size: 16px; font-weight: 700; padding: 4px 0; }
-  #tippers .row span { color: #cccccc; font-size: 13px; display: block; }
+  #timer { position:absolute; top:16px; right:28px; font-size:62px; font-weight:900; letter-spacing:2px; }
 
-  #alert { position: absolute; top: 420px; left: 560px; width: 800px; padding: 22px 0;
-    border-radius: 18px; text-align: center; display: none; }
-  #alert .big { font-size: 44px; font-weight: 900; color: #f5d76e; }
-  #alert .sub { font-size: 24px; font-weight: 700; margin-top: 6px; }
+  #menu { position:absolute; top:210px; left:24px; width:262px; padding:16px 18px; }
+  #menu .item { font-size:19px; font-weight:700; padding:7px 0; border-bottom:1px solid #2c2c2c; }
+  #menu .item:last-child { border-bottom:none; }
+  #menu .item b { float:right; }
+  #menu .hot { color:#ffdf6b; }
 
-  #next { position: absolute; bottom: 70px; right: 20px; width: 250px; padding: 14px 16px;
-    border-radius: 14px; text-align: center; }
-  #next .t { font-size: 17px; font-weight: 900; color: #f5d76e; text-transform: uppercase; }
-  #next .d { font-size: 15px; margin-top: 6px; color: #eeeeee; }
+  #board { position:absolute; top:210px; right:24px; width:262px; padding:16px 18px; }
+  #board .row { padding:6px 0; border-bottom:1px solid #2c2c2c; }
+  #board .row:last-child { border-bottom:none; }
+  #board .lab { font-size:12px; letter-spacing:2px; color:#bbb; }
+  #board .who { font-size:19px; font-weight:800; }
 
-  #welcome { position: absolute; bottom: 70px; left: 20px; width: 250px; padding: 14px 16px; border-radius: 14px; }
-  #welcome .t { font-size: 17px; font-weight: 900; color: #f5d76e; }
-  #welcome .d { font-size: 15px; margin-top: 6px; line-height: 1.45; }
+  #hype { position:absolute; bottom:120px; left:24px; width:262px; padding:14px 18px; }
+  #hype .track { height:12px; background:#2a2a2a; border:1px solid #d4af37; border-radius:999px; overflow:hidden; margin-top:8px; }
+  #hypeFill { height:100%; width:0%; background:linear-gradient(90deg,#d4af37,#ffdf6b); transition:width .6s ease; }
 
-  #ticker { position: absolute; left: 0; bottom: 0; width: 1920px; height: 40px; background: #000000;
-    border-top: 2px solid #d4af37; overflow: hidden; }
-  #tickerTrack { white-space: nowrap; font-size: 19px; font-weight: 700; line-height: 40px;
-    padding-left: 100%; animation: scroll 28s linear infinite; }
-  #tickerTrack b { color: #f5d76e; }
-  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  #rotate { position:absolute; bottom:120px; right:24px; width:262px; padding:14px 18px; text-align:center; }
+  #rotateMsg { font-size:19px; font-weight:800; line-height:1.35; }
+
+  #alert { position:absolute; top:380px; left:460px; width:1000px; padding:30px 0 34px 0; text-align:center;
+    display:none; border-radius:22px; border:3px solid #f5d76e; z-index:50; }
+  #alert .big { font-size:58px; font-weight:900; }
+  #alert .sub { font-size:28px; font-weight:800; margin-top:8px; color:#ffe98a; }
+  .alertIn { animation: alertIn .45s ease both; }
+  @keyframes alertIn { from{ transform:scale(.6); opacity:0;} to{ transform:scale(1); opacity:1;} }
+
+  #bigBanner { position:absolute; top:300px; left:360px; width:1200px; padding:44px 0; text-align:center;
+    display:none; border-radius:26px; border:3px solid #f5d76e; z-index:60; }
+  #bigBanner .big { font-size:76px; font-weight:900; }
+  #bigBanner .sub { font-size:32px; font-weight:800; margin-top:10px; color:#ffe98a; }
+
+  #flash { position:absolute; top:0; left:0; width:1920px; height:1080px; pointer-events:none;
+    border:10px solid #f5d76e; opacity:0; z-index:40; }
+  .flashOn { animation: flashA 1.2s ease both; }
+  @keyframes flashA { 0%{opacity:0;} 15%{opacity:1;} 100%{opacity:0;} }
+
+  .confetti { position:absolute; width:14px; height:20px; z-index:55; pointer-events:none; }
+
+  #ticker { position:absolute; left:0; bottom:0; width:1920px; height:44px; background:#050505;
+    border-top:2px solid #d4af37; overflow:hidden; }
+  #tickerTrack { white-space:nowrap; font-size:21px; font-weight:800; line-height:44px;
+    padding-left:100%; animation: scroll 26s linear infinite; }
+  #tickerTrack b { color:#f5d76e; }
+  @keyframes scroll { from{ transform:translateX(0);} to{ transform:translateX(-100%);} }
 </style>
 </head>
 <body>
-  <div id="rush" class="panel">
-    <div class="label">&#9889; TIP RUSH</div>
-    <div class="val"><span id="rushCount">0</span> tk</div>
-    <div class="track"><div id="rushFill" class="fill"></div></div>
-    <div class="hint">Next rush at 250 tk — double shoutouts!</div>
-  </div>
+  <div id="frameTL"></div><div id="frameTR"></div><div id="frameBL"></div><div id="frameBR"></div>
+  <div id="flash"></div>
+
+  <div id="live">&#9679; LIVE</div>
+  <div id="name"><span class="goldtext">BIG TIMMY</span><small>CHATURBATE &#9733; TEXAS</small></div>
 
   <div id="goal" class="panel">
-    <div class="row"><span class="gold" id="goalTitle">Get Naked For 5 Mins!</span>
-      &nbsp; <span id="goalCurrent">0</span> / <span id="goalTarget">500</span> tk</div>
-    <div class="track"><div id="goalFill" class="fill"></div></div>
+    <div class="row"><span id="goalTitle">Get Naked For 5 Mins!</span> &nbsp;<span class="goldtext"><span id="goalCurrent">0</span> / <span id="goalTarget">500</span> tk</span></div>
+    <div class="track"><div id="goalFill"></div></div>
   </div>
 
-  <div id="timer">00:00</div>
+  <div id="timer" class="goldtext">00:00</div>
 
   <div id="menu" class="panel">
-    <div class="head">&#128176; TIP MENU</div>
-    <div class="item">Shoutout <b>10 tk</b></div>
-    <div class="item">Song Request <b>25 tk</b></div>
-    <div class="item">Spin the Wheel <b>45 tk</b></div>
-    <div class="item">Flash <b>50 tk</b></div>
-    <div class="item">Goal Boost <b>100 tk</b></div>
+    <div class="head goldtext">&#128176; TIP MENU</div>
+    <div class="item">Shoutout <b class="goldtext">10</b></div>
+    <div class="item">Song Request <b class="goldtext">25</b></div>
+    <div class="item hot">Spin the Wheel <b>45</b></div>
+    <div class="item">Flash <b class="goldtext">50</b></div>
+    <div class="item hot">Goal Boost <b>100</b></div>
   </div>
 
-  <div id="tippers" class="panel">
-    <div class="head">&#127942; TIPPERS</div>
-    <div class="row"><span>LATEST TIPPER</span><b id="latestUser">— be the first!</b></div>
-    <div class="row"><span>TOP TODAY</span><b id="topUser">—</b></div>
+  <div id="board" class="panel">
+    <div class="head goldtext">&#127942; TOP TIPPERS</div>
+    <div class="row"><div class="lab">LATEST TIPPER</div><div class="who" id="latestUser">— be the first!</div></div>
+    <div class="row"><div class="lab">TOP TODAY</div><div class="who" id="topUser">—</div></div>
+    <div class="row"><div class="lab">LAST 3 TIPS</div><div class="who" id="feed" style="font-size:15px; line-height:1.5;">—</div></div>
   </div>
 
-  <div id="alert" class="panel">
-    <div class="big" id="alertBig">TIP!</div>
-    <div class="sub" id="alertSub"></div>
+  <div id="hype" class="panel">
+    <div class="head goldtext">&#128293; HYPE METER</div>
+    <div class="track"><div id="hypeFill"></div></div>
+    <div id="hypeText" style="font-size:14px; margin-top:6px;">Tips build the hype...</div>
   </div>
 
-  <div id="welcome" class="panel">
-    <div class="t">WELCOME IN</div>
-    <div class="d">Say hi in chat. Tip from the menu and let's have some fun. &#128293;</div>
-  </div>
+  <div id="rotate" class="panel"><div id="rotateMsg">Say hi in chat &#128172;</div></div>
 
-  <div id="next" class="panel">
-    <div class="t">&#128275; Next Goal — Locked</div>
-    <div class="d">Hit the goal to unlock what's next...</div>
-  </div>
+  <div id="alert" class="panel"><div class="big goldtext" id="alertBig">TIP!</div><div class="sub" id="alertSub"></div></div>
+  <div id="bigBanner" class="panel"><div class="big goldtext" id="bannerBig">GOAL SMASHED!</div><div class="sub" id="bannerSub"></div></div>
 
   <div id="ticker"><div id="tickerTrack"></div></div>
 
 <script>
-  var GOAL_TARGET = 500, RUSH_TARGET = 250;
-  var TICKER_ITEMS = ["Welcome to Big Timmy's room", "Tip 10 for a shoutout", "Tip 25 for a song request", "Spin the wheel — 45 tk", "Tip 50 for a flash", "Be kind, tip big, stay a while"];
-  var goalCurrent = 0, rushTotal = 0, topAmt = 0, alertTimer = null;
+  var GOAL_TARGET = 500, RUSH_AT = 250;
+  var goalCurrent = 0, hype = 0, topAmt = 0, feedItems = [], alertTimer = null, bannerTimer = null;
+  var TICKER = ["Welcome to Big Timmy's room","Tip 10 for a shoutout","Tip 25 for a song request","Spin the wheel — 45 tk","Tip 50 for a flash","Tip 100 for a Goal Boost","Be kind, tip big, stay a while"];
+  var ROTATE = ["Say hi in chat \uD83D\uDCAC","Tip from the menu \uD83D\uDCB0","Spin the wheel — 45 tk \uD83C\uDFA1","Follow for more shows \u2B50","Big tips get big reactions \uD83D\uDD25","You could be Top Tipper \uD83C\uDFC6"];
+  var COLORS = ["#f5d76e","#d4af37","#ffffff","#ffe98a","#ffb347"];
 
-  var track = document.getElementById("tickerTrack");
-  function renderTicker(items) {
+  function snd(name){ try { var a = new Audio("audio/" + name); a.volume = 0.9; a.play(); } catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  var track = $("tickerTrack");
+  function renderTicker(items){
     track.innerHTML = "";
-    items.forEach(function(s) {
-      var span = document.createElement("span");
-      span.innerHTML = "<b>&#9733;</b> ";
-      span.appendChild(document.createTextNode(s));
-      track.appendChild(span);
-      track.appendChild(document.createTextNode("   "));
-    });
+    items.forEach(function(s){ var sp=document.createElement("span"); sp.innerHTML="<b>&#9733;</b> ";
+      sp.appendChild(document.createTextNode(s)); track.appendChild(sp); track.appendChild(document.createTextNode("    ")); });
     track.innerHTML += track.innerHTML;
   }
-  renderTicker(TICKER_ITEMS);
+  renderTicker(TICKER);
 
-  function onTip(user, amount) {
+  var ri = 0;
+  setInterval(function(){ ri = (ri+1) % ROTATE.length; $("rotateMsg").textContent = ROTATE[ri]; }, 7000);
+
+  function confetti(n){
+    for (var i=0;i<n;i++){
+      var c = document.createElement("div"); c.className = "confetti";
+      c.style.background = COLORS[Math.floor(Math.random()*COLORS.length)];
+      c.style.left = (860 + Math.random()*200) + "px"; c.style.top = "360px";
+      document.body.appendChild(c);
+      (function(el){
+        var dx = (Math.random()*2-1)*420, dy = 300 + Math.random()*380, rot = Math.random()*720-360, t = 0;
+        var iv = setInterval(function(){ t += 1;
+          el.style.left = (parseFloat(el.style.left) + dx/45) + "px";
+          el.style.top = (parseFloat(el.style.top) + dy/45 + t*0.35) + "px";
+          el.style.transform = "rotate(" + (rot*t/45) + "deg)";
+          if (t >= 45){ clearInterval(iv); el.remove(); }
+        }, 20);
+      })(c);
+    }
+  }
+  function flash(){ var f = $("flash"); f.classList.remove("flashOn"); void f.offsetWidth; f.classList.add("flashOn"); }
+  function showAlert(big, sub, ms){
+    var a = $("alert"); $("alertBig").textContent = big; $("alertSub").textContent = sub;
+    a.style.display = "block"; a.classList.remove("alertIn"); void a.offsetWidth; a.classList.add("alertIn");
+    if (alertTimer) clearTimeout(alertTimer);
+    alertTimer = setTimeout(function(){ a.style.display = "none"; }, ms || 5000);
+  }
+  function showBanner(big, sub){
+    var b = $("bigBanner"); $("bannerBig").textContent = big; $("bannerSub").textContent = sub;
+    b.style.display = "block"; b.classList.remove("alertIn"); void b.offsetWidth; b.classList.add("alertIn");
+    if (bannerTimer) clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(function(){ b.style.display = "none"; }, 7000);
+  }
+
+  function onTip(user, amount){
     amount = parseInt(amount, 10); if (isNaN(amount) || amount <= 0) return;
     user = user || "Anonymous";
-    goalCurrent += amount; rushTotal += amount;
-    document.getElementById("goalCurrent").textContent = goalCurrent;
-    document.getElementById("goalFill").style.width = Math.min(100, goalCurrent / GOAL_TARGET * 100) + "%";
-    document.getElementById("rushCount").textContent = rushTotal;
-    document.getElementById("rushFill").style.width = Math.min(100, rushTotal / RUSH_TARGET * 100) + "%";
-    if (rushTotal >= RUSH_TARGET) { rushTotal = 0; document.getElementById("rushCount").textContent = "RUSH!"; }
-    document.getElementById("latestUser").textContent = user + " — " + amount + " tk";
-    if (amount > topAmt) { topAmt = amount; document.getElementById("topUser").textContent = user + " — " + amount + " tk"; }
-    var alertBox = document.getElementById("alert");
-    document.getElementById("alertBig").textContent = user + " TIPPED " + amount + " tk!";
-    document.getElementById("alertSub").textContent = "Thank you! \u2764";
-    alertBox.style.display = "block";
-    if (alertTimer) clearTimeout(alertTimer);
-    alertTimer = setTimeout(function(){ alertBox.style.display = "none"; }, 5000);
-    if (goalCurrent >= GOAL_TARGET) {
-      document.querySelector("#next .t").textContent = "Next Goal — Unlocked!";
-      document.querySelector("#next .d").textContent = "Goal smashed! New goal coming up...";
-    }
-    TICKER_ITEMS.unshift("Thanks " + user + " — " + amount + " tk!");
-    renderTicker(TICKER_ITEMS.slice(0, 8));
-  }
-  function handle(data) {
-    if (!data) return;
-    if (data.type === "tip") onTip(data.user, data.amount);
-    if (data.type === "reset") { goalCurrent = 0; rushTotal = 0; document.getElementById("goalCurrent").textContent = "0"; document.getElementById("goalFill").style.width = "0%"; }
-  }
-  try { window.addEventListener("message", function(e) { handle(e.data); }); } catch (err) {}
+    goalCurrent += amount;
+    $("goalCurrent").textContent = goalCurrent;
+    $("goalFill").style.width = Math.min(100, goalCurrent / GOAL_TARGET * 100) + "%";
+    $("latestUser").textContent = user + " — " + amount + " tk";
+    if (amount > topAmt){ topAmt = amount; $("topUser").textContent = user + " — " + amount + " tk"; }
+    feedItems.unshift(user + " — " + amount + " tk");
+    $("feed").innerHTML = feedItems.slice(0,3).join("<br>");
 
-  var elapsed = 0, timerEl = document.getElementById("timer");
-  function fmt(s) { var m = Math.floor(s / 60), sec = s % 60; return (m < 10 ? "0" + m : "" + m) + ":" + (sec < 10 ? "0" + sec : "" + sec); }
-  setInterval(function() { elapsed += 1; timerEl.textContent = fmt(elapsed); }, 1000);
+    hype = Math.min(100, hype + Math.max(8, Math.round(amount/4)));
+    $("hypeFill").style.width = hype + "%";
+    $("hypeText").textContent = hype >= 100 ? "HYPE MODE! \uD83D\uDD25\uD83D\uDD25\uD83D\uDD25" : (hype >= 50 ? "It's heating up..." : "Tips build the hype...");
+
+    if (amount >= 100){ snd("win.wav"); confetti(60); flash(); showBanner("HUGE TIP!", user + " dropped " + amount + " tk!"); }
+    else if (amount >= 45){ snd("tip.wav"); confetti(28); showAlert(user + " TIPPED " + amount + " tk!", "Thank you! \u2764"); }
+    else { snd("tip.wav"); showAlert(user + " TIPPED " + amount + " tk!", "Thank you! \u2764"); }
+
+    if (goalCurrent >= GOAL_TARGET){
+      snd("win.wav"); confetti(80); flash();
+      showBanner("GOAL SMASHED!", "You did it — thank you! New goal coming up...");
+      goalCurrent = 0;
+      setTimeout(function(){ $("goalCurrent").textContent = "0"; $("goalFill").style.width = "0%"; }, 4000);
+    }
+    TICKER.unshift("Thanks " + user + " — " + amount + " tk!");
+    renderTicker(TICKER.slice(0, 9));
+  }
+
+  function handle(d){ if (!d) return;
+    if (d.type === "tip") onTip(d.user, d.amount);
+    if (d.type === "reset"){ goalCurrent = 0; hype = 0; $("goalCurrent").textContent = "0"; $("goalFill").style.width = "0%"; $("hypeFill").style.width = "0%"; }
+  }
+  try { window.addEventListener("message", function(e){ handle(e.data); }); } catch(e){}
+  try { var bc = new BroadcastChannel("cb-overlays"); bc.onmessage = function(e){ handle(e.data); }; } catch(e){}
+
+  // Click the overlay (in Interact) = test tip, so Michael can hear/see it react.
+  var testTips = [25, 50, 100, 45, 10], ti = 0;
+  document.addEventListener("click", function(){ onTip("TestFan", testTips[ti % testTips.length]); ti++; });
+
+  var elapsed = 0, timerEl = $("timer");
+  function fmt(s){ var m = Math.floor(s/60), sec = s % 60; return (m<10?"0"+m:""+m) + ":" + (sec<10?"0"+sec:""+sec); }
+  setInterval(function(){ elapsed += 1; timerEl.textContent = fmt(elapsed); }, 1000);
 </script>
 </body>
 </html>
