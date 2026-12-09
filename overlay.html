@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v55 — Stand tucked behind couch</title>
+<title>Big Timmy — Pro Overlay v56 — Dance + cluster fixes</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -302,7 +302,14 @@
   .xgirl.pose .xguy { animation: poseSway .55s ease-in-out infinite alternate; }
   .xgirl.pose .g-arm.left { transform:rotate(38deg); }
   .xgirl.pose .g-arm.right { transform:rotate(-128deg); }
-  .xgirl.dance .xguy { animation: lilDance .3s ease-in-out infinite; }
+  .xgirl.dance .xguy { animation: lilDance .6s ease-in-out infinite; }
+  @keyframes lilDance { 0%,100% { transform: rotate(-4deg) translateY(0); } 25% { transform: rotate(0deg) translateY(-6px); } 50% { transform: rotate(4deg) translateY(0); } 75% { transform: rotate(0deg) translateY(-6px); } }
+  @keyframes lapGrind { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+  .xgirl.lapdance .xguy { animation: lapGrind .5s ease-in-out infinite; transform-origin: 50% 88%; }
+  .xgirl.lapdance .g-arm.left { transform: rotate(-155deg); }
+  .xgirl.lapdance .g-arm.right { transform: rotate(-28deg); }
+  .xgirl.lapdance .g-leg.left { transform: rotate(-17deg); }
+  .xgirl.lapdance .g-leg.right { transform: rotate(17deg); }
 
 
   .clubChair { position:absolute; bottom:48px; width:84px; height:104px; z-index:43; pointer-events:none; }
@@ -1031,6 +1038,13 @@
 
 
   /* ===== party girls — extra dancers walk in, pole dance, walk out ===== */
+  function crowdBlocker(x, self){
+    if (self && self.leaving) return null;
+    for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.leaving && o.state === "walk" && Math.abs(o.x - x) < 95) return o; }
+    for (var j = 0; j < men.length; j++){ var q = men[j]; if (q !== self && !q.leaving && q.state === "walk" && Math.abs(q.x - x) < 95) return q; }
+    if (self && lilState === "walk" && Math.abs(lilX - x) < 95) return { dir: lilDir };
+    return null;
+  }
   function crowdBlock(x, self){
     if (self && self.leaving) return false;
     for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.leaving && o.state === "walk" && Math.abs(o.x - x) < 95) return true; }
@@ -1095,17 +1109,19 @@
     var now = Date.now();
     girls.forEach(function(g){
       if (g.dead) return;
-      var frontLane = (g.state === "walk" || g.state === "tolap");
-      if (frontLane && !g.leaving) g.el.style.bottom = "26px";
+      var frontLane = (g.state === "walk" || g.state === "tolap") && !(g.backLaneUntil > now);
+      if ((g.state === "walk" || g.state === "tolap") && !g.leaving) g.el.style.bottom = frontLane ? "26px" : "52px";
       if (g.state === "tolap"){
         if (!g.lapMan || g.lapMan.dead){ g.state = "walk"; }
         else { var tx = g.lapMan.x - 6; g.dir = (tx > g.x) ? 1 : -1; g.x += g.dir * 2.2;
-          if (Math.abs(g.x - tx) < 8){ g.state = "lap"; g.until = now + 90000 + Math.random() * 60000; g.el.classList.remove("walk"); g.el.classList.add("dance"); g.el.style.bottom = "52px"; girlSay(g, "This one is for you, handsome \uD83D\uDC8B", 3600); } }
+          if (Math.abs(g.x - tx) < 8){ g.state = "lap"; g.until = now + 90000 + Math.random() * 60000; g.el.classList.remove("walk"); g.el.classList.add("lapdance"); g.el.style.bottom = "26px"; g.el.style.zIndex = "47"; girlSay(g, "This one is for you, handsome \uD83D\uDC8B", 3600); } }
       } else if (g.state === "lap"){
         if (Math.random() < 0.006) heartsAt(g.x + 60, 1);
-        if (now > g.until){ if (g.lapMan) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; g.el.classList.remove("dance"); g.el.classList.add("walk"); g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; }
+        if (now > g.until){ if (g.lapMan) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; g.el.classList.remove("dance", "lapdance"); g.el.classList.add("walk"); g.el.style.zIndex = ""; if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; } }
       } else if (g.state === "walk"){
-        if (g.leaving || !crowdBlock(g.x + g.dir * 2, g)) g.x += g.dir * 2.0;
+        var blk = g.leaving ? null : crowdBlocker(g.x + g.dir * 2, g);
+        if (!blk) g.x += g.dir * 2.0;
+        else if (blk.dir !== g.dir){ g.backLaneUntil = now + 900; g.x += g.dir * 2.0; }
         if (g.roam && !g.leaving){ if (g.x < 30) g.dir = 1; if (g.x > 1300) g.dir = -1; }
         if (Math.random() < 0.004 && g.chairI < 0 && g.poleX < 0 && Math.abs(g.x - 100) > 170 && Math.abs(g.x - 708) > 170){ g.state = "react"; g.until = now + 6000 + Math.random() * 5000; g.el.classList.remove("walk"); g.el.classList.add("dance"); }
         else if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + (g.sitMs || 7000); g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting"); g.el.style.bottom = "11px"; }
@@ -1129,7 +1145,7 @@
         g.shadow.style.left = (g.x + 12) + "px"; g.shadow.style.bottom = frontLane ? "20px" : "40px";
         g.shadow.style.opacity = String(Math.max(0.15, 0.55 - gl2 / 700));
         g.shadow.style.transform = "scaleX(" + Math.max(0.55, 1 - gl2 / 900) + ")"; }
-      var gs = g.scale * (((g.state === "walk" || g.state === "tolap")) ? 1.12 : 1); g.flip.style.transform = "scale(" + (g.dir * gs) + ", " + gs + ")";
+      var gs = g.scale * (frontLane ? 1.12 : 1); g.flip.style.transform = "scale(" + (g.dir * gs) + ", " + gs + ")";
     });
   }, 30);
 
