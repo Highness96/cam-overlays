@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v47 — No-overlap pass</title>
+<title>Big Timmy — Pro Overlay v48 — Even spacing + TV tips</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -161,7 +161,7 @@
     box-shadow:0 0 26px rgba(255,179,0,.65); }
   #lampProp:after { content:""; position:absolute; bottom:-4px; left:-11px; width:32px; height:9px;
     background:#4e342e; border-radius:50%; }
-  #poleProp { position:absolute; left:1340px; bottom:48px; width:12px; height:470px; z-index:3;
+  #poleProp { position:absolute; left:758px; bottom:48px; width:12px; height:470px; z-index:3;
     background:linear-gradient(90deg,#9e9e9e,#ffffff 45%,#bdbdbd 60%,#757575); border-radius:6px;
     box-shadow:0 0 14px rgba(255,255,255,.35); }
   .poleX { position:absolute; bottom:48px; width:12px; height:470px; z-index:3;
@@ -532,6 +532,10 @@
     letter-spacing:2px; color:#ff8a3d; text-shadow:0 2px 0 #b34700, 0 0 14px rgba(255,138,61,.8); }
   #clubTV .tvSub { position:absolute; bottom:8px; left:0; width:100%; text-align:center; font-size:13px;
     font-weight:800; color:#7ee2ff; letter-spacing:2px; }
+  #tvTip { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(180deg,#0a1f0a,#04150a); z-index:3; }
+  #tvTipName { color:#ffd54a; font-size:21px; font-weight:900; letter-spacing:.5px; text-shadow:0 2px 6px #000; max-width:96%; overflow:hidden; white-space:nowrap; }
+  #tvTipAmt { color:#ffffff; font-size:15px; font-weight:700; margin-top:2px; }
+  #tvTipWhat { color:#ff9100; font-size:20px; font-weight:900; margin-top:3px; text-shadow:0 2px 6px #000; }
   #clubTV .tvGloss { position:absolute; inset:0; background:linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 40%); }
   #clubTV .tvNeck { width:26px; height:14px; background:#222228; margin:0 auto; }
   #clubTV .tvBase { width:150px; height:12px; margin:0 auto; border-radius:50%;
@@ -585,13 +589,13 @@
 
 
 
-  <div id="floor"></div><div id="clubLights"></div><div id="sweep"></div><div id="lilShadow" class="charShadow"></div><div id="stageFront"></div><div id="stageTop"></div><div class="pool" style="left:118px"></div><div class="pool" style="left:1348px"></div><div id="spot1"></div><div id="spot2"></div>
+  <div id="floor"></div><div id="clubLights"></div><div id="sweep"></div><div id="lilShadow" class="charShadow"></div><div id="stageFront"></div><div id="stageTop"></div><div class="pool" style="left:118px"></div><div class="pool" style="left:726px"></div><div id="spot1"></div><div id="spot2"></div>
   <div id="poleProp"></div><div class="poleX" style="left:150px"></div>
   
   <div class="longSect" style="left:10px;width:520px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:33%"></div><div class="sec-div" style="left:66%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
   <div class="longSect" style="left:1000px;width:330px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:50%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
 
-  <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
+  <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div id="tvTip"><div id="tvTipName"></div><div id="tvTipAmt"></div><div id="tvTipWhat"></div></div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
   <div id="lilTimmy" class="walking">
     <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
     <div id="lilFlip"><div id="lilGuy">
@@ -723,7 +727,7 @@
       goalCurrent = 0;
       setTimeout(function(){ $("goalCurrent").textContent = "0"; $("goalFill").style.width = "0%"; }, 4000);
     }
-    coOnTip(user, amount); lilReactTip(user, amount);
+    tvShowTip(user, amount); coOnTip(user, amount); lilReactTip(user, amount);
     TICKER.unshift("Thanks " + user + " — " + amount + " tk!");
     renderTicker(TICKER.slice(0, 9));
   }
@@ -776,6 +780,21 @@
     bt.textContent = "BT"; svg.appendChild(bt);
   })();
 
+  var tvTipTimer = 0;
+  function tvShow(user, amtLine, what, ms){
+    var t = document.getElementById("tvTip"); if (!t) return;
+    document.getElementById("tvTipName").textContent = user || "Anonymous";
+    document.getElementById("tvTipAmt").textContent = amtLine;
+    document.getElementById("tvTipWhat").textContent = what;
+    t.style.display = "flex";
+    if (tvTipTimer) clearTimeout(tvTipTimer);
+    tvTipTimer = setTimeout(function(){ t.style.display = "none"; }, ms || 6500);
+  }
+  function tvShowTip(user, amount){
+    var what = amount === 10 ? "DIRTY SHOUTOUT!" : amount === 25 ? "SONG REQUEST!" : amount === 45 ? "SPINNING THE NAUGHTY WHEEL..." : amount === 50 ? "FLASH - SHIRT OFF!" : amount === 100 ? "STRIP TEASE!" : amount >= 250 ? "HUGE TIP!!" : amount >= 100 ? "BIG TIP!" : "THANK YOU!";
+    tvShow(user, amount + " tk", what, 6500);
+  }
+  function tvShowPrize(user, prize){ tvShow(user, "NAUGHTY WHEEL", "WON: " + prize + "!", 5500); }
   function spinWheel(user){
     if (wheelBusy) return; wheelBusy = true;
     var wrap = $("wheelWrap");
@@ -787,7 +806,7 @@
     $("wheelDisc").style.transform = "rotate(" + wheelRot + "deg)";
     setTimeout(function(){
       snd("win.wav"); confetti(50); flash();
-      showBanner("THE WHEEL SAYS...", WHEEL[idx] + "!"); say("The wheel landed on " + WHEEL[idx] + " — you know what to do, Timmy!"); lilCelebrate(WHEEL[idx]);
+      showBanner("THE WHEEL SAYS...", WHEEL[idx] + "!"); tvShowPrize(user, WHEEL[idx]); say("The wheel landed on " + WHEEL[idx] + " — you know what to do, Timmy!"); lilCelebrate(WHEEL[idx]);
       setTimeout(function(){ wrap.style.display = "none"; wheelBusy = false; }, 4500);
     }, 5500);
   }
@@ -922,8 +941,8 @@
   var POLE_LINES = ["Pole time, boys \uD83D\uDC83", "Watch Barbie work the pole \uD83D\uDE18", "This pole isn't going to dance itself."];
   var lilPolePending = 0;
   function lilGoPole(ms){
-    if (Math.abs(lilX - 1330) < 24){ lilX = 1330; lilSetState("pole", ms || 8000); }
-    else { lilPolePending = ms || 8000; lilDir = (1330 > lilX) ? 1 : -1; lilSetState("walk", 0); }
+    if (Math.abs(lilX - 708) < 24){ lilX = 708; lilSetState("pole", ms || 8000); }
+    else { lilPolePending = ms || 8000; lilDir = (708 > lilX) ? 1 : -1; lilSetState("walk", 0); }
   }
   setInterval(function(){
     if (Date.now() > lilStateUntil && lilState === "walk" && Math.random() < 0.35){
@@ -943,17 +962,17 @@
     var now = Date.now();
     if (now < lilStateUntil) {
       if (lilState === "moonwalk") { lilX -= lilDir * 2.0; }
-      if (lilState === "pole") { lilClimb += 0.028; lilEl.style.bottom = (52 + (Math.sin(lilClimb) * 0.5 + 0.5) * 250) + "px"; }
+      if (lilState === "pole") { lilClimb += 0.028; lilEl.style.bottom = (52 + (Math.sin(lilClimb) * 0.5 + 0.5) * 150) + "px"; }
     } else {
       if (lilState !== "walk") lilSetState("walk", 0);
       if (now >= lilPauseUntil) {
-        lilX += lilDir * 1.7;
+        if (!crowdBlock(lilX + lilDir * 2, null)) lilX += lilDir * 1.7;
         if (Math.random() < 0.0016) lilPauseUntil = now + 1400 + Math.random() * 1800;
       }
     }
-    if (lilX > 1690) { lilX = 1690; lilDir = -1; }
+    if (lilX > 1300) { lilX = 1300; lilDir = -1; }
     if (lilX < 30) { lilX = 30; lilDir = 1; }
-    if (lilPolePending && Math.abs(lilX - 1330) < 16){ lilX = 1330; lilSetState("pole", lilPolePending); lilPolePending = 0; }
+    if (lilPolePending && Math.abs(lilX - 708) < 16){ lilX = 708; lilSetState("pole", lilPolePending); lilPolePending = 0; }
     lilEl.style.left = lilX + "px";
     lilFlipEl.style.transform = "scale(" + (lilDir * 1.36) + ", 1.36)";
     var lilSh = document.getElementById("lilShadow");
@@ -1006,6 +1025,13 @@
 
 
   /* ===== party girls — extra dancers walk in, pole dance, walk out ===== */
+  function crowdBlock(x, self){
+    if (self && self.leaving) return false;
+    for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.leaving && o.state === "walk" && Math.abs(o.x - x) < 95) return true; }
+    for (var j = 0; j < men.length; j++){ var q = men[j]; if (q !== self && !q.leaving && q.state === "walk" && Math.abs(q.x - x) < 95) return true; }
+    if (self && lilState === "walk" && Math.abs(lilX - x) < 95) return true;
+    return false;
+  }
   var girls = [], girlVariants = [ { cls: "brunette bikini acc-necklace", s: 1.22 }, { cls: "blackhair topless tan bust-big acc-earrings", s: 1.34 }, { cls: "redhead nude fair hair-bob bust-small", s: 1.18 }, { cls: "platinum bikini bust-big hair-curly", s: 1.27 }, { cls: "blackhair nude deep hair-long build-curvy", s: 1.31 }, { cls: "purplehair topless fair hair-pony", s: 1.24 }, { cls: "auburn bikini tan bust-small hair-bob build-slim", s: 1.2 }, { cls: "pinkhair nude acc-necklace", s: 1.26 } ];
   function makeGirlEl(variant){
     var wrap = document.createElement("div"); wrap.className = "xgirl " + variant;
@@ -1037,7 +1063,7 @@
     var seatChance = gv.cls.indexOf("nude") >= 0 ? 0.75 : (gv.cls.indexOf("topless") >= 0 ? 0.5 : 0.35);
     if (forceV || Math.random() < seatChance){
       var freeCh = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [90, 300, 1090, 1240][chairI]; polePick = -1; }
+      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [210, 390, 1090, 1240][chairI]; polePick = -1; }
     }
     var g = { el: el, bubble: el.querySelector(".xbubble"), flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
       cls: gv.cls, scale: gv.s, state: "walk", until: 0, poleX: polePick, chairI: chairI, chairX: chairX, didChair: false, sitMs: (gv.cls.indexOf("nude") >= 0 ? 270000 : (gv.cls.indexOf("topless") >= 0 ? 150000 : 90000)), didPole: false, dead: false };
@@ -1055,27 +1081,27 @@
     girls.forEach(function(g){
       if (g.dead) return;
       var frontLane = (g.state === "walk" || g.state === "tolap");
-      if (frontLane) g.el.style.bottom = "26px";
+      if (frontLane && !g.leaving) g.el.style.bottom = "26px";
       if (g.state === "tolap"){
         if (!g.lapMan || g.lapMan.dead){ g.state = "walk"; }
         else { var tx = g.lapMan.x - 6; g.dir = (tx > g.x) ? 1 : -1; g.x += g.dir * 2.2;
           if (Math.abs(g.x - tx) < 8){ g.state = "lap"; g.until = now + 90000 + Math.random() * 60000; g.el.classList.remove("walk"); g.el.classList.add("dance"); g.el.style.bottom = "52px"; girlSay(g, "This one is for you, handsome \uD83D\uDC8B", 3600); } }
       } else if (g.state === "lap"){
         if (Math.random() < 0.006) heartsAt(g.x + 60, 1);
-        if (now > g.until){ if (g.lapMan) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; g.el.classList.remove("dance"); g.el.classList.add("walk"); g.dir = (g.x < 960) ? -1 : 1; }
+        if (now > g.until){ if (g.lapMan) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; g.el.classList.remove("dance"); g.el.classList.add("walk"); g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; }
       } else if (g.state === "walk"){
-        g.x += g.dir * 2.0;
+        if (g.leaving || !crowdBlock(g.x + g.dir * 2, g)) g.x += g.dir * 2.0;
         if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + (g.sitMs || 7000); g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting"); g.el.style.bottom = "11px"; }
         else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 160000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); if (g.shadow) g.shadow.remove(); }
       } else if (g.state === "chair"){
-        if (now > g.until){ g.state = "walk"; g.el.style.bottom = "52px"; g.el.classList.remove("sitting"); g.el.classList.add("walk"); if (g.chairI >= 0){ chairTaken[g.chairI] = false; g.chairI = -1; } g.dir = (g.x < 960) ? -1 : 1; }
+        if (now > g.until){ g.state = "walk"; g.el.style.bottom = "52px"; g.el.classList.remove("sitting"); g.el.classList.add("walk"); if (g.chairI >= 0){ chairTaken[g.chairI] = false; g.chairI = -1; } g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; }
       } else if (g.state === "react"){
         if (now > g.until){ g.state = "walk"; g.el.classList.remove("pose", "dance"); g.el.classList.add("walk"); }
       } else if (g.state === "pole"){
         g.climb = (g.climb || 0) + 0.03;
-        g.el.style.bottom = (52 + (Math.sin(g.climb) * 0.5 + 0.5) * 250) + "px";
-        if (now > g.until){ g.state = "walk"; g.poleX = -1; g.el.style.bottom = "52px"; g.el.classList.remove("pole"); g.el.classList.add("walk"); g.dir = (g.x < 960) ? -1 : 1; }
+        g.el.style.bottom = (52 + (Math.sin(g.climb) * 0.5 + 0.5) * 150) + "px";
+        if (now > g.until){ g.state = "walk"; g.poleX = -1; g.el.style.bottom = "52px"; g.el.classList.remove("pole"); g.el.classList.add("walk"); g.dir = -1; g.leaving = true; g.el.style.zIndex = "41"; }
       }
       g.el.style.left = g.x + "px";
       if (g.shadow){ var gl2 = parseFloat(g.el.style.bottom || "52") - 52; if (isNaN(gl2) || gl2 < 0) gl2 = 0;
@@ -1104,7 +1130,7 @@
     var manChair = -1;
     if (Math.random() < 0.45){
       var fc = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[95, 305, 1095, 1245][manChair]]; }
+      if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[215, 395, 1095, 1245][manChair]]; }
     }
     if (manChair < 0) targets = [fromLeft ? 2060 : -260];
     var m = { el: el, bubble: el.querySelector(".mbubble"), flip: el.querySelector(".mflip"), x: fromLeft ? -150 : 1970, dir: fromLeft ? 1 : -1,
@@ -1122,17 +1148,17 @@
     var now = Date.now();
     men.forEach(function(m){
       if (m.dead) return;
-      if (m.state === "walk") m.el.style.bottom = "26px";
+      if (m.state === "walk" && !m.leaving) m.el.style.bottom = "26px";
       if (m.state === "walk"){
-        m.x += m.dir * 2.4;
+        if (m.leaving || !crowdBlock(m.x + m.dir * 2, m)) m.x += m.dir * 2.4;
         if (Math.abs(m.x - m.target) < 8){ m.tipAt = 0; m.el.classList.remove("walk"); if (m.chairI >= 0){ m.state = "sit"; m.until = now + 300000 + Math.random() * 300000; m.el.classList.add("sitting"); m.el.style.bottom = "-25px"; } else { m.state = "tip"; m.until = now + 3600; m.el.classList.add("tip"); } }
         if (m.x < -220 || m.x > 2020){ m.dead = true; m.el.remove(); if (m.shadow) m.shadow.remove(); }
       } else if (m.state === "sit"){
         if (now > m.tipAt){ m.tipAt = now + 10000; var pd = null, gi; if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap") pd = m.lapGirl.x + 60; for (gi = 0; gi < girls.length; gi++){ if (pd === null && !girls[gi].dead && girls[gi].state === "pole"){ pd = girls[gi].x + 60; break; } } if (pd === null && lilState === "pole") pd = lilX + 60; if (pd !== null) throwBill(m.x + 55, pd); }
-        if (now > m.until){ if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap"){ m.until = now + 5000; } else if (m.chairI >= 0){ chairTaken[m.chairI] = false; m.chairI = -1; } if (!(m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap")){ m.state = "walk"; m.el.style.bottom = "52px"; m.el.classList.remove("sitting"); m.el.classList.add("walk"); m.dir = (m.x < 960) ? -1 : 1; m.target = (m.dir < 0) ? -260 : 2060; } }
+        if (now > m.until){ if (m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap"){ m.until = now + 5000; } else if (m.chairI >= 0){ chairTaken[m.chairI] = false; m.chairI = -1; } if (!(m.lapGirl && !m.lapGirl.dead && m.lapGirl.state === "lap")){ m.state = "walk"; m.el.style.bottom = "52px"; m.el.classList.remove("sitting"); m.el.classList.add("walk"); m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = "41"; } }
       } else if (m.state === "tip"){
         if (now > m.tipAt){ m.tipAt = now + 450; throwBill(m.x + 55, m.target + (Math.random() * 60 - 30)); throwBill(m.x + 55, m.target + (Math.random() * 60 - 30)); }
-        if (now > m.until){ m.state = "walk"; m.el.classList.remove("tip"); m.el.classList.add("walk"); m.dir = (m.x < 960) ? -1 : 1; m.target = (m.dir < 0) ? -260 : 2060; }
+        if (now > m.until){ m.state = "walk"; m.el.classList.remove("tip"); m.el.classList.add("walk"); m.dir = -1; m.target = -260; m.leaving = true; m.el.style.zIndex = "41"; }
       }
       m.el.style.left = m.x + "px";
       if (m.shadow){ m.shadow.style.left = (m.x + 8) + "px"; m.shadow.style.bottom = (m.state === "walk") ? "20px" : "40px"; }
