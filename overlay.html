@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v15 — Strip Tease</title>
+<title>Big Timmy — Pro Overlay v16 — Barbie</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -83,44 +83,81 @@
   #coMsg { font-size:21px; font-weight:800; line-height:1.3; }
 
 
-  /* ===== LIL TIMMY — walking character (built-in co-host brain) ===== */
-  #lilTimmy { position:absolute; bottom:52px; left:120px; width:120px; height:212px; z-index:46; pointer-events:none; }
-  #lilBubble { position:absolute; bottom:176px; left:-58px; width:236px; background:#050505; color:#fff;
-    border:3px solid #00e5ff; border-radius:16px; box-shadow:0 0 20px rgba(0,229,255,.5);
+  /* ===== BARBIE — runway girl (built-in co-host brain) ===== */
+  #lilTimmy { position:absolute; bottom:52px; left:120px; width:120px; height:238px; z-index:46; pointer-events:none; }
+  #lilTimmy.moonwalk { bottom:104px; }
+  #lilBubble { position:absolute; bottom:202px; left:-58px; width:236px; background:#050505; color:#fff;
+    border:3px solid #ff5c8a; border-radius:16px; box-shadow:0 0 20px rgba(255,92,138,.55);
     font-size:16px; font-weight:800; line-height:1.3; padding:9px 12px; text-align:center; }
   #lilBubble:after { content:""; position:absolute; left:50%; bottom:-14px; margin-left:-8px;
-    border-left:8px solid transparent; border-right:8px solid transparent; border-top:14px solid #00e5ff; }
-  #lilFlip { width:120px; height:170px; position:absolute; bottom:0; left:0; }
-  #lilGuy { position:absolute; bottom:0; left:0; width:120px; height:170px; transform-origin:50% 100%; }
-  .lil-head { position:absolute; top:22px; left:32px; width:56px; height:52px; background:#f2c184;
+    border-left:8px solid transparent; border-right:8px solid transparent; border-top:14px solid #ff5c8a; }
+  #lilFlip { width:120px; height:196px; position:absolute; bottom:0; left:0; }
+  #lilGuy { position:absolute; bottom:0; left:0; width:120px; height:196px; transform-origin:50% 100%; }
+  .g-hair { position:absolute; top:0; left:21px; width:78px; height:164px; z-index:0;
+    background:linear-gradient(180deg,#fff6c9,#ffd54f 55%,#ffb300); border:3px solid #8a6d1f; border-radius:42px 42px 30px 30px; }
+  .g-head { position:absolute; top:14px; left:36px; width:48px; height:48px; background:#f7cfa5;
     border:3px solid #111; border-radius:50%; z-index:3; }
-  .lil-cap { position:absolute; top:8px; left:28px; width:64px; height:26px; background:linear-gradient(90deg,#ffb300,#ff6d00);
-    border:3px solid #111; border-radius:26px 26px 6px 6px; z-index:4; }
-  .lil-cap:after { content:""; position:absolute; right:-22px; top:12px; width:26px; height:8px; background:#ffb300; border:3px solid #111; border-radius:8px; }
-  .lil-shades { position:absolute; top:20px; left:7px; width:42px; height:13px; background:#111; border-radius:8px; }
-  .lil-shades:before,.lil-shades:after { content:""; position:absolute; top:1px; width:16px; height:11px; background:#00e5ff; border-radius:5px; }
-  .lil-shades:before { left:3px; } .lil-shades:after { right:3px; }
-  .lil-grin { position:absolute; top:38px; left:16px; width:24px; height:10px; border-bottom:4px solid #111; border-radius:0 0 20px 20px; }
-  .lil-torso { position:absolute; top:76px; left:34px; width:52px; height:48px; background:linear-gradient(160deg,#2979ff,#00e5ff);
-    border:3px solid #111; border-radius:12px; color:#fff; font-size:18px; font-weight:900; text-align:center; line-height:48px; z-index:2; }
-  .lil-arm { position:absolute; top:82px; width:14px; height:44px; background:#f2c184; border:3px solid #111; border-radius:10px; z-index:1; transform-origin:50% 6px; }
-  .lil-arm.left { left:20px; transform:rotate(18deg); }
-  .lil-arm.right { right:20px; transform:rotate(-18deg); }
-  .lil-leg { position:absolute; top:124px; width:16px; height:42px; background:#20242c; border:3px solid #111; border-radius:9px; transform-origin:50% 5px; }
-  .lil-leg.left { left:40px; } .lil-leg.right { right:40px; }
-  .lil-leg:after { content:""; position:absolute; bottom:-7px; left:-4px; width:24px; height:8px; background:#00e5ff; border:2px solid #111; border-radius:7px; }
-  #lilTimmy.walking .lil-leg.left { animation: lilStep .26s ease-in-out infinite alternate; }
-  #lilTimmy.walking .lil-leg.right { animation: lilStep .26s ease-in-out infinite alternate-reverse; }
-  #lilTimmy.walking .lil-arm.left { animation: lilSwing .26s ease-in-out infinite alternate-reverse; }
-  #lilTimmy.walking .lil-arm.right { animation: lilSwing .26s ease-in-out infinite alternate; }
-  @keyframes lilStep { from{ transform:rotate(20deg);} to{ transform:rotate(-22deg);} }
-  @keyframes lilSwing { from{ transform:rotate(-22deg);} to{ transform:rotate(24deg);} }
-  #lilTimmy.dancing #lilGuy { animation: lilDance .45s ease-in-out infinite; }
-  #lilTimmy.wild #lilGuy { animation: lilDance .2s ease-in-out infinite; }
-  @keyframes lilDance { 0%,100%{ transform:translateY(0) rotate(-5deg);} 50%{ transform:translateY(-18px) rotate(6deg);} }
-  #lilTimmy.pointing .lil-arm.right { transform:rotate(-145deg); }
-  #lilTimmy.moonwalk #lilGuy { animation: lilMoon .5s ease-in-out infinite; }
-  @keyframes lilMoon { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-4px);} }
+  .g-eye { position:absolute; top:21px; width:7px; height:11px; background:#111; border-radius:50%; }
+  .g-eye.l { left:11px; } .g-eye.r { left:30px; }
+  .g-blush { position:absolute; top:31px; width:11px; height:6px; background:#ff9eb5; border-radius:50%; opacity:.85; }
+  .g-blush.l { left:4px; } .g-blush.r { left:33px; }
+  .g-lips { position:absolute; top:36px; left:17px; width:14px; height:7px; background:#ff2e7e; border:1px solid #c2185b; border-radius:50%; }
+  .g-neck { position:absolute; top:60px; left:54px; width:12px; height:12px; background:#f7cfa5; z-index:1; }
+  .g-torso { position:absolute; top:70px; left:40px; width:40px; height:34px; background:#f7cfa5;
+    border:3px solid #111; border-radius:14px 14px 8px 8px; z-index:2; overflow:hidden; }
+  .g-bikini-top { position:absolute; top:5px; left:0; width:40px; height:16px; }
+  .g-bikini-top:before,.g-bikini-top:after { content:""; position:absolute; top:0; width:17px; height:15px;
+    background:#ff2e7e; border:2px solid #c2185b; border-radius:50%; }
+  .g-bikini-top:before { left:1px; } .g-bikini-top:after { right:1px; }
+  .g-bottom { position:absolute; top:102px; left:35px; width:50px; height:21px; background:#ff2e7e;
+    border:3px solid #111; border-radius:6px 6px 16px 16px; z-index:2; }
+  .g-arm { position:absolute; top:74px; width:11px; height:48px; background:#f7cfa5; border:3px solid #111;
+    border-radius:8px; z-index:1; transform-origin:50% 6px; }
+  .g-arm.left { left:25px; transform:rotate(16deg); }
+  .g-arm.right { right:25px; transform:rotate(-16deg); }
+  .g-leg { position:absolute; top:121px; width:13px; height:64px; background:#f7cfa5; border:3px solid #111;
+    border-radius:8px; transform-origin:50% 5px; }
+  .g-leg.left { left:43px; } .g-leg.right { right:43px; }
+  .g-leg:after { content:""; position:absolute; bottom:-8px; left:-5px; width:22px; height:9px;
+    background:#ff2e7e; border:2px solid #111; border-radius:7px; }
+  /* runway strut */
+  #lilTimmy.walking #lilGuy { animation: runwaySway .52s ease-in-out infinite; }
+  @keyframes runwaySway { 0%,100%{ transform:rotate(-2.4deg) translateY(0);} 50%{ transform:rotate(2.4deg) translateY(-3px);} }
+  #lilTimmy.walking .g-leg.left { animation: lilStep .26s ease-in-out infinite alternate; }
+  #lilTimmy.walking .g-leg.right { animation: lilStep .26s ease-in-out infinite alternate-reverse; }
+  #lilTimmy.walking .g-arm.left { animation: lilSwing .26s ease-in-out infinite alternate-reverse; }
+  #lilTimmy.walking .g-arm.right { transform:rotate(-58deg); }
+  @keyframes lilStep { from{ transform:rotate(24deg);} to{ transform:rotate(-26deg);} }
+  @keyframes lilSwing { from{ transform:rotate(-24deg);} to{ transform:rotate(26deg);} }
+  /* sexy poses on tips */
+  #lilTimmy.dancing #lilGuy { animation: poseSway .55s ease-in-out infinite alternate; }
+  #lilTimmy.wild #lilGuy { animation: poseSway .22s ease-in-out infinite alternate; }
+  @keyframes poseSway { from{ transform:rotate(-5deg) translateY(0);} to{ transform:rotate(5deg) translateY(-4px);} }
+  #lilTimmy.dancing .g-arm.right, #lilTimmy.wild .g-arm.right { transform:rotate(-168deg); }
+  #lilTimmy.dancing .g-arm.left, #lilTimmy.wild .g-arm.left { transform:rotate(-54deg); }
+  #lilTimmy.dancing .g-leg.right, #lilTimmy.wild .g-leg.right { transform:rotate(-20deg); }
+  #lilTimmy.pointing .g-arm.right { transform:rotate(-155deg); }
+  /* lounging on her bed */
+  #lilTimmy.moonwalk #lilGuy { transform: rotate(-90deg) translateY(-4px); transform-origin: 58% 82%; }
+  .heartPop { position:absolute; font-size:24px; z-index:57; pointer-events:none; }
+  /* her couch (left) and bed (very right corner) */
+  #couchProp { position:absolute; left:330px; bottom:50px; width:250px; height:88px; z-index:3; }
+  #couchProp .c-back { position:absolute; top:0; left:12px; width:226px; height:46px;
+    background:linear-gradient(180deg,#ff7ba9,#e91e63); border:3px solid #111; border-radius:18px; }
+  #couchProp .c-seat { position:absolute; bottom:16px; left:0; width:250px; height:30px;
+    background:linear-gradient(180deg,#ff5c8a,#d81b60); border:3px solid #111; border-radius:12px; }
+  #couchProp .c-arm { position:absolute; bottom:12px; width:26px; height:54px;
+    background:#e91e63; border:3px solid #111; border-radius:12px; }
+  #couchProp .c-arm.l { left:0; } #couchProp .c-arm.r { right:0; }
+  #bedProp { position:absolute; right:14px; bottom:50px; width:300px; height:98px; z-index:3; }
+  #bedProp .b-head { position:absolute; right:0; top:4px; width:24px; height:92px;
+    background:linear-gradient(180deg,#a9743f,#7c4a21); border:3px solid #111; border-radius:10px; }
+  #bedProp .b-mattress { position:absolute; right:20px; bottom:16px; width:272px; height:30px;
+    background:#ffffff; border:3px solid #111; border-radius:10px; }
+  #bedProp .b-blanket { position:absolute; right:22px; bottom:20px; width:185px; height:25px;
+    background:linear-gradient(90deg,#ff7ba9,#e91e63); border-radius:8px; }
+  #bedProp .b-pillow { position:absolute; right:32px; bottom:42px; width:58px; height:20px;
+    background:#ffffff; border:3px solid #111; border-radius:10px; }
 
   /* drifting gold sparkles */
   .spark { position:absolute; color:#f5d76e; pointer-events:none; z-index:2; animation: drift linear infinite; }
@@ -208,14 +245,19 @@
 
 
 
+  <div id="couchProp"><div class="c-back"></div><div class="c-seat"></div><div class="c-arm l"></div><div class="c-arm r"></div></div>
+  <div id="bedProp"><div class="b-head"></div><div class="b-mattress"></div><div class="b-blanket"></div><div class="b-pillow"></div></div>
+
   <div id="lilTimmy" class="walking">
-    <div id="lilBubble">Yo! I'm Lil Timmy. Tip and watch the show get hot.</div>
+    <div id="lilBubble">Hi handsome, I'm Barbie. Tip and watch me pose.</div>
     <div id="lilFlip"><div id="lilGuy">
-      <div class="lil-cap"></div>
-      <div class="lil-head"><div class="lil-shades"></div><div class="lil-grin"></div></div>
-      <div class="lil-arm left"></div><div class="lil-arm right"></div>
-      <div class="lil-torso">BT</div>
-      <div class="lil-leg left"></div><div class="lil-leg right"></div>
+      <div class="g-hair"></div>
+      <div class="g-neck"></div>
+      <div class="g-head"><div class="g-eye l"></div><div class="g-eye r"></div><div class="g-blush l"></div><div class="g-blush r"></div><div class="g-lips"></div></div>
+      <div class="g-arm left"></div><div class="g-arm right"></div>
+      <div class="g-torso"><div class="g-bikini-top"></div></div>
+      <div class="g-bottom"></div>
+      <div class="g-leg left"></div><div class="g-leg right"></div>
     </div></div>
   </div>
 
@@ -435,20 +477,20 @@
   /* ===== LIL TIMMY brain — patrol, jokes, tip dances, wheel pointing ===== */
   var lilEl = $("lilTimmy"), lilBubbleEl = $("lilBubble"), lilFlipEl = $("lilFlip");
   var lilX = 120, lilDir = 1, lilState = "walk", lilStateUntil = 0, lilPauseUntil = 0, lilBubbleTimer = null;
-  var LIL_LINES = ["I do the walking. Timmy does the stripping.",
-    "Tip 50 and the shirt comes off. I just carry the sign.",
-    "The Naughty Wheel fears no one. Spin it.",
+  var LIL_LINES = ["Strut, spin, tip. That's the show, boys.",
+    "Tip 50 and Timmy's shirt comes off. You're welcome.",
+    "The Naughty Wheel fears no one. Spin it, handsome.",
     "Strip tease at 100 tk. It gets good.",
-    "I moonwalk when it's quiet. Make some noise instead.",
-    "That goal? Straight to naked, baby."];
-  var LIL_JOKES = ["Why did the token cross the road? To tip Big Timmy, obviously.",
-    "I told the wheel a secret. It spun out.",
-    "My cardio is just walking away from bad vibes.",
-    "Quiet room? Perfect time for a moonwalk."];
+    "I nap on my bed when it's quiet. Wake me with a tip.",
+    "This goal? Straight to naked, baby."];
+  var LIL_JOKES = ["Why did the token cross the road? To see Timmy, obviously.",
+    "I don't chase. I strut — they tip.",
+    "My runway is this room, baby.",
+    "Quiet room? Perfect time for a catnap on my bed."];
   function lilSayMsg(msg, ms){
     lilBubbleEl.textContent = msg;
     if (lilBubbleTimer) clearTimeout(lilBubbleTimer);
-    if (ms) lilBubbleTimer = setTimeout(function(){ lilBubbleEl.textContent = "Tip menu's open. Wheel is 45. Let's go."; }, ms);
+    if (ms) lilBubbleTimer = setTimeout(function(){ lilBubbleEl.textContent = "Tip menu's open. Naughty Wheel is 45. Let's get hot."; }, ms);
   }
   function lilSetState(state, ms){
     lilState = state; lilStateUntil = Date.now() + (ms || 3000);
@@ -459,13 +501,32 @@
     if (state === "point") lilEl.classList.add("pointing");
     if (state === "moonwalk") lilEl.classList.add("moonwalk");
   }
+
+  function hearts(n){
+    for (var i = 0; i < n; i++){
+      var h = document.createElement("div"); h.className = "heartPop";
+      h.textContent = ["\uD83D\uDC97","\u2764\uFE0F","\uD83D\uDC8B"][Math.floor(Math.random()*3)];
+      h.style.left = (lilX + 20 + Math.random() * 80) + "px";
+      h.style.top = "830px";
+      document.body.appendChild(h);
+      (function(el){ var t = 0;
+        var iv = setInterval(function(){ t += 1;
+          el.style.top = (parseFloat(el.style.top) - 3.2) + "px";
+          el.style.left = (parseFloat(el.style.left) + Math.sin(t / 6) * 1.4) + "px";
+          el.style.opacity = (1 - t / 40);
+          if (t >= 40){ clearInterval(iv); el.remove(); }
+        }, 20);
+      })(h);
+    }
+  }
+
   function lilReactTip(user, amount){
-    if (amount >= 100){ lilSetState("wild", 5200); lilSayMsg("WHOA " + user + "! " + amount + " tk! I'm going wild!", 5200); }
-    else { lilSetState("dance", 4200); lilSayMsg("Thanks " + user + "! " + amount + " tk — dance break!", 4200); }
+    if (amount >= 100){ lilSetState("wild", 5200); hearts(14); lilSayMsg("WHOA " + user + "! " + amount + " tk! Barbie's going wild!", 5200); }
+    else { lilSetState("dance", 4200); hearts(7); lilSayMsg("Thanks " + user + "! " + amount + " tk — striking a pose for you!", 4200); }
   }
   function lilPoint(user){ lilSetState("point", 5600); lilSayMsg((user || "Fan") + " spun the wheel! Eyes up!", 5600); }
   function lilCelebrate(result){ lilSetState("dance", 4600); lilSayMsg("Wheel says: " + result + "! Let's see it, Timmy!", 4600); }
-  function lilJoke(){ lilSetState("moonwalk", 4600); lilSayMsg(pick(LIL_JOKES), 4600); }
+  function lilJoke(){ if (Math.random() < 0.5){ lilX = 1620; lilDir = -1; lilSetState("moonwalk", 6500); lilSayMsg("Mmm... wake me with a tip, handsome.", 6500); } else { lilSetState("dance", 4000); lilSayMsg(pick(LIL_JOKES), 4000); } }
   setInterval(function(){
     var now = Date.now();
     if (now < lilStateUntil) {
