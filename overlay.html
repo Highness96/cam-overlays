@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v35 — Sitting properly</title>
+<title>Big Timmy — Pro Overlay v37 — Long sits, poles in front, money caught</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -433,6 +433,11 @@
   .xgirl.sitting .g-arm.right { transform:rotate(-14deg); }
   .xman.sitting .mlegs { height:78px; transform:scaleY(.45); transform-origin:50% 0; }
   @keyframes sitSway { from { transform:rotate(-1.6deg); } to { transform:rotate(1.6deg); } }
+
+  /* ===== poles in front of the couches, money gets caught ===== */
+  #poleProp,.poleX { z-index:44; bottom:38px; }
+  .pool { bottom:34px; }
+  .catchPop { position:absolute; font-size:20px; z-index:57; pointer-events:none; }
 </style>
 </head>
 <body>
@@ -766,12 +771,19 @@
     b.textContent = Math.random() < 0.7 ? "\uD83D\uDCB5" : "\uD83D\uDCB8";
     document.body.appendChild(b);
     var t = 0;
-    var iv = setInterval(function(){ t += 0.045;
+    var iv = setInterval(function(){ t += 0.05;
       var tt = Math.min(t, 1);
       b.style.left = (fromX + (toX - fromX) * tt) + "px";
-      b.style.top = (830 + (988 - 830) * tt - Math.sin(tt * Math.PI) * 80) + "px";
-      b.style.transform = "rotate(" + (t * 260) + "deg)";
-      if (t >= 1){ clearInterval(iv); setTimeout(function(){ b.remove(); }, 500); }
+      b.style.top = (830 + (748 - 830) * tt - Math.sin(tt * Math.PI) * 70) + "px";
+      b.style.transform = "rotate(" + (t * 240) + "deg)";
+      if (t >= 1){ clearInterval(iv); b.remove();
+        var c = document.createElement("div"); c.className = "catchPop"; c.textContent = "\u2728";
+        c.style.left = (toX - 8) + "px"; c.style.top = "736px"; document.body.appendChild(c);
+        var ct = 0; var civ = setInterval(function(){ ct += 1;
+          c.style.top = (736 - ct * 2) + "px"; c.style.opacity = String(1 - ct / 22);
+          if (ct > 22){ clearInterval(civ); c.remove(); } }, 30);
+        if (Math.random() < 0.4) heartsAt(toX, 1);
+      }
     }, 20);
   }
   function heartsAt(x, n){
@@ -899,25 +911,26 @@
     var free = [100, 640].filter(function(x){ return taken.indexOf(x) < 0; });
     return free.length ? free[Math.floor(Math.random() * free.length)] : -1;
   }
-  function spawnGirl(){
+  function spawnGirl(forceV){
     var fromLeft = Math.random() < 0.5;
     var startEdge = fromLeft ? -160 : 1960;
     for (var si = 0; si < girls.length; si++){ if (Math.abs(girls[si].x - startEdge) < 150) return; }
-    var gv = girlVariants[Math.floor(Math.random() * girlVariants.length)]; var el = makeGirlEl(gv.cls);
+    var gv = forceV || girlVariants[Math.floor(Math.random() * girlVariants.length)]; var el = makeGirlEl(gv.cls);
     var polePick = pickGirlPole(), chairI = -1, chairX = 0;
-    if (Math.random() < 0.4){
+    var seatChance = gv.cls.indexOf("nude") >= 0 ? 0.75 : (gv.cls.indexOf("topless") >= 0 ? 0.5 : 0.35);
+    if (forceV || Math.random() < seatChance){
       var freeCh = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
       if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [190, 570, 1130, 842][chairI]; polePick = -1; }
     }
     var g = { el: el, bubble: el.querySelector(".xbubble"), flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
-      scale: gv.s, state: "walk", until: 0, poleX: polePick, chairI: chairI, chairX: chairX, didChair: false, didPole: false, dead: false };
+      scale: gv.s, state: "walk", until: 0, poleX: polePick, chairI: chairI, chairX: chairX, didChair: false, sitMs: (gv.cls.indexOf("nude") >= 0 ? 270000 : (gv.cls.indexOf("topless") >= 0 ? 150000 : 90000)), didPole: false, dead: false };
     el.classList.add("walk"); el.style.left = g.x + "px";
     girls.push(g);
     say("More dancers hitting the stage — it's a party now!");
   }
   setInterval(function(){
     girls = girls.filter(function(g){ return !g.dead; });
-    if (girls.length < 4 && Math.random() < 0.5) spawnGirl();
+    if (girls.length < 5 && Math.random() < 0.5) spawnGirl();
   }, 5000);
   setInterval(function(){
     var now = Date.now();
@@ -925,7 +938,7 @@
       if (g.dead) return;
       if (g.state === "walk"){
         g.x += g.dir * 2.0;
-        if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + 7000; g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting"); g.el.style.bottom = "11px"; }
+        if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + (g.sitMs || 7000); g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting"); g.el.style.bottom = "11px"; }
         else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 9000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); }
       } else if (g.state === "chair"){
@@ -991,8 +1004,10 @@
       m.flip.style.transform = "scale(" + (m.dir * m.scale) + ", " + m.scale + ")";
     });
   }, 30);
+  setTimeout(function(){ spawnGirl({ cls: "blackhair nude deep", s: 1.31 }); }, 1500);
   setTimeout(function(){ spawnGirl(); }, 3000);
   setTimeout(function(){ spawnGirl(); }, 9000);
+  setTimeout(function(){ spawnGirl({ cls: "redhead nude fair hair-short bust-small", s: 1.18 }); }, 20000);
 
 
   /* ===== the party girls react to chat too, each with her own bubble ===== */
