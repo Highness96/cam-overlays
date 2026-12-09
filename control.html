@@ -21,6 +21,7 @@
   <button onclick="tip(10)">TIP 10</button>
   <button onclick="tip(25)">TIP 25</button>
   <button onclick="tip(45)">WHEEL 45</button>
+  <button onclick="spin()">&#127922; SPIN WHEEL</button>
   <button onclick="tip(50)">TIP 50</button>
   <button onclick="tip(100)">BIG 100</button>
   <button onclick="tip(250)">HUGE 250</button>
@@ -32,6 +33,7 @@
   function send(d){ try { if (bc) bc.postMessage(d); } catch(e){} try { window.postMessage(d, "*"); } catch(e){} }
   function tip(n){ var name = document.getElementById("name").value || "Fan"; send({type:"tip", user:name, amount:n}); }
   function resetAll(){ send({type:"reset"}); }
+  function spin(){ var name = document.getElementById("name").value || "Fan"; send({type:"wheel", user:name}); }
 </script>
 </body>
 </html>

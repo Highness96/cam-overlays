@@ -75,6 +75,16 @@
   .flashOn { animation: flashA 1.2s ease both; }
   @keyframes flashA { 0%{opacity:0;} 15%{opacity:1;} 100%{opacity:0;} }
 
+
+  /* prize wheel */
+  #wheelWrap { position:absolute; top:230px; left:660px; width:600px; text-align:center; display:none; z-index:58; }
+  #wheelWrap .cap { display:inline-block; background:#050505; border:2px solid #d4af37; border-radius:999px;
+    padding:8px 26px; font-size:22px; font-weight:900; letter-spacing:1px; margin-bottom:10px; }
+  #wheelDisc { width:560px; height:560px; margin:0 auto; transition: transform 5.2s cubic-bezier(.12,.8,.08,1); }
+  #wheelPointer { width:0; height:0; margin:0 auto -18px auto; position:relative; z-index:5;
+    border-left:20px solid transparent; border-right:20px solid transparent; border-top:34px solid #ffdf6b; }
+  .wheelIn { animation: alertIn .4s ease both; }
+
   .confetti { position:absolute; width:14px; height:20px; z-index:55; pointer-events:none; }
 
   #ticker { position:absolute; left:0; bottom:0; width:1920px; height:44px; background:#050505;
@@ -125,6 +135,13 @@
 
   <div id="alert" class="panel"><div class="big goldtext" id="alertBig">TIP!</div><div class="sub" id="alertSub"></div></div>
   <div id="bigBanner" class="panel"><div class="big goldtext" id="bannerBig">GOAL SMASHED!</div><div class="sub" id="bannerSub"></div></div>
+
+
+  <div id="wheelWrap">
+    <div class="cap goldtext" id="wheelCap">TIP 45 — SPIN THE WHEEL!</div>
+    <div id="wheelPointer"></div>
+    <svg id="wheelDisc" viewBox="0 0 560 560" width="560" height="560"></svg>
+  </div>
 
   <div id="ticker"><div id="tickerTrack"></div></div>
 
@@ -196,7 +213,8 @@
     $("hypeFill").style.width = hype + "%";
     $("hypeText").textContent = hype >= 100 ? "HYPE MODE! \uD83D\uDD25\uD83D\uDD25\uD83D\uDD25" : (hype >= 50 ? "It's heating up..." : "Tips build the hype...");
 
-    if (amount >= 100){ snd("win.wav"); confetti(60); flash(); showBanner("HUGE TIP!", user + " dropped " + amount + " tk!"); }
+    if (amount === 45){ spinWheel(user); }
+    else if (amount >= 100){ snd("win.wav"); confetti(60); flash(); showBanner("HUGE TIP!", user + " dropped " + amount + " tk!"); }
     else if (amount >= 45){ snd("tip.wav"); confetti(28); showAlert(user + " TIPPED " + amount + " tk!", "Thank you! \u2764"); }
     else { snd("tip.wav"); showAlert(user + " TIPPED " + amount + " tk!", "Thank you! \u2764"); }
 
@@ -210,8 +228,77 @@
     renderTicker(TICKER.slice(0, 9));
   }
 
+
+  // ---- prize wheel ----
+  var WHEEL = ["DANCE","FLASH","SHOUTOUT","SONG REQUEST","TRUTH OR DARE","CUSTOM REQUEST","TWERK","CAM SHOW","FAN PICK","MYSTERY"];
+  var wheelRot = 0, wheelBusy = false;
+  (function buildWheel(){
+    var svg = document.getElementById("wheelDisc"), NS = "http://www.w3.org/2000/svg";
+    var cx = 280, cy = 280, r = 262;
+    var cols = ["#0a0a0a","#d4af37","#1e1e1e","#f5d76e"];
+    for (var i = 0; i < WHEEL.length; i++){
+      var a0 = (i * 36 - 90) * Math.PI / 180, a1 = ((i + 1) * 36 - 90) * Math.PI / 180;
+      var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+      var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      var path = document.createElementNS(NS, "path");
+      path.setAttribute("d", "M " + cx + " " + cy + " L " + x0 + " " + y0 + " A " + r + " " + r + " 0 0 1 " + x1 + " " + y1 + " Z");
+      path.setAttribute("fill", cols[i % 4]);
+      path.setAttribute("stroke", "#000"); path.setAttribute("stroke-width", "2");
+      svg.appendChild(path);
+      var am = ((i * 36 + 18) - 90) * Math.PI / 180;
+      var tx = cx + (r * 0.62) * Math.cos(am), ty = cy + (r * 0.62) * Math.sin(am);
+      var text = document.createElementNS(NS, "text");
+      text.setAttribute("x", tx); text.setAttribute("y", ty);
+      text.setAttribute("fill", (i % 4 === 1 || i % 4 === 3) ? "#000" : "#f5d76e");
+      text.setAttribute("font-size", "21"); text.setAttribute("font-weight", "900");
+      text.setAttribute("text-anchor", "middle"); text.setAttribute("dominant-baseline", "middle");
+      text.setAttribute("transform", "rotate(" + (i * 36 + 18) + " " + tx + " " + ty + ")");
+      text.textContent = WHEEL[i];
+      svg.appendChild(text);
+    }
+    var ring = document.createElementNS(NS, "circle");
+    ring.setAttribute("cx", cx); ring.setAttribute("cy", cy); ring.setAttribute("r", 268);
+    ring.setAttribute("fill", "none"); ring.setAttribute("stroke", "#d4af37"); ring.setAttribute("stroke-width", "8");
+    svg.appendChild(ring);
+    for (var j = 0; j < 20; j++){
+      var ba = (j * 18) * Math.PI / 180;
+      var bulb = document.createElementNS(NS, "circle");
+      bulb.setAttribute("cx", cx + 268 * Math.cos(ba)); bulb.setAttribute("cy", cy + 268 * Math.sin(ba));
+      bulb.setAttribute("r", "7"); bulb.setAttribute("fill", j % 2 ? "#f5d76e" : "#fff3c4");
+      svg.appendChild(bulb);
+    }
+    var hub = document.createElementNS(NS, "circle");
+    hub.setAttribute("cx", cx); hub.setAttribute("cy", cy); hub.setAttribute("r", "52");
+    hub.setAttribute("fill", "#050505"); hub.setAttribute("stroke", "#d4af37"); hub.setAttribute("stroke-width", "4");
+    svg.appendChild(hub);
+    var bt = document.createElementNS(NS, "text");
+    bt.setAttribute("x", cx); bt.setAttribute("y", cy + 2); bt.setAttribute("fill", "#f5d76e");
+    bt.setAttribute("font-size", "34"); bt.setAttribute("font-weight", "900");
+    bt.setAttribute("text-anchor", "middle"); bt.setAttribute("dominant-baseline", "middle");
+    bt.textContent = "BT"; svg.appendChild(bt);
+  })();
+
+  function spinWheel(user){
+    if (wheelBusy) return; wheelBusy = true;
+    var wrap = document.getElementById("wheelWrap");
+    document.getElementById("wheelCap").textContent = (user || "Fan") + " — SPIN THE WHEEL!";
+    wrap.style.display = "block"; wrap.classList.remove("wheelIn"); void wrap.offsetWidth; wrap.classList.add("wheelIn");
+    snd("spin.wav");
+    var idx = Math.floor(Math.random() * WHEEL.length);
+    var target = 360 * 6 + (360 - (idx * 36 + 18));
+    wheelRot += target;
+    var disc = document.getElementById("wheelDisc");
+    disc.style.transform = "rotate(" + wheelRot + "deg)";
+    setTimeout(function(){
+      snd("win.wav"); confetti(50); flash();
+      showBanner("THE WHEEL SAYS...", WHEEL[idx] + "!");
+      setTimeout(function(){ wrap.style.display = "none"; wheelBusy = false; }, 4500);
+    }, 5500);
+  }
+
   function handle(d){ if (!d) return;
     if (d.type === "tip") onTip(d.user, d.amount);
+    if (d.type === "wheel") spinWheel(d.user);
     if (d.type === "reset"){ goalCurrent = 0; hype = 0; $("goalCurrent").textContent = "0"; $("goalFill").style.width = "0%"; $("hypeFill").style.width = "0%"; }
   }
   try { window.addEventListener("message", function(e){ handle(e.data); }); } catch(e){}
@@ -219,7 +306,7 @@
 
   // Click the overlay (in Interact) = test tip, so Michael can hear/see it react.
   var testTips = [25, 50, 100, 45, 10], ti = 0;
-  document.addEventListener("click", function(){ onTip("TestFan", testTips[ti % testTips.length]); ti++; });
+  document.addEventListener("click", function(){ if (ti % 3 === 2){ spinWheel("TestFan"); ti++; } else { onTip("TestFan", testTips[ti % testTips.length]); ti++; } });
 
   var elapsed = 0, timerEl = $("timer");
   function fmt(s){ var m = Math.floor(s/60), sec = s % 60; return (m<10?"0"+m:""+m) + ":" + (sec<10?"0"+sec:""+sec); }
