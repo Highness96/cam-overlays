@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v99 — Barbie couch in front of pole, right side</title>
+<title>Big Timmy — Pro Overlay v100 — Right couch moved over to the other couch</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -485,7 +485,7 @@
   #lilTimmy.walking .g-arm.right { transform:rotate(-5deg); animation: lilSwing .26s ease-in-out infinite alternate-reverse; }
   .xgirl.walk .g-arm.right { transform:rotate(-5deg); animation: lilSwing .26s ease-in-out infinite alternate-reverse; }
   .g-bikini-top { width:36px; z-index:2; }
-  #sectional { position:absolute; left:920px; bottom:48px; width:320px; height:110px; z-index:43; pointer-events:none; }
+  #sectional { position:absolute; left:770px; bottom:48px; width:320px; height:110px; z-index:43; pointer-events:none; }
   #sectional .sec-back { position:absolute; bottom:46px; left:0; width:320px; height:64px;
     background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:16px 16px 8px 8px; }
   #sectional .sec-back:before { content:""; position:absolute; top:6px; bottom:6px; left:124px; width:3px;
@@ -1255,7 +1255,7 @@
     g.roam = true; g.leaving = false; g.targetX = null; g.roamIdleUntil = 0; g.el.style.zIndex = "";
     var pp = pickGirlPole();
     if (pp >= 0 && g.poleX < 0){ g.poleX = pp; g.didPole = false; }
-    else { var fch = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fch.length && Math.random() < 0.7){ var leftBusy = chairTaken[0] || chairTaken[1]; var rfch = fch.filter(function(i){ return i >= 2; }); var pickFrom = (leftBusy && rfch.length) ? rfch : fch; var ci = pickFrom[Math.floor(Math.random() * pickFrom.length)]; chairTaken[ci] = true; g.chairI = ci; g.chairX = [210, 390, 1090, 1240][ci]; g.didChair = false; } }
+    else { var fch = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fch.length && Math.random() < 0.7){ var leftBusy = chairTaken[0] || chairTaken[1]; var rfch = fch.filter(function(i){ return i >= 2; }); var pickFrom = (leftBusy && rfch.length) ? rfch : fch; var ci = pickFrom[Math.floor(Math.random() * pickFrom.length)]; chairTaken[ci] = true; g.chairI = ci; g.chairX = [210, 390, 940, 1090][ci]; g.didChair = false; } }
     g.state = "walk"; g.el.classList.add("walk");
     if (g.chairI >= 0 && !g.didChair) g.dir = g.chairX > g.x ? 1 : -1;
     else if (g.poleX >= 0 && !g.didPole) g.dir = g.poleX > g.x ? 1 : -1;
@@ -1275,7 +1275,7 @@
     var seatChance = gv.cls.indexOf("nude") >= 0 ? 0.75 : (gv.cls.indexOf("topless") >= 0 ? 0.5 : 0.35);
     if (forceV || Math.random() < seatChance){
       var freeCh = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [210, 390, 1090, 1240][chairI]; polePick = -1; }
+      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [210, 390, 940, 1090][chairI]; polePick = -1; }
     }
     var g = { el: el, bubble: el.querySelector(".xbubble"), flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
       cls: gv.cls, scale: gv.s, state: "walk", until: 0, poleX: polePick, chairI: chairI, chairX: chairX, didChair: false, sitMs: (gv.cls.indexOf("nude") >= 0 ? 60000 : (gv.cls.indexOf("topless") >= 0 ? 45000 : 30000)), didPole: false, dead: false, roam: true, speed: 1.7 + Math.random() * 0.9, targetX: null, roamIdleUntil: 0 };
