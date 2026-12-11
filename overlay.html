@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v91 — Movement fix: walkers pass behind seated people, no pops, stuck watchdog</title>
+<title>Big Timmy — Pro Overlay v92 — Layout move: TV to the left, couch and Barbie's pole to the middle</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -225,7 +225,7 @@
     box-shadow:0 0 26px rgba(255,179,0,.65); }
   #lampProp:after { content:""; position:absolute; bottom:-4px; left:-11px; width:32px; height:9px;
     background:#4e342e; border-radius:50%; }
-  #poleProp { position:absolute; left:758px; bottom:48px; width:12px; height:470px; z-index:3;
+  #poleProp { position:absolute; left:1008px; bottom:48px; width:12px; height:470px; z-index:3;
     background:linear-gradient(90deg,#9e9e9e,#ffffff 45%,#bdbdbd 60%,#757575); border-radius:6px;
     box-shadow:0 0 14px rgba(255,255,255,.35); }
   .poleX { position:absolute; bottom:48px; width:12px; height:470px; z-index:3;
@@ -246,7 +246,7 @@
   #lilTimmy.poledance .g-leg.left { transform:rotate(-62deg); }
   #lilTimmy.poledance .g-leg.right { transform:rotate(14deg); }
   /* her couch (left) and bed (very right corner) */
-  #couchProp { position:absolute; left:24px; bottom:96px; width:250px; height:88px; z-index:3; }
+  #couchProp { position:absolute; left:620px; bottom:96px; width:250px; height:88px; z-index:3; }
   #couchProp .c-back { position:absolute; top:0; left:12px; width:226px; height:46px;
     background:linear-gradient(180deg,#ff7ba9,#e91e63); border:3px solid #111; border-radius:18px; }
   #couchProp .c-seat { position:absolute; bottom:16px; left:0; width:250px; height:30px;
@@ -625,11 +625,11 @@
   .longSect:before { left:-16px; } .longSect:after { right:-16px; }
 
   /* ===== v45: low plasma TV between the couches — sports on, stays out of his face ===== */
-  #tvStand { position:absolute; left:1158px; bottom:60px; width:14px; height:288px; z-index:41; pointer-events:none; }
+  #tvStand { position:absolute; left:253px; bottom:60px; width:14px; height:288px; z-index:41; pointer-events:none; }
   #tvStand .tsPost { position:absolute; left:0; top:0; width:14px; height:100%; background:linear-gradient(90deg,#101014,#4a4a55 45%,#c9c9d4 50%,#4a4a55 55%,#101014); border-radius:6px; box-shadow:0 0 10px rgba(0,0,0,.6); }
   #tvStand .tsBase { display:none; position:absolute; bottom:-4px; left:-36px; width:86px; height:15px; border-radius:50%; background:radial-gradient(ellipse at 50% 35%, #3c3c46, #101014 75%); box-shadow:0 4px 8px rgba(0,0,0,.6); }
   #tvStand .tsMount { position:absolute; top:-6px; left:-13px; width:40px; height:16px; border-radius:4px; background:linear-gradient(180deg,#3c3c46,#141418); }
-  #clubTV { position:absolute; left:945px; bottom:312px; width:440px; height:128px; z-index:42; pointer-events:none; text-align:center; }
+  #clubTV { position:absolute; left:40px; bottom:312px; width:440px; height:128px; z-index:42; pointer-events:none; text-align:center; }
   #clubTV .tvScreen { position:relative; width:440px; height:92px; margin:0 auto; overflow:hidden;
     background:linear-gradient(160deg,#0b2a1a,#14532d 55%,#0b2a1a); border:4px solid #111111; border-radius:10px;
     box-shadow:0 0 26px rgba(0,229,255,.35), 0 12px 22px rgba(0,0,0,.55); }
@@ -713,7 +713,7 @@
 
 
 
-  <div id="floor"></div><div id="clubLights"></div><div id="sweep"></div><div id="lilShadow" class="charShadow"></div><div id="stageFront"></div><div id="stageTop"></div><div class="pool" style="left:118px"></div><div class="pool" style="left:726px"></div><div id="spot1"></div><div id="spot2"></div>
+  <div id="floor"></div><div id="clubLights"></div><div id="sweep"></div><div id="lilShadow" class="charShadow"></div><div id="stageFront"></div><div id="stageTop"></div><div class="pool" style="left:118px"></div><div class="pool" style="left:976px"></div><div id="spot1"></div><div id="spot2"></div>
   <div id="poleProp"></div><div class="poleX" style="left:150px"></div>
   
   <div class="longSect" style="left:10px;width:520px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:33%"></div><div class="sec-div" style="left:66%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
@@ -1103,8 +1103,8 @@
   var POLE_LINES = ["Pole time, boys \uD83D\uDC83", "Watch Barbie work the pole \uD83D\uDE18", "This pole isn't going to dance itself."];
   var lilPolePending = 0;
   function lilGoPole(ms){
-    if (Math.abs(lilX - 708) < 24){ lilX = 708; lilSetState("pole", ms || 8000); }
-    else { lilPolePending = ms || 8000; lilDir = (708 > lilX) ? 1 : -1; lilSetState("walk", 0); }
+    if (Math.abs(lilX - 958) < 24){ lilX = 958; lilSetState("pole", ms || 8000); }
+    else { lilPolePending = ms || 8000; lilDir = (958 > lilX) ? 1 : -1; lilSetState("walk", 0); }
   }
   setInterval(function(){
     if (Date.now() > lilStateUntil && lilState === "walk" && Math.random() < 0.35){
@@ -1124,14 +1124,14 @@
     var now = Date.now();
     if (now < lilStateUntil) {
       if (lilState === "moonwalk") { lilX -= lilDir * 2.0; }
-      if (lilState === "pole") { lilClimb += 0.028; lilX = 708 + Math.sin(lilClimb) * 56; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = Math.cos(lilClimb) < 0 ? "43" : "47"; lilEl.style.bottom = (52 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 18) + "px"; }
+      if (lilState === "pole") { lilClimb += 0.028; lilX = 958 + Math.sin(lilClimb) * 56; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = Math.cos(lilClimb) < 0 ? "43" : "47"; lilEl.style.bottom = (52 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 18) + "px"; }
     } else {
       if (lilState !== "walk") lilSetState("walk", 0);
       /* v91 stuck watchdog: walk-state, not idling/paused, moved <10px in 4s -> fresh destination */
       if (lilWatchX === null){ lilWatchX = lilX; lilWatchAt = now; }
       else if (Math.abs(lilX - lilWatchX) >= 10){ lilWatchX = lilX; lilWatchAt = now; }
       else if (!lilPolePending && now >= lilTargetIdleUntil && now >= lilPauseUntil && now - lilWatchAt > 4000){ lilWatchAt = now; lilWatchX = lilX; lilTarget = lilNewTarget(); }
-      var lilDest = lilPolePending ? 708 : lilTarget;
+      var lilDest = lilPolePending ? 958 : lilTarget;
       if (!lilPolePending && now < lilTargetIdleUntil) {
         lilEl.classList.remove("walking");
       } else if (now < lilPauseUntil) {
@@ -1148,7 +1148,7 @@
     }
     if (lilX > 1750) { lilX = 1750; lilTarget = lilNewTarget(); }
     if (lilX < 30) { lilX = 30; lilTarget = lilNewTarget(); }
-    if (lilPolePending && Math.abs(lilX - 708) < 16){ lilX = 708; lilSetState("pole", lilPolePending); lilPolePending = 0; }
+    if (lilPolePending && Math.abs(lilX - 958) < 16){ lilX = 958; lilSetState("pole", lilPolePending); lilPolePending = 0; }
     lilEl.style.left = lilX + "px";
     /* v91: Barbie passes BEHIND stationary people — z drops while a stationary person is within 70px; walk state only, pole z logic untouched */
     if (lilState === "walk") lilEl.style.zIndex = stationaryBlocker(lilX, null) ? "43" : "";
@@ -1329,7 +1329,7 @@
         }
         if (gMoving) g.el.classList.add("walk"); else g.el.classList.remove("walk");
         if (!g.leaving){ if (g.x < 30){ g.x = 30; if (g.roam) g.targetX = girlRoamSpot(g); } if (g.x > 1660){ g.x = 1660; if (g.roam) g.targetX = girlRoamSpot(g); } }
-        if (Math.random() < 0.004 && g.chairI < 0 && g.poleX < 0 && Math.abs(g.x - 100) > 170 && Math.abs(g.x - 708) > 170){ g.state = "react"; g.until = now + 6000 + Math.random() * 5000; g.el.classList.remove("walk"); g.el.classList.add("dance"); }
+        if (Math.random() < 0.004 && g.chairI < 0 && g.poleX < 0 && Math.abs(g.x - 100) > 170 && Math.abs(g.x - 958) > 170){ g.state = "react"; g.until = now + 6000 + Math.random() * 5000; g.el.classList.remove("walk"); g.el.classList.add("dance"); }
         else if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + (g.sitMs || 7000); g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting", Math.random() < 0.5 ? "sit-a" : "sit-b"); g.el.style.zIndex = "44"; g.el.style.bottom = "11px"; }
         else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 60000 + Math.random() * 30000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); if (g.shadow) g.shadow.remove(); }
