@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v90 — Walking fixes: free-roaming Barbie, real destinations, stepping legs</title>
+<title>Big Timmy — Pro Overlay v91 — Movement fix: walkers pass behind seated people, no pops, stuck watchdog</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -998,7 +998,7 @@
   var lilEl = $("lilTimmy"), lilBubbleEl = $("lilBubble"), lilFlipEl = $("lilFlip");
   var lilPoseTimers = []; lilEl.style.zIndex = ""; var lilClimb = 0;
   var lilX = 120, lilDir = 1, lilState = "walk", lilStateUntil = 0, lilPauseUntil = 0, lilBubbleTimer = null;
-  var lilTarget = 1200, lilTargetIdleUntil = 0, lilLineAt = Date.now();
+  var lilTarget = 1200, lilTargetIdleUntil = 0, lilLineAt = Date.now(), lilWatchX = null, lilWatchAt = 0;
   var LIL_SPOTS = [90, 320, 560, 820, 1080, 1330, 1580];
   function lilNewTarget(){ var s; do { s = LIL_SPOTS[Math.floor(Math.random() * LIL_SPOTS.length)]; } while (Math.abs(s - lilX) < 220); return s; }
   var LIL_LINES = ["Tip menu's open. Naughty Wheel is 45. Let's get hot.",
@@ -1127,6 +1127,10 @@
       if (lilState === "pole") { lilClimb += 0.028; lilX = 708 + Math.sin(lilClimb) * 56; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = Math.cos(lilClimb) < 0 ? "43" : "47"; lilEl.style.bottom = (52 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 18) + "px"; }
     } else {
       if (lilState !== "walk") lilSetState("walk", 0);
+      /* v91 stuck watchdog: walk-state, not idling/paused, moved <10px in 4s -> fresh destination */
+      if (lilWatchX === null){ lilWatchX = lilX; lilWatchAt = now; }
+      else if (Math.abs(lilX - lilWatchX) >= 10){ lilWatchX = lilX; lilWatchAt = now; }
+      else if (!lilPolePending && now >= lilTargetIdleUntil && now >= lilPauseUntil && now - lilWatchAt > 4000){ lilWatchAt = now; lilWatchX = lilX; lilTarget = lilNewTarget(); }
       var lilDest = lilPolePending ? 708 : lilTarget;
       if (!lilPolePending && now < lilTargetIdleUntil) {
         lilEl.classList.remove("walking");
@@ -1146,6 +1150,8 @@
     if (lilX < 30) { lilX = 30; lilTarget = lilNewTarget(); }
     if (lilPolePending && Math.abs(lilX - 708) < 16){ lilX = 708; lilSetState("pole", lilPolePending); lilPolePending = 0; }
     lilEl.style.left = lilX + "px";
+    /* v91: Barbie passes BEHIND stationary people — z drops while a stationary person is within 70px; walk state only, pole z logic untouched */
+    if (lilState === "walk") lilEl.style.zIndex = stationaryBlocker(lilX, null) ? "43" : "";
     var bOff = -58, bW = lilBubbleEl.offsetWidth || 262;
     if (lilX + bOff < 8) bOff = 8 - lilX;
     if (lilX + bOff + bW > 1912) bOff = 1912 - bW - lilX;
@@ -1216,6 +1222,14 @@
     if (self && lilState === "walk" && Math.abs(lilX - x) < 95) return true;
     return false;
   }
+  /* v91: stationary people are obstacles too — shared by girls, men and Barbie (every walker, incl. newly spawned, passes through this one helper). Returns a non-walking person near x: seated/dancing/pole girls, seated/standing men, Barbie when she is not walking. */
+  function stationaryBlocker(x, self){
+    if (self && self.leaving) return null;
+    for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.dead && !o.leaving && (o.state === "chair" || o.state === "lap" || o.state === "pole" || o.state === "react") && Math.abs(o.x - x) < 70) return o; }
+    for (var j = 0; j < men.length; j++){ var q = men[j]; if (q !== self && !q.dead && !q.leaving && (q.state === "sit" || q.state === "stand") && Math.abs(q.x - x) < 70) return q; }
+    if (self && lilState !== "walk" && Math.abs(lilX - x) < 70) return { x: lilX, barbie: true };
+    return null;
+  }
   var girls = [], girlVariants = [ { cls: "brunette bikini acc-necklace", s: 1.22 }, { cls: "blackhair topless tan bust-big acc-earrings", s: 1.34 }, { cls: "redhead nude fair hair-bob bust-small", s: 1.18 }, { cls: "platinum bikini bust-big hair-curly", s: 1.27 }, { cls: "blackhair nude deep hair-long build-curvy", s: 1.31 }, { cls: "purplehair topless fair hair-pony", s: 1.24 }, { cls: "auburn bikini tan bust-small hair-bob build-slim", s: 1.2 }, { cls: "pinkhair nude acc-necklace", s: 1.26 } ];
   function makeGirlEl(variant){
     var wrap = document.createElement("div"); wrap.className = "xgirl " + variant;
@@ -1279,7 +1293,7 @@
     girls.forEach(function(g){
       if (g.dead) return;
       var frontLane = (g.state === "walk" || g.state === "tolap") && !(g.backLaneUntil > now);
-      if (g.state === "walk" || g.state === "tolap"){ g.el.style.bottom = "26px"; g.el.style.zIndex = frontLane ? "" : "43"; }
+      if (g.state === "walk" || g.state === "tolap"){ g.el.style.bottom = "26px"; g.el.style.zIndex = (!frontLane || (g.behindUntil || 0) > now) ? "43" : ""; }
       if (g.state === "tolap"){ if (g.leaving){ g.leaving = false; g.el.style.zIndex = ""; g.backLaneUntil = 0; }
         if (!g.lapMan || g.lapMan.dead){ g.state = "walk"; }
         else { var tx = g.lapMan.x - 6; g.dir = (tx > g.x) ? 1 : -1; g.x += g.dir * 2.2;
@@ -1288,6 +1302,10 @@
         if (Math.random() < 0.006) heartsAt(g.x + 60, 1);
         if (now > g.until){ if (g.lapMan) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; g.el.classList.remove("dance", "lapdance"); g.el.classList.add("walk"); g.el.style.zIndex = ""; if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = ""; } }
       } else if (g.state === "walk"){
+        /* v91 stuck watchdog: walk-state, not leaving, not in intentional roam idle, moved <10px in 4s -> pass behind + fresh roam target */
+        if (g.watchX === undefined){ g.watchX = g.x; g.watchAt = now; }
+        else if (Math.abs(g.x - g.watchX) >= 10){ g.watchX = g.x; g.watchAt = now; }
+        else if (!g.leaving && now - g.watchAt > 4000 && !(now < (g.roamIdleUntil || 0))){ g.watchAt = now; g.watchX = g.x; g.behindUntil = now + 1200; g.backLaneUntil = now + 1200; if (g.roam && g.chairI < 0 && g.poleX < 0) g.targetX = girlRoamSpot(g); }
         var dest = null;
         if (g.leaving) dest = -260;
         else if (g.chairI >= 0 && !g.didChair) dest = g.chairX;
@@ -1302,7 +1320,9 @@
             if (g.roam && !g.leaving && g.chairI < 0 && g.poleX < 0){ g.roamIdleUntil = now + 2000 + Math.random() * 4000; g.targetX = girlRoamSpot(g); }
           } else {
             var blk = g.leaving ? null : crowdBlocker(g.x + g.dir * 2, g);
-            if (!blk){ g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
+            var sblk = g.leaving ? null : stationaryBlocker(g.x + g.dir * 2, g);
+            if (sblk && !blk){ g.behindUntil = now + 900; g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
+            else if (!blk){ g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
             else if (blk.dir !== g.dir){ g.backLaneUntil = now + 900; g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
             else { if (!g.waitSince) g.waitSince = now; if (now - g.waitSince > 2500){ g.backLaneUntil = now + 1200; g.x += g.dir * (g.speed || 2.0); gMoving = true; } }
           }
@@ -1386,9 +1406,15 @@
       if (m.dead) return;
       if (m.state === "walk"){ m.el.style.bottom = "26px"; m.el.style.zIndex = (m.backLaneUntil > now) ? "43" : ""; }
       if (m.state === "walk"){
+        /* v91 stuck watchdog: walk-state, moved <10px in 4s -> pass behind + re-aim at his target (target itself stays valid, never stranded) */
+        if (m.watchX === undefined){ m.watchX = m.x; m.watchAt = now; }
+        else if (Math.abs(m.x - m.watchX) >= 10){ m.watchX = m.x; m.watchAt = now; }
+        else if (now - m.watchAt > 4000){ m.watchAt = now; m.watchX = m.x; m.backLaneUntil = now + 1200; if (!m.leaving) m.dir = (m.target > m.x) ? 1 : -1; }
         var mblk = (m.leaving || m.x < 10) ? null : crowdBlocker(m.x + m.dir * 2, m);
+        var msblk = (m.leaving || m.x < 10) ? null : stationaryBlocker(m.x + m.dir * 2, m);
         var mMoved = false;
-        if (!mblk){ m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
+        if (msblk && !mblk){ m.backLaneUntil = now + 900; m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
+        else if (!mblk){ m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
         else if (mblk.dir !== m.dir){ m.backLaneUntil = now + 900; m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
         else { if (!m.waitSince) m.waitSince = now; if (now - m.waitSince > 2500){ m.backLaneUntil = now + 1200; m.x += m.dir * 2.4; mMoved = true; } }
         if (mMoved) m.el.classList.add("walk"); else m.el.classList.remove("walk");
@@ -1420,14 +1446,14 @@
         if (Math.abs(a.x - b.x) < 85){ var mv = (b.state === "walk" || b.state === "react") ? b : a; if (mv.state === "react"){ mv.state = "walk"; mv.el.classList.remove("pose", "dance"); mv.el.classList.add("walk"); } var ox = (mv === b) ? a.x : b.x; if (mv.chairI < 0 && mv.poleX < 0) mv.dir = mv.x < ox ? -1 : 1; else mv.dir = mv.x < ox ? -1 : 1; } }
     }
   }, 600);
-  setInterval(function(){ girls.forEach(function(g){ if (g.dead || g.state !== "walk") return; men.forEach(function(m){ if (m.dead || m.state === "walk") return; if (Math.abs(g.x - m.x) < 80) g.x += (g.x < m.x ? -14 : 14); }); }); }, 700);
+  setInterval(function(){ girls.forEach(function(g){ if (g.dead || g.state !== "walk") return; men.forEach(function(m){ if (m.dead || m.state === "walk") return; if (Math.abs(g.x - m.x) < 80) g.behindUntil = Date.now() + 900; /* v91: was a 14px teleport pop — now she just passes behind him (shared stationary rule) */ }); }); }, 700);
   var DUO_LINES = ["Love your outfit, girl!", "You are killing it tonight!", "Dance with me!", "We run this stage!", "Shake it, sister!"];
   var MAN_WATCH = ["\uD83D\uDD25\uD83D\uDD25\uD83D\uDD25", "Take my money!", "Damn, girl!", "Encore!", "You are a star!"];
   var BARBIE_TO_GIRLS = ["Work it, girl!", "That is my girl!", "Stage looks good on you!", "Get it, gorgeous!"];
   setInterval(function(){ for (var i = 0; i < girls.length; i++){ var a = girls[i]; if (a.dead || a.state !== "walk" || a.leaving) continue; for (var j = i + 1; j < girls.length; j++){ var b = girls[j]; if (b.dead || b.state !== "walk" || b.leaving) continue; if (Math.abs(a.x - b.x) < 130 && Math.random() < 0.30){ a.state = "react"; a.until = Date.now() + 5000 + Math.random() * 3000; a.el.classList.remove("walk"); a.el.classList.add("dance"); a.dir = a.x < b.x ? 1 : -1; b.state = "react"; b.until = a.until; b.el.classList.remove("walk"); b.el.classList.add("dance"); b.dir = -a.dir; girlSay(Math.random() < 0.5 ? a : b, DUO_LINES[Math.floor(Math.random() * DUO_LINES.length)], 3200); return; } } } }, 6000);
   setInterval(function(){ men.forEach(function(m){ if (m.dead || (m.state !== "sit" && m.state !== "stand")) return; var best = null; girls.forEach(function(g){ if (!g.dead && g.state === "pole" && (best === null || Math.abs(g.x - m.x) < Math.abs(best.x - m.x))) best = g; }); if (best && Math.abs(best.x - m.x) < 620){ m.dir = best.x >= m.x ? 1 : -1; if (Math.random() < 0.18) manSay(m, MAN_WATCH[Math.floor(Math.random() * MAN_WATCH.length)], 2600); } }); }, 3500);
   setInterval(function(){ if (lilState === "pole") return; for (var i = 0; i < girls.length; i++){ var g = girls[i]; if (!g.dead && Math.abs(g.x - lilX) < 170 && Math.random() < 0.35){ lilSayMsg(BARBIE_TO_GIRLS[Math.floor(Math.random() * BARBIE_TO_GIRLS.length)], 3000); break; } } }, 11000);
-  setInterval(function(){ var folk = []; girls.forEach(function(g){ if (!g.dead && g.state !== "pole" && g.state !== "lap" && g.state !== "tolap" && g.state !== "chair") folk.push(g); }); men.forEach(function(m){ if (!m.dead && m.state !== "sit") folk.push(m); }); for (var i = 0; i < folk.length; i++){ for (var j = i + 1; j < folk.length; j++){ var a = folk[i], b = folk[j]; if (Math.abs(a.x - b.x) < 64){ var mv = b.state === "walk" ? b : (a.state === "walk" ? a : null); if (mv){ var ox = mv === b ? a.x : b.x; if (girls.indexOf(mv) >= 0){ mv.dir = mv.x < ox ? -1 : 1; if (mv.roam && mv.chairI < 0 && mv.poleX < 0) mv.targetX = girlRoamSpot(mv); } else mv.x += mv.x < ox ? -18 : 18; } } } } }, 500);
+  setInterval(function(){ var folk = []; girls.forEach(function(g){ if (!g.dead && g.state !== "pole" && g.state !== "lap" && g.state !== "tolap" && g.state !== "chair") folk.push(g); }); men.forEach(function(m){ if (!m.dead && m.state !== "sit") folk.push(m); }); for (var i = 0; i < folk.length; i++){ for (var j = i + 1; j < folk.length; j++){ var a = folk[i], b = folk[j]; if (Math.abs(a.x - b.x) < 64){ var mv = b.state === "walk" ? b : (a.state === "walk" ? a : null); if (mv){ var ox = mv === b ? a.x : b.x; if (girls.indexOf(mv) >= 0){ mv.dir = mv.x < ox ? -1 : 1; if (mv.roam && mv.chairI < 0 && mv.poleX < 0) mv.targetX = girlRoamSpot(mv); } else mv.backLaneUntil = Date.now() + 900; /* v91: was an 18px teleport pop — now he passes behind; dir/target untouched (men's loop never re-aims dir, a flip would strand him from his chair/stand target) */ } } } } }, 500);
   var EXPRS = ["expr-smile", "expr-wow", "expr-grin"];
   function setExpr(el, name){ EXPRS.forEach(function(c){ el.classList.remove(c); }); if (name) el.classList.add(name); }
   function randomExpr(el){ setExpr(el, Math.random() < 0.3 ? "" : EXPRS[Math.floor(Math.random() * EXPRS.length)]); }
