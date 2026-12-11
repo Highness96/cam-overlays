@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v100 — Right couch moved over to the other couch</title>
+<title>Big Timmy — Pro Overlay v101 — One long couch on the left, right couch removed</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -716,8 +716,7 @@
   <div id="floor"></div><div id="clubLights"></div><div id="sweep"></div><div id="lilShadow" class="charShadow"></div><div id="stageFront"></div><div id="stageTop"></div><div class="pool" style="left:118px"></div><div class="pool" style="left:536px"></div><div id="spot1"></div><div id="spot2"></div>
   <div id="poleProp"></div><div class="poleX" style="left:150px"></div>
   
-  <div class="longSect" style="left:10px;width:520px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:33%"></div><div class="sec-div" style="left:66%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
-  <div class="longSect" style="left:1000px;width:330px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:50%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
+  <div class="longSect" style="left:10px;width:900px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:25%"></div><div class="sec-div" style="left:50%"></div><div class="sec-div" style="left:75%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
 
   <div id="tvStand"><div class="tsPost"></div><div class="tsBase"></div><div class="tsMount"></div></div>
   <div id="clubTV"><div class="tvScreen"><div class="tvField"></div><div class="tvScore">HOME 24 &middot; 17 GUEST</div><div class="tvLogo">CHATURBATE</div><div class="tvSub">&#9733; BIG TIMMY &#9733; LIVE</div><div class="tvAd" id="tvAd1"><div class="adBig">&#9889; BIG TIMMY ENERGY &#9889;</div><div class="adSub">FEEL THE RUSH</div></div><div class="tvAd" id="tvAd2"><div class="adWheel"></div><div class="adBig">SPIN THE NAUGHTY WHEEL</div><div class="adSub">ONLY 45 TK</div></div><div class="tvAd" id="tvAd3"><div class="adBig">&#128139; TIP 100 TK &#128139;</div><div class="adSub">STRIP TEASE - YOU KNOW YOU WANT TO</div></div><div class="tvAd" id="tvAd4"><div class="adScroll">JOIN THE FAN CLUB &#9733; 300 TK/MO &#9733;</div></div><div id="tvTip"><div id="tvTipName"></div><div id="tvTipAmt"></div><div id="tvTipWhat"></div></div><div class="tvGloss"></div></div><div class="tvNeck"></div><div class="tvBase"></div></div>
@@ -1255,7 +1254,7 @@
     g.roam = true; g.leaving = false; g.targetX = null; g.roamIdleUntil = 0; g.el.style.zIndex = "";
     var pp = pickGirlPole();
     if (pp >= 0 && g.poleX < 0){ g.poleX = pp; g.didPole = false; }
-    else { var fch = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fch.length && Math.random() < 0.7){ var leftBusy = chairTaken[0] || chairTaken[1]; var rfch = fch.filter(function(i){ return i >= 2; }); var pickFrom = (leftBusy && rfch.length) ? rfch : fch; var ci = pickFrom[Math.floor(Math.random() * pickFrom.length)]; chairTaken[ci] = true; g.chairI = ci; g.chairX = [210, 390, 940, 1090][ci]; g.didChair = false; } }
+    else { var fch = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; }); if (fch.length && Math.random() < 0.7){ var leftBusy = chairTaken[0] || chairTaken[1]; var rfch = fch.filter(function(i){ return i >= 2; }); var pickFrom = (leftBusy && rfch.length) ? rfch : fch; var ci = pickFrom[Math.floor(Math.random() * pickFrom.length)]; chairTaken[ci] = true; g.chairI = ci; g.chairX = [210, 390, 570, 750][ci]; g.didChair = false; } }
     g.state = "walk"; g.el.classList.add("walk");
     if (g.chairI >= 0 && !g.didChair) g.dir = g.chairX > g.x ? 1 : -1;
     else if (g.poleX >= 0 && !g.didPole) g.dir = g.poleX > g.x ? 1 : -1;
@@ -1275,7 +1274,7 @@
     var seatChance = gv.cls.indexOf("nude") >= 0 ? 0.75 : (gv.cls.indexOf("topless") >= 0 ? 0.5 : 0.35);
     if (forceV || Math.random() < seatChance){
       var freeCh = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
-      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [210, 390, 940, 1090][chairI]; polePick = -1; }
+      if (freeCh.length){ chairI = freeCh[Math.floor(Math.random() * freeCh.length)]; chairTaken[chairI] = true; chairX = [210, 390, 570, 750][chairI]; polePick = -1; }
     }
     var g = { el: el, bubble: el.querySelector(".xbubble"), flip: el.querySelector(".xflip"), x: fromLeft ? -160 : 1960, dir: fromLeft ? 1 : -1,
       cls: gv.cls, scale: gv.s, state: "walk", until: 0, poleX: polePick, chairI: chairI, chairX: chairX, didChair: false, sitMs: (gv.cls.indexOf("nude") >= 0 ? 60000 : (gv.cls.indexOf("topless") >= 0 ? 45000 : 30000)), didPole: false, dead: false, roam: true, speed: 1.7 + Math.random() * 0.9, targetX: null, roamIdleUntil: 0 };
