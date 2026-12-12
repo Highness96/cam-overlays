@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v105 — 3D bodies, front passing, chairs added, pole dancers grounded on the floor, Barbie lands on her real pole</title>
+<title>Big Timmy — Pro Overlay v106 — 3D bodies, front passing, chairs added, pole dancers grounded on the floor, Barbie lands on her real pole</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -1106,7 +1106,7 @@
   var POLE_LINES = ["Pole time, boys \uD83D\uDC83", "Watch Barbie work the pole \uD83D\uDE18", "This pole isn't going to dance itself."];
   var lilPolePending = 0;
   function lilGoPole(ms){
-    if (Math.abs(lilX - 840) < 24){ lilX = 508; lilSetState("pole", ms || 8000); }
+    if (Math.abs(lilX - 840) < 24){ lilX = 840; lilSetState("pole", ms || 8000); }
     else { lilPolePending = ms || 8000; lilDir = (840 > lilX) ? 1 : -1; lilSetState("walk", 0); }
   }
   setInterval(function(){
