@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v115 — pole dances centred on the pole with a wide swing and a side-on turn at the crossing, so the pole stays visible at her side; walkers in front of seated people, clear space at lap dances; prize stand enlarged; TV far left and down; Barbie grounded</title>
+<title>Big Timmy — Pro Overlay v116 — lap dances happen more often (more men take seats, up to 3 men in the club, quicker match-ups); prize stand shifted left so its cards clear the right edge; pole dances centred with the pole at her side; walkers in front of seated people; TV far left and down; Barbie grounded</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -92,7 +92,7 @@
   #hypeFill { height:100%; width:0%; background:linear-gradient(90deg,#a6ff00,#00e676,#00e5ff); transition:width .6s ease; }
 
   /* ===== THE SPINNING STAND — gift-shop / glasses-rack carousel ===== */
-  #stand { position:absolute; left:auto; right:50px; bottom:100px; width:510px; height:400px; z-index:4; text-align:center; }
+  #stand { position:absolute; left:auto; right:90px; bottom:100px; width:510px; height:400px; z-index:4; text-align:center; }
   #stand .cap { display:inline-block; color:#ffe600; -webkit-text-fill-color:#ffe600; background:#050505; border:2px solid #00e5ff; box-shadow:0 0 18px rgba(0,229,255,.5); border-radius:999px;
     padding:9px 28px; font-size:24px; font-weight:900; letter-spacing:1px; position:relative; z-index:6; }
   #standScene { width:510px; height:320px; perspective:2200px; margin-top:6px; }
@@ -510,7 +510,7 @@
 
   /* ===== v40: no two women alike, co-host bar gone, stand on a table ===== */
   #cohost { display:none !important; }
-  #standTable { position:absolute; left:1400px; bottom:44px; width:420px; height:56px; z-index:3; pointer-events:none; }
+  #standTable { position:absolute; left:1360px; bottom:44px; width:420px; height:56px; z-index:3; pointer-events:none; }
   #standTable .ttop { position:absolute; top:0; left:0; width:280px; height:14px;
     background:linear-gradient(180deg,#6d4c2f,#3a2413); border:2px solid #d4af37; border-radius:8px; }
   #standTable .tleg { position:absolute; top:14px; left:202px; width:16px; height:30px;
@@ -1347,7 +1347,7 @@
     var el = makeManEl(cls); var blk = ["", "blink-b", "blink-c"][Math.floor(Math.random() * 3)]; if (blk) el.classList.add(blk);
     var targets = [2060];
     var manChair = -1;
-    if (Math.random() < 0.45){
+    if (Math.random() < 0.65){
       var fc = chairTaken.map(function(t, i){ return t ? -1 : i; }).filter(function(i){ return i >= 0; });
       if (fc.length){ manChair = fc[Math.floor(Math.random() * fc.length)]; chairTaken[manChair] = true; targets = [[215, 395, 1095, 1245][manChair]]; }
     }
@@ -1362,7 +1362,7 @@
   }
   setInterval(function(){
     men = men.filter(function(m){ return !m.dead; });
-    if (men.length < 2 && Math.random() < 0.35) spawnMan();
+    if (men.length < 3 && Math.random() < 0.35) spawnMan();
   }, 7000);
   setInterval(function(){
     var now = Date.now();
@@ -1537,7 +1537,7 @@
         }
       }
     }
-  }, 4000);
+  }, 2500);
 
   setInterval(function(){ if (lilState === "walk" && Math.random() < 0.7) lilSayMsg(LIL_LINES[Math.floor(Math.random() * LIL_LINES.length)], 4200); }, 26000);
   function handle(d){ if (!d) return;
