@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v108 — 3D bodies, front passing, chairs added, pole dancers grounded on the floor, TV on a wall mount, Barbie grounded and sized like the others</title>
+<title>Big Timmy — Pro Overlay v109 — crash fix: load-time ReferenceError removed, club people spawn and Barbie walks again</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -999,7 +999,7 @@
 
   /* ===== LIL TIMMY brain — patrol, jokes, tip dances, wheel pointing ===== */
   var lilEl = $("lilTimmy"), lilBubbleEl = $("lilBubble"), lilFlipEl = $("lilFlip");
-  var lilPoseTimers = []; lilEl.style.zIndex = ""; if (state === "walk" || state === "dance" || state === "wild" || state === "point" || state === "pole") lilEl.style.bottom = "26px"; var lilClimb = 0;
+  var lilPoseTimers = []; lilEl.style.zIndex = ""; lilEl.style.bottom = "26px"; var lilClimb = 0;
   var lilX = 120, lilDir = 1, lilState = "walk", lilStateUntil = 0, lilPauseUntil = 0, lilBubbleTimer = null;
   var lilTarget = 1200, lilTargetIdleUntil = 0, lilLineAt = Date.now(), lilWatchX = null, lilWatchAt = 0;
   var LIL_SPOTS = [90, 320, 560, 820, 1080, 1330, 1580];
