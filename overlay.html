@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v101 — One long couch on the left, right couch removed</title>
+<title>Big Timmy — Pro Overlay v102 — 3D bodies, front passing, chairs added, TV centred</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -128,7 +128,7 @@
   /* ===== BARBIE — runway girl (built-in co-host brain) ===== */
     #lilTimmy { position:absolute; bottom:52px; left:120px; width:120px; height:286px; z-index:46; pointer-events:none; transition:left .034s linear, bottom .25s ease; }
   #lilTimmy.moonwalk { bottom:104px; }
-  #lilBubble { position:absolute; bottom:266px; left:-58px; width:236px; background:#050505; color:#fff;
+  #lilBubble { position:absolute; bottom:266px; left:-58px; width:236px; z-index:70; background:#050505; color:#fff;
     border:3px solid #ff5c8a; border-radius:16px; box-shadow:0 0 20px rgba(255,92,138,.55);
     font-size:16px; font-weight:800; line-height:1.3; padding:9px 12px; text-align:center; }
   #lilBubble:after { content:""; position:absolute; left:50%; bottom:-14px; margin-left:-8px;
@@ -138,9 +138,9 @@
   .g-hair { position:absolute; top:0; left:21px; width:78px; height:164px; z-index:0;
     background:linear-gradient(180deg,#fffbe0,#ffe082 30%,#ffd54f 60%,#f9a825); border:3px solid #8a6d1f; border-radius:42px 42px 30px 30px; }
   .g-bangs { position:absolute; top:9px; left:32px; width:56px; height:23px; z-index:5;
-    background:linear-gradient(180deg,#fffbe0,#ffd54f); border:3px solid #8a6d1f; border-bottom-width:2px;
+    background:linear-gradient(90deg,#d4af37,#fffbe0 50%,#d4af37); border:3px solid #8a6d1f; border-bottom-width:2px;
     border-radius:50% 50% 46% 46% / 75% 75% 38% 38%; }
-  .g-head { position:absolute; top:14px; left:36px; width:48px; height:48px; background:linear-gradient(180deg,#ffd9ae,#f2bd8d);
+  .g-head { position:absolute; top:14px; left:36px; width:48px; height:48px; background:linear-gradient(90deg,#cf9257,#ffd9ae 32%,#ffedd3 50%,#ffd9ae 68%,#cf9257);
     border:2px solid #6b4f35; border-radius:50%; z-index:3; }
   .g-brow { position:absolute; top:14px; width:11px; height:3px; background:rgba(60,35,20,.75); border-radius:2px; z-index:6; transition:transform .3s; }
   .g-brow.l { left:9px; } .g-brow.r { left:28px; }
@@ -171,19 +171,19 @@
   .expr-wink .g-lips { width:18px; transform:rotate(-6deg); }
   .expr-wink .mmouth { transform:rotate(-5deg); }
   .g-neck { position:absolute; top:60px; left:54px; width:12px; height:12px; background:#f7cfa5; z-index:1; }
-  .g-torso { position:absolute; top:70px; left:40px; width:40px; height:34px; background:linear-gradient(180deg,#ffd9ae,#f2bd8d);
+  .g-torso { position:absolute; top:70px; left:40px; width:40px; height:34px; background:linear-gradient(90deg,#cf9257,#ffd9ae 32%,#ffedd3 50%,#ffd9ae 68%,#cf9257);
     border:2px solid #6b4f35; border-radius:14px 14px 8px 8px; z-index:2; overflow:hidden; }
   .g-bikini-top { position:absolute; top:5px; left:0; width:40px; height:16px; }
   .g-bikini-top:before,.g-bikini-top:after { content:""; position:absolute; top:0; width:17px; height:15px;
-    background:#ff2e7e; border:2px solid #c2185b; border-radius:50%; }
+    background:radial-gradient(circle at 35% 30%,#ff8fbf,#ff2e7e 55%,#b81257); border:2px solid #c2185b; border-radius:50%; }
   .g-bikini-top:before { left:1px; } .g-bikini-top:after { right:1px; }
-  .g-bottom { position:absolute; top:102px; left:35px; width:50px; height:21px; background:#ff2e7e;
+  .g-bottom { position:absolute; top:102px; left:35px; width:50px; height:21px; background:linear-gradient(90deg,#b81257,#ff2e7e 50%,#b81257);
     border:3px solid #111; border-radius:6px 6px 16px 16px; z-index:2; }
-  .g-arm { position:absolute; top:74px; width:11px; height:48px; background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #6b4f35;
+  .g-arm { position:absolute; top:74px; width:11px; height:48px; background:linear-gradient(90deg,#cf9257,#ffd9ae 32%,#ffedd3 50%,#ffd9ae 68%,#cf9257); border:2px solid #6b4f35;
     border-radius:8px; z-index:1; transform-origin:50% 6px; }
   .g-arm.left { left:25px; transform:rotate(16deg); }
   .g-arm.right { right:25px; transform:rotate(-16deg); }
-  .g-leg { position:absolute; top:121px; width:13px; height:64px; background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #6b4f35;
+  .g-leg { position:absolute; top:121px; width:13px; height:64px; background:linear-gradient(90deg,#cf9257,#ffd9ae 32%,#ffedd3 50%,#ffd9ae 68%,#cf9257); border:2px solid #6b4f35;
     border-radius:8px; transform-origin:50% 5px; }
   .g-leg.left { left:43px; } .g-leg.right { right:43px; }
   .g-leg:after { content:""; position:absolute; bottom:-8px; left:-5px; width:22px; height:9px;
@@ -208,6 +208,10 @@
   #lilTimmy.pointing .g-arm.right { transform:rotate(-155deg); }
   /* lounging on her bed */
   #lilTimmy.moonwalk #lilGuy { transform: rotate(-90deg) translateY(-4px); transform-origin: 58% 82%; }
+  .xflip, #lilFlip { position:relative; }
+  .xflip:after, #lilFlip:after { content:""; position:absolute; inset:0; z-index:9; pointer-events:none; border-radius:40px; background:radial-gradient(ellipse at 30% 12%, rgba(255,255,255,.22), rgba(255,255,255,0) 55%), linear-gradient(0deg, rgba(0,0,0,.14), rgba(0,0,0,0) 32%); }
+  .xgirl.turnFx .xflip, .xman.turnFx .mflip, #lilTimmy.turnFx #lilFlip { animation:turnSqueeze .18s ease-in-out; }
+  @keyframes turnSqueeze { 50% { transform:scaleX(.3); } }
   .heartPop { position:absolute; font-size:24px; z-index:57; pointer-events:none; }
   .bill { position:absolute; font-size:27px; z-index:56; pointer-events:none; }
   #lilTimmy.moonwalk .g-arm.right { transform:rotate(-150deg); }
@@ -225,7 +229,7 @@
     box-shadow:0 0 26px rgba(255,179,0,.65); }
   #lampProp:after { content:""; position:absolute; bottom:-4px; left:-11px; width:32px; height:9px;
     background:#4e342e; border-radius:50%; }
-  #poleProp { position:absolute; left:558px; bottom:48px; width:12px; height:470px; z-index:3;
+  #poleProp { position:absolute; left:648px; bottom:48px; width:12px; height:470px; z-index:3;
     background:linear-gradient(90deg,#9e9e9e,#ffffff 45%,#bdbdbd 60%,#757575); border-radius:6px;
     box-shadow:0 0 14px rgba(255,255,255,.35); }
   .poleX { position:absolute; bottom:48px; width:12px; height:470px; z-index:3;
@@ -279,10 +283,10 @@
   .xgirl.pole .g-arm.left { transform:rotate(-38deg); }
   .xgirl.pole .g-leg.left { transform:rotate(-62deg); }
   .xgirl.pole .g-leg.right { transform:rotate(14deg); }
-  .xgirl.brunette .g-hair { background:linear-gradient(180deg,#a06a42,#5d3a1a 60%,#3e2712); border-color:#2e1c0c; }
+  .xgirl.brunette .g-hair { background:linear-gradient(90deg,#3e2712,#a06a42 50%,#3e2712); border-color:#2e1c0c; }
   .xgirl.brunette .g-bangs { background:linear-gradient(180deg,#a06a42,#5d3a1a); border-color:#2e1c0c; }
-  .xgirl.blackhair .g-hair { background:linear-gradient(180deg,#55555e,#17171c 60%,#000000); border-color:#000000; }
-  .xgirl.blackhair .g-bangs { background:linear-gradient(180deg,#55555e,#17171c); border-color:#000000; }
+  .xgirl.blackhair .g-hair { background:linear-gradient(90deg,#000000,#55555e 50%,#000000); border-color:#000000; }
+  .xgirl.blackhair .g-bangs { background:linear-gradient(90deg,#000000,#55555e 50%,#000000); border-color:#000000; }
   .xgirl.red .g-bikini-top:before,.xgirl.red .g-bikini-top:after { background:#e53935; border-color:#8e1414; }
   .xgirl.red .g-bottom { background:#e53935; border-color:#5e0d0d; }
   .xgirl.teal .g-bikini-top:before,.xgirl.teal .g-bikini-top:after { background:#00bfa5; border-color:#00695c; }
@@ -292,7 +296,7 @@
 
   /* nude body + individual looks */
   .g-hips { position:absolute; top:100px; left:37px; width:46px; height:25px; z-index:1;
-    background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #6b4f35; border-radius:8px 8px 16px 16px; }
+    background:linear-gradient(90deg,#cf9257,#ffd9ae 32%,#ffedd3 50%,#ffd9ae 68%,#cf9257); border:2px solid #6b4f35; border-radius:8px 8px 16px 16px; }
   .g-nipples { display:none; position:absolute; top:13px; left:0; width:40px; height:10px; z-index:3; }
   .g-nipples:before,.g-nipples:after { content:""; position:absolute; top:0; width:7px; height:7px;
     border-radius:50%; background:#c96f6f; border:1px solid #8f4b4b; }
@@ -301,13 +305,13 @@
   .topless .g-bikini-top { display:none; }
   .topless .g-nipples { display:block; }
   .nude .g-nipples { display:block; }
-  .xgirl.redhead .g-hair { background:linear-gradient(180deg,#ffb199,#e64a19 55%,#bf360c); border-color:#6d1b00; }
+  .xgirl.redhead .g-hair { background:linear-gradient(90deg,#bf360c,#ff8a50 50%,#bf360c); border-color:#6d1b00; }
   .xgirl.redhead .g-bangs { background:linear-gradient(180deg,#ffb199,#e64a19); border-color:#6d1b00; }
-  .xgirl.platinum .g-hair { background:linear-gradient(180deg,#ffffff,#e0e0e0 55%,#bdbdbd); border-color:#757575; }
+  .xgirl.platinum .g-hair { background:linear-gradient(90deg,#bdbdbd,#ffffff 50%,#bdbdbd); border-color:#757575; }
   .xgirl.platinum .g-bangs { background:linear-gradient(180deg,#ffffff,#e0e0e0); border-color:#757575; }
   .xgirl.hair-short .g-hair { height:98px; border-radius:42px 42px 18px 18px; }
-  .xgirl.fair .g-head,.xgirl.fair .g-torso,.xgirl.fair .g-arm,.xgirl.fair .g-leg,.xgirl.fair .g-hips { background:linear-gradient(180deg,#ffe3c2,#f7cfa5); }
-  .xgirl.deep .g-head,.xgirl.deep .g-torso,.xgirl.deep .g-arm,.xgirl.deep .g-leg,.xgirl.deep .g-hips { background:linear-gradient(180deg,#b07a45,#8d5a2b); border-color:#4a2c14; }
+  .xgirl.fair .g-head,.xgirl.fair .g-torso,.xgirl.fair .g-arm,.xgirl.fair .g-leg,.xgirl.fair .g-hips { background:linear-gradient(90deg,#f2bd8d,#ffe3c2 35%,#fff3e2 50%,#ffe3c2 65%,#f2bd8d); }
+  .xgirl.deep .g-head,.xgirl.deep .g-torso,.xgirl.deep .g-arm,.xgirl.deep .g-leg,.xgirl.deep .g-hips { background:linear-gradient(90deg,#6e4423,#b07a45 32%,#cf9a5f 50%,#b07a45 68%,#6e4423); border-color:#4a2c14; }
   .xgirl.deep .g-nipples:before,.xgirl.deep .g-nipples:after { background:#7a3b2e; border-color:#4a2118; }
   .xgirl.brunette .g-leg:after { background:#e53935; }
   .xgirl.blackhair .g-leg:after { background:#00bfa5; }
@@ -327,14 +331,14 @@
   .xgirl.fair .g-bust:before,.xgirl.fair .g-bust:after { background:radial-gradient(circle at 50% 32%, #ffedd6, #f7cfa5 72%); }
   .xgirl.tan .g-bust:before,.xgirl.tan .g-bust:after { background:radial-gradient(circle at 50% 32%, #eec39c, #d69f66 72%); }
   .xgirl.deep .g-bust:before,.xgirl.deep .g-bust:after { background:radial-gradient(circle at 50% 32%, #c98d55, #8d5a2b 72%); border-color:#4a2c14; }
-  .xgirl.purplehair .g-hair { background:linear-gradient(180deg,#ce93d8,#7b1fa2 60%,#4a105e); border-color:#38074d; }
-  .xgirl.purplehair .g-bangs { background:linear-gradient(180deg,#ce93d8,#7b1fa2); border-color:#38074d; }
+  .xgirl.purplehair .g-hair { background:linear-gradient(90deg,#4a105e,#ce93d8 50%,#4a105e); border-color:#38074d; }
+  .xgirl.purplehair .g-bangs { background:linear-gradient(90deg,#4a105e,#ce93d8 50%,#4a105e); border-color:#38074d; }
   .xgirl.purplehair .g-leg:after { background:#ba68c8; }
   /* ===== guys who walk in and tip the dancers ===== */
   .xman { position:absolute; bottom:52px; left:-200px; width:110px; height:250px; z-index:44; pointer-events:none; }
   .xman .mflip { position:absolute; bottom:0; left:0; width:110px; height:205px; transform-origin:50% 100%; }
   .xman .mhead { position:absolute; top:0; left:35px; width:40px; height:42px; z-index:3;
-    background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #5d4126; border-radius:45% 45% 48% 48%; }
+    background:linear-gradient(90deg,#cf9257,#ffd9ae 32%,#ffedd3 50%,#ffd9ae 68%,#cf9257); border:2px solid #5d4126; border-radius:45% 45% 48% 48%; }
   .xman .mcap { position:absolute; top:-7px; left:31px; width:48px; height:18px; z-index:4;
     background:#263238; border:2px solid #10181c; border-radius:16px 16px 4px 4px; }
   .xman.cap-red .mcap { background:#b71c1c; border-color:#5d0d0d; }
@@ -351,7 +355,7 @@
   .xman.shirt-blue .mtorso { background:linear-gradient(180deg,#1565c0,#0d3870); }
   .xman.shirt-green .mtorso { background:linear-gradient(180deg,#2e7d32,#17471a); }
   .xman .marm { position:absolute; top:50px; width:13px; height:58px; z-index:1;
-    background:linear-gradient(180deg,#ffd9ae,#f2bd8d); border:2px solid #5d4126; border-radius:8px; transform-origin:50% 6px; }
+    background:linear-gradient(90deg,#cf9257,#ffd9ae 32%,#ffedd3 50%,#ffd9ae 68%,#cf9257); border:2px solid #5d4126; border-radius:8px; transform-origin:50% 6px; }
   .xman .marm.left { left:17px; transform:rotate(10deg); }
   .xman .marm.right { right:17px; transform:rotate(-10deg); }
   .xman.walk .marm.left { animation: lilSwing .3s ease-in-out infinite alternate; }
@@ -367,12 +371,12 @@
   .xman.walk .mleg.left { animation: mStep .3s ease-in-out infinite alternate; }
   .xman.walk .mleg.right { animation: mStep .3s ease-in-out infinite alternate-reverse; }
   @keyframes mStep { from{ transform:rotate(15deg);} to{ transform:rotate(-17deg);} }
-  .xman.deep .mhead,.xman.deep .marm { background:linear-gradient(180deg,#b07a45,#8d5a2b); border-color:#4a2c14; }
+  .xman.deep .mhead,.xman.deep .marm { background:linear-gradient(90deg,#6e4423,#b07a45 32%,#cf9a5f 50%,#b07a45 68%,#6e4423); border-color:#4a2c14; }
   @keyframes legBob { from { transform:translateY(0); } to { transform:translateY(2px); } }
   @keyframes throwArm { 0%,100% { transform:rotate(-118deg); } 50% { transform:rotate(-168deg); } }
 
 
-  .xbubble { position:absolute; bottom:262px; left:50%; transform:translateX(-50%); max-width:210px; z-index:60;
+  .xbubble { position:absolute; bottom:262px; left:50%; transform:translateX(-50%); max-width:210px; z-index:70;
     background:rgba(10,10,14,.92); border:2px solid #ff2ea6; color:#fff; border-radius:14px;
     padding:6px 10px; font-size:14px; font-weight:700; text-align:center; opacity:0; transition:opacity .25s; pointer-events:none; }
   .xbubble.show { opacity:1; }
@@ -495,7 +499,7 @@
   #sectional:before,#sectional:after { content:""; position:absolute; bottom:34px; width:26px; height:58px;
     background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:10px; z-index:2; }
   #sectional:before { left:-16px; } #sectional:after { right:-16px; }
-  .mbubble { position:absolute; bottom:262px; left:50%; transform:translateX(-50%); max-width:210px; z-index:60;
+  .mbubble { position:absolute; bottom:262px; left:50%; transform:translateX(-50%); max-width:210px; z-index:70;
     background:rgba(10,10,14,.92); border:2px solid #ffd54a; color:#fff; border-radius:14px;
     padding:6px 10px; font-size:14px; font-weight:700; text-align:center; opacity:0; transition:opacity .25s; pointer-events:none; }
   .mbubble.show { opacity:1; }
@@ -629,7 +633,7 @@
   #tvStand .tsPost { position:absolute; left:0; top:0; width:14px; height:100%; background:linear-gradient(90deg,#101014,#4a4a55 45%,#c9c9d4 50%,#4a4a55 55%,#101014); border-radius:6px; box-shadow:0 0 10px rgba(0,0,0,.6); }
   #tvStand .tsBase { display:none; position:absolute; bottom:-4px; left:-36px; width:86px; height:15px; border-radius:50%; background:radial-gradient(ellipse at 50% 35%, #3c3c46, #101014 75%); box-shadow:0 4px 8px rgba(0,0,0,.6); }
   #tvStand .tsMount { position:absolute; top:-6px; left:-13px; width:40px; height:16px; border-radius:4px; background:linear-gradient(180deg,#3c3c46,#141418); }
-  #clubTV { position:absolute; left:40px; bottom:312px; width:440px; height:128px; z-index:42; pointer-events:none; text-align:center; }
+  #clubTV { position:absolute; left:157px; bottom:312px; width:440px; height:128px; z-index:42; pointer-events:none; text-align:center; }
   #clubTV .tvScreen { position:relative; width:440px; height:92px; margin:0 auto; overflow:hidden;
     background:linear-gradient(160deg,#0b2a1a,#14532d 55%,#0b2a1a); border:4px solid #111111; border-radius:10px;
     box-shadow:0 0 26px rgba(0,229,255,.35), 0 12px 22px rgba(0,0,0,.55); }
@@ -1102,8 +1106,8 @@
   var POLE_LINES = ["Pole time, boys \uD83D\uDC83", "Watch Barbie work the pole \uD83D\uDE18", "This pole isn't going to dance itself."];
   var lilPolePending = 0;
   function lilGoPole(ms){
-    if (Math.abs(lilX - 508) < 24){ lilX = 508; lilSetState("pole", ms || 8000); }
-    else { lilPolePending = ms || 8000; lilDir = (508 > lilX) ? 1 : -1; lilSetState("walk", 0); }
+    if (Math.abs(lilX - 598) < 24){ lilX = 508; lilSetState("pole", ms || 8000); }
+    else { lilPolePending = ms || 8000; lilDir = (598 > lilX) ? 1 : -1; lilSetState("walk", 0); }
   }
   setInterval(function(){
     if (Date.now() > lilStateUntil && lilState === "walk" && Math.random() < 0.35){
@@ -1123,14 +1127,14 @@
     var now = Date.now();
     if (now < lilStateUntil) {
       if (lilState === "moonwalk") { lilX -= lilDir * 2.0; }
-      if (lilState === "pole") { lilClimb += 0.028; lilX = 508 + Math.sin(lilClimb) * 56; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = Math.cos(lilClimb) < 0 ? "43" : "47"; lilEl.style.bottom = (52 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 18) + "px"; }
+      if (lilState === "pole") { lilClimb += 0.028; lilX = 598 + Math.sin(lilClimb) * 56; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = "47"; lilEl.style.bottom = (52 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 18) + "px"; }
     } else {
       if (lilState !== "walk") lilSetState("walk", 0);
       /* v91 stuck watchdog: walk-state, not idling/paused, moved <10px in 4s -> fresh destination */
       if (lilWatchX === null){ lilWatchX = lilX; lilWatchAt = now; }
       else if (Math.abs(lilX - lilWatchX) >= 10){ lilWatchX = lilX; lilWatchAt = now; }
       else if (!lilPolePending && now >= lilTargetIdleUntil && now >= lilPauseUntil && now - lilWatchAt > 4000){ lilWatchAt = now; lilWatchX = lilX; lilTarget = lilNewTarget(); }
-      var lilDest = lilPolePending ? 508 : lilTarget;
+      var lilDest = lilPolePending ? 598 : lilTarget;
       if (!lilPolePending && now < lilTargetIdleUntil) {
         lilEl.classList.remove("walking");
       } else if (now < lilPauseUntil) {
@@ -1147,15 +1151,15 @@
     }
     if (lilX > 1750) { lilX = 1750; lilTarget = lilNewTarget(); }
     if (lilX < 30) { lilX = 30; lilTarget = lilNewTarget(); }
-    if (lilPolePending && Math.abs(lilX - 508) < 16){ lilX = 508; lilSetState("pole", lilPolePending); lilPolePending = 0; }
+    if (lilPolePending && Math.abs(lilX - 598) < 16){ lilX = 508; lilSetState("pole", lilPolePending); lilPolePending = 0; }
     lilEl.style.left = lilX + "px";
     /* v91: Barbie passes BEHIND stationary people — z drops while a stationary person is within 70px; walk state only, pole z logic untouched */
-    if (lilState === "walk") lilEl.style.zIndex = stationaryBlocker(lilX, null) ? "43" : "";
+    if (lilState === "walk") lilEl.style.zIndex = "";
     var bOff = -58, bW = lilBubbleEl.offsetWidth || 262;
     if (lilX + bOff < 8) bOff = 8 - lilX;
     if (lilX + bOff + bW > 1912) bOff = 1912 - bW - lilX;
     lilBubbleEl.style.left = bOff + "px";
-    lilFlipEl.style.transform = "scale(" + (lilDir * 1.36) + ", 1.36)";
+    var lilPs = (lilState === "pole") ? (1 + Math.cos(lilClimb) * 0.07) : 1; lilFlipEl.style.transform = "scale(" + (lilDir * 1.36 * lilPs) + ", " + (1.36 * lilPs) + ")"; if (lilEl._ld !== undefined && lilEl._ld !== lilDir && lilState === "walk"){ lilEl.classList.add("turnFx"); setTimeout(function(){ lilEl.classList.remove("turnFx"); }, 190); } lilEl._ld = lilDir;
     var lilSh = document.getElementById("lilShadow");
     if (lilSh){ var lb = parseFloat(lilEl.style.bottom || "52") - 52; if (isNaN(lb) || lb < 0) lb = 0;
       lilSh.style.left = (lilX + 12) + "px";
@@ -1229,7 +1233,7 @@
     if (self && lilState !== "walk" && Math.abs(lilX - x) < 70) return { x: lilX, barbie: true };
     return null;
   }
-  var girls = [], girlVariants = [ { cls: "brunette bikini acc-necklace", s: 1.22 }, { cls: "blackhair topless tan bust-big acc-earrings", s: 1.34 }, { cls: "redhead nude fair hair-bob bust-small", s: 1.18 }, { cls: "platinum bikini bust-big hair-curly", s: 1.27 }, { cls: "blackhair nude deep hair-long build-curvy", s: 1.31 }, { cls: "purplehair topless fair hair-pony", s: 1.24 }, { cls: "auburn bikini tan bust-small hair-bob build-slim", s: 1.2 }, { cls: "pinkhair nude acc-necklace", s: 1.26 } ];
+  var girls = [], girlVariants = [ { cls: "brunette bikini acc-necklace", s: 1.26 }, { cls: "blackhair topless tan bust-big acc-earrings", s: 1.34 }, { cls: "redhead nude fair hair-bob bust-small", s: 1.24 }, { cls: "platinum bikini bust-big hair-curly", s: 1.27 }, { cls: "blackhair nude deep hair-long build-curvy", s: 1.31 }, { cls: "purplehair topless fair hair-pony", s: 1.24 }, { cls: "auburn bikini tan bust-small hair-bob build-slim", s: 1.25 }, { cls: "pinkhair nude acc-necklace", s: 1.26 } ];
   function makeGirlEl(variant){
     var wrap = document.createElement("div"); wrap.className = "xgirl " + variant;
     wrap.innerHTML = '<div class="xbubble"></div><div class="xflip"><div class="xguy">'
@@ -1247,7 +1251,7 @@
     var free = [100].filter(function(x){ return taken.indexOf(x) < 0; });
     return free.length ? free[Math.floor(Math.random() * free.length)] : -1;
   }
-  var ROAM_SPOTS = [90, 300, 520, 760, 980, 1200, 1420, 1580];
+  var ROAM_SPOTS = [90, 300, 520, 760, 980, 1080, 1180, 1240];
   function girlRoamSpot(g){ var s; do { s = ROAM_SPOTS[Math.floor(Math.random() * ROAM_SPOTS.length)]; } while (Math.abs(s - g.x) < 220); return s; }
   function girlNext(g){
     if (Math.random() < 0.45) return false;
@@ -1304,7 +1308,7 @@
         /* v91 stuck watchdog: walk-state, not leaving, not in intentional roam idle, moved <10px in 4s -> pass behind + fresh roam target */
         if (g.watchX === undefined){ g.watchX = g.x; g.watchAt = now; }
         else if (Math.abs(g.x - g.watchX) >= 10){ g.watchX = g.x; g.watchAt = now; }
-        else if (!g.leaving && now - g.watchAt > 4000 && !(now < (g.roamIdleUntil || 0))){ g.watchAt = now; g.watchX = g.x; g.behindUntil = now + 1200; g.backLaneUntil = now + 1200; if (g.roam && g.chairI < 0 && g.poleX < 0) g.targetX = girlRoamSpot(g); }
+        else if (!g.leaving && now - g.watchAt > 4000 && !(now < (g.roamIdleUntil || 0))){ g.watchAt = now; g.watchX = g.x; if (g.roam && g.chairI < 0 && g.poleX < 0) g.targetX = girlRoamSpot(g); }
         var dest = null;
         if (g.leaving) dest = -260;
         else if (g.chairI >= 0 && !g.didChair) dest = g.chairX;
@@ -1320,7 +1324,7 @@
           } else {
             var blk = g.leaving ? null : crowdBlocker(g.x + g.dir * 2, g);
             var sblk = g.leaving ? null : stationaryBlocker(g.x + g.dir * 2, g);
-            if (sblk && !blk){ g.behindUntil = now + 900; g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
+            if (sblk && !blk){ g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
             else if (!blk){ g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
             else if (blk.dir !== g.dir){ g.backLaneUntil = now + 900; g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
             else { if (!g.waitSince) g.waitSince = now; if (now - g.waitSince > 2500){ g.backLaneUntil = now + 1200; g.x += g.dir * (g.speed || 2.0); gMoving = true; } }
@@ -1328,7 +1332,7 @@
         }
         if (gMoving) g.el.classList.add("walk"); else g.el.classList.remove("walk");
         if (!g.leaving){ if (g.x < 30){ g.x = 30; if (g.roam) g.targetX = girlRoamSpot(g); } if (g.x > 1660){ g.x = 1660; if (g.roam) g.targetX = girlRoamSpot(g); } }
-        if (Math.random() < 0.004 && g.chairI < 0 && g.poleX < 0 && Math.abs(g.x - 100) > 170 && Math.abs(g.x - 508) > 170){ g.state = "react"; g.until = now + 6000 + Math.random() * 5000; g.el.classList.remove("walk"); g.el.classList.add("dance"); }
+        if (Math.random() < 0.004 && g.chairI < 0 && g.poleX < 0 && Math.abs(g.x - 100) > 170 && Math.abs(g.x - 598) > 170){ g.state = "react"; g.until = now + 6000 + Math.random() * 5000; g.el.classList.remove("walk"); g.el.classList.add("dance"); }
         else if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + (g.sitMs || 7000); g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting", Math.random() < 0.5 ? "sit-a" : "sit-b"); g.el.style.zIndex = "44"; g.el.style.bottom = "11px"; }
         else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 60000 + Math.random() * 30000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); if (g.shadow) g.shadow.remove(); }
@@ -1341,7 +1345,7 @@
         var ph = g.climb;
         g.x = (g.poleX + 50) - 55 + Math.sin(ph) * 58;
         g.dir = Math.cos(ph) >= 0 ? 1 : -1;
-        g.el.style.zIndex = Math.cos(ph) < 0 ? "43" : "47";
+        g.el.style.zIndex = "47";
         g.el.style.bottom = (52 + (Math.sin(ph * 0.7) * 0.5 + 0.5) * 18) + "px";
         if (now > g.until){ if (Math.random() < 0.55){ for (var mi = 0; mi < men.length; mi++){ var mm = men[mi]; if (!mm.dead && (mm.state === "sit" || mm.state === "stand") && Math.abs(mm.x - g.x) < 700){ throwBill(mm.x + 55, g.x + 55); break; } } } g.poleX = -1; g.el.classList.remove("pole"); g.el.style.bottom = "52px"; if (!g.didDance && Math.random() < 0.5){ g.didDance = true; g.leaveAfter = true; g.state = "react"; g.until = now + 6000 + Math.random() * 3000; g.el.classList.add("dance"); } else { g.state = "walk"; g.el.classList.add("walk"); if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = ""; } } }
       }
@@ -1350,7 +1354,7 @@
         g.shadow.style.left = (g.x + 12) + "px"; g.shadow.style.bottom = frontLane ? "20px" : "40px";
         g.shadow.style.opacity = String(Math.max(0.15, 0.7 - gl2 / 700));
         g.shadow.style.transform = "scaleX(" + Math.max(0.55, 1 - gl2 / 900) + ")"; }
-      var gs = g.scale * (frontLane ? 1.12 : 1); g.flip.style.transform = "scale(" + (g.dir * gs) + ", " + gs + ")";
+      var gs = g.scale * (frontLane ? 1.12 : 1) * (g.state === "pole" ? (1 + Math.cos(g.climb || 0) * 0.07) : 1); if (g.lastDir !== undefined && g.lastDir !== g.dir && g.state === "walk"){ g.el.classList.add("turnFx"); setTimeout(function(){ g.el.classList.remove("turnFx"); }, 190); } g.lastDir = g.dir; g.flip.style.transform = "scale(" + (g.dir * gs) + ", " + gs + ")";
     });
   }, 30);
 
@@ -1428,13 +1432,13 @@
       }
       m.el.style.left = m.x + "px";
       if (m.shadow){ m.shadow.style.left = (m.x + 8) + "px"; m.shadow.style.bottom = (m.state === "walk") ? "20px" : "40px"; }
-      var msc = m.scale * ((m.state === "walk") ? 1.12 : 1); m.flip.style.transform = "scale(" + (m.dir * msc) + ", " + msc + ")";
+      var msc = m.scale * ((m.state === "walk") ? 1.12 : 1); if (m.lastDir !== undefined && m.lastDir !== m.dir && m.state === "walk"){ m.el.classList.add("turnFx"); setTimeout(function(){ m.el.classList.remove("turnFx"); }, 190); } m.lastDir = m.dir; m.flip.style.transform = "scale(" + (m.dir * msc) + ", " + msc + ")";
     });
   }, 30);
   setTimeout(function(){ spawnGirl({ cls: "blackhair nude deep hair-long build-curvy", s: 1.31 }); }, 1500);
   setTimeout(function(){ spawnGirl(); }, 3000);
   setTimeout(function(){ spawnGirl(); }, 9000);
-  setTimeout(function(){ spawnGirl({ cls: "redhead nude fair hair-bob bust-small", s: 1.18 }); }, 20000);
+  setTimeout(function(){ spawnGirl({ cls: "redhead nude fair hair-bob bust-small", s: 1.24 }); }, 20000);
 
 
   /* ===== the party girls react to chat too, each with her own bubble ===== */
@@ -1445,7 +1449,7 @@
         if (Math.abs(a.x - b.x) < 85){ var mv = (b.state === "walk" || b.state === "react") ? b : a; if (mv.state === "react"){ mv.state = "walk"; mv.el.classList.remove("pose", "dance"); mv.el.classList.add("walk"); } var ox = (mv === b) ? a.x : b.x; if (mv.chairI < 0 && mv.poleX < 0) mv.dir = mv.x < ox ? -1 : 1; else mv.dir = mv.x < ox ? -1 : 1; } }
     }
   }, 600);
-  setInterval(function(){ girls.forEach(function(g){ if (g.dead || g.state !== "walk") return; men.forEach(function(m){ if (m.dead || m.state === "walk") return; if (Math.abs(g.x - m.x) < 80) g.behindUntil = Date.now() + 900; /* v91: was a 14px teleport pop — now she just passes behind him (shared stationary rule) */ }); }); }, 700);
+  setInterval(function(){ girls.forEach(function(g){ if (g.dead || g.state !== "walk") return; men.forEach(function(m){ if (m.dead || m.state === "walk") return; if (Math.abs(g.x - m.x) < 80) g.x += (g.x < m.x ? -6 : 6); /* v91: was a 14px teleport pop — now she just passes behind him (shared stationary rule) */ }); }); }, 700);
   var DUO_LINES = ["Love your outfit, girl!", "You are killing it tonight!", "Dance with me!", "We run this stage!", "Shake it, sister!"];
   var MAN_WATCH = ["\uD83D\uDD25\uD83D\uDD25\uD83D\uDD25", "Take my money!", "Damn, girl!", "Encore!", "You are a star!"];
   var BARBIE_TO_GIRLS = ["Work it, girl!", "That is my girl!", "Stage looks good on you!", "Get it, gorgeous!"];
@@ -1589,5 +1593,7 @@
   function fmt(s){ var m = Math.floor(s/60), sec = s % 60; return (m<10?"0"+m:""+m) + ":" + (sec<10?"0"+sec:""+sec); }
   setInterval(function(){ elapsed += 1; timerEl.textContent = fmt(elapsed); }, 1000);
 </script>
+<div class="clubChair chair-red" style="left:1108px"><div class="cback"></div><div class="cseat"></div></div>
+<div class="clubChair chair-teal" style="left:1258px"><div class="cback"></div><div class="cseat"></div></div>
 </body>
 </html>
