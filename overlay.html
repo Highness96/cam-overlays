@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v114 — walkers pass IN FRONT of seated people and wait outside lap dances (clear space, no crossing); lap dances seated-only; prize stand enlarged; TV far left and down; Barbie grounded</title>
+<title>Big Timmy — Pro Overlay v115 — pole dances centred on the pole with a wide swing and a side-on turn at the crossing, so the pole stays visible at her side; walkers in front of seated people, clear space at lap dances; prize stand enlarged; TV far left and down; Barbie grounded</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -1074,7 +1074,7 @@
     var now = Date.now();
     if (now < lilStateUntil) {
       if (lilState === "moonwalk") { lilX -= lilDir * 2.0; }
-      if (lilState === "pole") { lilClimb += 0.028; lilX = 840 + Math.sin(lilClimb) * 56; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = "47"; lilEl.style.bottom = (26 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 10) + "px"; }
+      if (lilState === "pole") { lilClimb += 0.028; lilX = 840 + Math.sin(lilClimb) * 84; lilDir = Math.cos(lilClimb) >= 0 ? 1 : -1; lilEl.style.zIndex = "47"; lilEl.style.bottom = (26 + (Math.sin(lilClimb * 0.7) * 0.5 + 0.5) * 10) + "px"; }
     } else {
       if (lilState !== "walk") lilSetState("walk", 0);
       /* v91 stuck watchdog: walk-state, not idling/paused, moved <10px in 4s -> fresh destination */
@@ -1098,7 +1098,7 @@
     }
     if (lilX > 1750) { lilX = 1750; lilTarget = lilNewTarget(); }
     if (lilX < 30) { lilX = 30; lilTarget = lilNewTarget(); }
-    if (lilPolePending && Math.abs(lilX - 840) < 16){ lilX = 840; lilSetState("pole", lilPolePending); lilPolePending = 0; }
+    if (lilPolePending && Math.abs(lilX - 840) < 16){ lilX = 840; lilClimb = 0; lilSetState("pole", lilPolePending); lilPolePending = 0; }
     lilEl.style.left = lilX + "px";
     /* v91: Barbie passes BEHIND stationary people — z drops while a stationary person is within 70px; walk state only, pole z logic untouched */
     if (lilState === "walk") lilEl.style.zIndex = "";
@@ -1106,7 +1106,7 @@
     if (lilX + bOff < 8) bOff = 8 - lilX;
     if (lilX + bOff + bW > 1912) bOff = 1912 - bW - lilX;
     lilBubbleEl.style.left = bOff + "px";
-    var lilPs = (lilState === "pole") ? (1 + Math.cos(lilClimb) * 0.07) : 1; lilFlipEl.style.transform = "scale(" + (lilDir * 1.28 * lilPs) + ", " + (1.28 * lilPs) + ")"; if (lilEl._ld !== undefined && lilEl._ld !== lilDir && lilState === "walk"){ lilEl.classList.add("turnFx"); setTimeout(function(){ lilEl.classList.remove("turnFx"); }, 190); } lilEl._ld = lilDir;
+    var lilPs = (lilState === "pole") ? (1 + Math.cos(lilClimb) * 0.07) : 1; var lilSq = 1; if (lilState === "pole"){ var lasn = Math.abs(Math.sin(lilClimb)); if (lasn < 0.55) lilSq = 0.5 + 0.5 * (lasn / 0.55); } lilFlipEl.style.transform = "scale(" + (lilDir * 1.28 * lilPs * lilSq) + ", " + (1.28 * lilPs) + ")"; if (lilEl._ld !== undefined && lilEl._ld !== lilDir && lilState === "walk"){ lilEl.classList.add("turnFx"); setTimeout(function(){ lilEl.classList.remove("turnFx"); }, 190); } lilEl._ld = lilDir;
     var lilSh = document.getElementById("lilShadow");
     if (lilSh){ var lb = parseFloat(lilEl.style.bottom || "52") - 52; if (isNaN(lb) || lb < 0) lb = 0;
       lilSh.style.left = (lilX + 12) + "px";
@@ -1295,7 +1295,7 @@
         if (!g.leaving){ if (g.x < 30){ g.x = 30; if (g.roam) g.targetX = girlRoamSpot(g); } if (g.x > 1660){ g.x = 1660; if (g.roam) g.targetX = girlRoamSpot(g); } }
         if (Math.random() < 0.004 && g.chairI < 0 && g.poleX < 0 && Math.abs(g.x - 300) > 170 && Math.abs(g.x - 840) > 170 && !lapCrowded(g.x, g)){ g.state = "react"; g.until = now + 6000 + Math.random() * 5000; g.el.classList.remove("walk"); g.el.classList.add("dance"); }
         else if (g.chairI >= 0 && !g.didChair && Math.abs(g.x - g.chairX) < 6){ g.state = "chair"; g.until = now + (g.sitMs || 7000); g.didChair = true; g.el.classList.remove("walk"); g.el.classList.add("sitting", Math.random() < 0.5 ? "sit-a" : "sit-b"); g.el.style.zIndex = "44"; g.el.style.bottom = "11px"; }
-        else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.until = now + 60000 + Math.random() * 30000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
+        else if (!g.didPole && g.poleX >= 0 && Math.abs(g.x - g.poleX) < 6){ g.state = "pole"; g.climb = 0.75; g.until = now + 60000 + Math.random() * 30000; g.didPole = true; g.el.classList.remove("walk"); g.el.classList.add("pole"); }
         if (g.x < -220 || g.x > 2000){ g.dead = true; g.el.remove(); if (g.shadow) g.shadow.remove(); }
       } else if (g.state === "chair"){
         if (now > g.until){ if (g.chairI >= 0){ chairTaken[g.chairI] = false; g.chairI = -1; } g.el.classList.remove("sitting", "sit-a", "sit-b"); g.el.style.zIndex = ""; g.el.style.bottom = "26px"; if (!g.didDance && Math.random() < 0.65 && !lapCrowded(g.x, g)){ g.didDance = true; g.leaveAfter = true; g.state = "react"; g.until = now + 7000 + Math.random() * 4000; g.el.classList.add("dance"); } else { g.state = "walk"; g.el.classList.add("walk"); if (!girlNext(g)){ g.dir = -1; g.leaving = true; g.el.style.zIndex = ""; } } }
@@ -1304,7 +1304,7 @@
       } else if (g.state === "pole"){
         g.climb = (g.climb || 0) + 0.03;
         var ph = g.climb;
-        g.x = (g.poleX + 50) - 55 + Math.sin(ph) * 58;
+        g.x = (g.poleX - 60) + Math.sin(ph) * 88;
         g.dir = Math.cos(ph) >= 0 ? 1 : -1;
         g.el.style.zIndex = "47";
         g.el.style.bottom = (26 + (Math.sin(ph * 0.7) * 0.5 + 0.5) * 10) + "px";
@@ -1315,7 +1315,7 @@
         g.shadow.style.left = (g.x + 12) + "px"; g.shadow.style.bottom = (frontLane || g.state === "pole") ? "20px" : "40px";
         g.shadow.style.opacity = String(Math.max(0.15, 0.7 - gl2 / 700));
         g.shadow.style.transform = "scaleX(" + Math.max(0.55, 1 - gl2 / 900) + ")"; }
-      var gs = g.scale * (frontLane ? 1.12 : 1) * (g.state === "pole" ? (1 + Math.cos(g.climb || 0) * 0.07) : 1); if (g.lastDir !== undefined && g.lastDir !== g.dir && g.state === "walk"){ g.el.classList.add("turnFx"); setTimeout(function(){ g.el.classList.remove("turnFx"); }, 190); } g.lastDir = g.dir; g.flip.style.transform = "scale(" + (g.dir * gs) + ", " + gs + ")";
+      var gs = g.scale * (frontLane ? 1.12 : 1) * (g.state === "pole" ? (1 + Math.cos(g.climb || 0) * 0.07) : 1); var psq = 1; if (g.state === "pole"){ var asn = Math.abs(Math.sin(g.climb || 0)); if (asn < 0.55) psq = 0.5 + 0.5 * (asn / 0.55); } if (g.lastDir !== undefined && g.lastDir !== g.dir && g.state === "walk"){ g.el.classList.add("turnFx"); setTimeout(function(){ g.el.classList.remove("turnFx"); }, 190); } g.lastDir = g.dir; g.flip.style.transform = "scale(" + (g.dir * gs * psq) + ", " + gs + ")";
     });
   }, 30);
 
