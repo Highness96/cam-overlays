@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v116 — lap dances happen more often (more men take seats, up to 3 men in the club, quicker match-ups); prize stand shifted left so its cards clear the right edge; pole dances centred with the pole at her side; walkers in front of seated people; TV far left and down; Barbie grounded</title>
+<title>Big Timmy — Pro Overlay v117 — poles are solid: Barbie walks BEHIND both poles instead of covering them, and the pole-dance side-on turn is stronger so the pole stays visible at her side through the crossing; lap dances happen more often; prize stand clears the right edge; TV far left and down</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -1101,12 +1101,12 @@
     if (lilPolePending && Math.abs(lilX - 840) < 16){ lilX = 840; lilClimb = 0; lilSetState("pole", lilPolePending); lilPolePending = 0; }
     lilEl.style.left = lilX + "px";
     /* v91: Barbie passes BEHIND stationary people — z drops while a stationary person is within 70px; walk state only, pole z logic untouched */
-    if (lilState === "walk") lilEl.style.zIndex = "";
+    if (lilState === "walk") lilEl.style.zIndex = "45";
     var bOff = -58, bW = lilBubbleEl.offsetWidth || 262;
     if (lilX + bOff < 8) bOff = 8 - lilX;
     if (lilX + bOff + bW > 1912) bOff = 1912 - bW - lilX;
     lilBubbleEl.style.left = bOff + "px";
-    var lilPs = (lilState === "pole") ? (1 + Math.cos(lilClimb) * 0.07) : 1; var lilSq = 1; if (lilState === "pole"){ var lasn = Math.abs(Math.sin(lilClimb)); if (lasn < 0.55) lilSq = 0.5 + 0.5 * (lasn / 0.55); } lilFlipEl.style.transform = "scale(" + (lilDir * 1.28 * lilPs * lilSq) + ", " + (1.28 * lilPs) + ")"; if (lilEl._ld !== undefined && lilEl._ld !== lilDir && lilState === "walk"){ lilEl.classList.add("turnFx"); setTimeout(function(){ lilEl.classList.remove("turnFx"); }, 190); } lilEl._ld = lilDir;
+    var lilPs = (lilState === "pole") ? (1 + Math.cos(lilClimb) * 0.07) : 1; var lilSq = 1; if (lilState === "pole"){ var lasn = Math.abs(Math.sin(lilClimb)); if (lasn < 0.8) lilSq = 0.42 + 0.58 * (lasn / 0.8); } lilFlipEl.style.transform = "scale(" + (lilDir * 1.28 * lilPs * lilSq) + ", " + (1.28 * lilPs) + ")"; if (lilEl._ld !== undefined && lilEl._ld !== lilDir && lilState === "walk"){ lilEl.classList.add("turnFx"); setTimeout(function(){ lilEl.classList.remove("turnFx"); }, 190); } lilEl._ld = lilDir;
     var lilSh = document.getElementById("lilShadow");
     if (lilSh){ var lb = parseFloat(lilEl.style.bottom || "52") - 52; if (isNaN(lb) || lb < 0) lb = 0;
       lilSh.style.left = (lilX + 12) + "px";
@@ -1315,7 +1315,7 @@
         g.shadow.style.left = (g.x + 12) + "px"; g.shadow.style.bottom = (frontLane || g.state === "pole") ? "20px" : "40px";
         g.shadow.style.opacity = String(Math.max(0.15, 0.7 - gl2 / 700));
         g.shadow.style.transform = "scaleX(" + Math.max(0.55, 1 - gl2 / 900) + ")"; }
-      var gs = g.scale * (frontLane ? 1.12 : 1) * (g.state === "pole" ? (1 + Math.cos(g.climb || 0) * 0.07) : 1); var psq = 1; if (g.state === "pole"){ var asn = Math.abs(Math.sin(g.climb || 0)); if (asn < 0.55) psq = 0.5 + 0.5 * (asn / 0.55); } if (g.lastDir !== undefined && g.lastDir !== g.dir && g.state === "walk"){ g.el.classList.add("turnFx"); setTimeout(function(){ g.el.classList.remove("turnFx"); }, 190); } g.lastDir = g.dir; g.flip.style.transform = "scale(" + (g.dir * gs * psq) + ", " + gs + ")";
+      var gs = g.scale * (frontLane ? 1.12 : 1) * (g.state === "pole" ? (1 + Math.cos(g.climb || 0) * 0.07) : 1); var psq = 1; if (g.state === "pole"){ var asn = Math.abs(Math.sin(g.climb || 0)); if (asn < 0.8) psq = 0.42 + 0.58 * (asn / 0.8); } if (g.lastDir !== undefined && g.lastDir !== g.dir && g.state === "walk"){ g.el.classList.add("turnFx"); setTimeout(function(){ g.el.classList.remove("turnFx"); }, 190); } g.lastDir = g.dir; g.flip.style.transform = "scale(" + (g.dir * gs * psq) + ", " + gs + ")";
     });
   }, 30);
 
