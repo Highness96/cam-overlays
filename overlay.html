@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v109 — crash fix: load-time ReferenceError removed, club people spawn and Barbie walks again</title>
+<title>Big Timmy — Pro Overlay v110 — Barbie grounded: she no longer floats at couch-seat height; spawn blink crash guarded; dead CSS removed</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -111,8 +111,6 @@
   #stand:after { content:""; position:absolute; bottom:-10px; left:50px; width:240px; height:28px; z-index:-1;
     background:radial-gradient(ellipse at center, rgba(0,0,0,.7), rgba(0,0,0,0) 70%); border-radius:50%; }
   #standPole { width:10px; height:14px; background:linear-gradient(180deg,#00e5ff,#ffb300); margin:0 auto; }
-  #standBase { width:210px; height:34px; background:#050505; border:2px solid #ff6d00; border-radius:50%;
-    margin:0 auto; }
 
 
   /* AI co-host speech bar */
@@ -208,7 +206,7 @@
   #lilTimmy.pointing .g-arm.right { transform:rotate(-155deg); }
   /* lounging on her bed */
   #lilTimmy.moonwalk #lilGuy { transform: rotate(-90deg) translateY(-4px); transform-origin: 58% 82%; }
-  .xflip, #lilFlip { position:relative; transform-origin:50% 100%; }
+  .xflip { position:relative; transform-origin:50% 100%; }
   .xflip:after, #lilFlip:after { content:""; position:absolute; inset:0; z-index:9; pointer-events:none; border-radius:40px; background:radial-gradient(ellipse at 30% 12%, rgba(255,255,255,.22), rgba(255,255,255,0) 55%), linear-gradient(0deg, rgba(0,0,0,.14), rgba(0,0,0,0) 32%); }
   .xgirl.turnFx .xflip, .xman.turnFx .mflip, #lilTimmy.turnFx #lilFlip { animation:turnSqueeze .18s ease-in-out; }
   @keyframes turnSqueeze { 50% { transform:scaleX(.3); } }
@@ -220,15 +218,6 @@
   #lilTimmy.lay3 .g-leg.left { transform:rotate(60deg); } #lilTimmy.lay3 .g-leg.right { transform:rotate(3deg); }
   #floor { position:absolute; left:0; bottom:44px; width:1920px; height:118px; z-index:1;
     background:linear-gradient(180deg,#1c0a18,#0d0510); border-top:4px solid #ff2e7e; box-shadow:0 -8px 28px rgba(255,46,166,.45); }
-  #rug { position:absolute; left:2px; bottom:50px; width:340px; height:36px; z-index:2; border-radius:50%;
-    background:radial-gradient(ellipse at center, rgba(233,30,99,.55), rgba(233,30,99,.14) 70%, rgba(233,30,99,0)); }
-  #lampProp { position:absolute; left:60px; bottom:96px; width:10px; height:118px; z-index:3;
-    background:linear-gradient(90deg,#6d4c41,#a1887f,#6d4c41); border-radius:5px; }
-  #lampProp:before { content:""; position:absolute; top:-34px; left:-21px; width:52px; height:36px;
-    background:linear-gradient(180deg,#ffe082,#ffb300); border:3px solid #6d4c41; border-radius:10px 10px 4px 4px;
-    box-shadow:0 0 26px rgba(255,179,0,.65); }
-  #lampProp:after { content:""; position:absolute; bottom:-4px; left:-11px; width:32px; height:9px;
-    background:#4e342e; border-radius:50%; }
   #poleProp { position:absolute; left:894px; bottom:48px; width:12px; height:470px; z-index:3;
     background:linear-gradient(90deg,#9e9e9e,#ffffff 45%,#bdbdbd 60%,#757575); border-radius:6px;
     box-shadow:0 0 14px rgba(255,255,255,.35); }
@@ -249,25 +238,6 @@
   #lilTimmy.poledance .g-arm.left { transform:rotate(-38deg); }
   #lilTimmy.poledance .g-leg.left { transform:rotate(-62deg); }
   #lilTimmy.poledance .g-leg.right { transform:rotate(14deg); }
-  /* her couch (left) and bed (very right corner) */
-  #couchProp { position:absolute; left:500px; bottom:96px; width:250px; height:88px; z-index:4; }
-  #couchProp .c-back { position:absolute; top:0; left:12px; width:226px; height:46px;
-    background:linear-gradient(180deg,#ff7ba9,#e91e63); border:3px solid #111; border-radius:18px; }
-  #couchProp .c-seat { position:absolute; bottom:16px; left:0; width:250px; height:30px;
-    background:linear-gradient(180deg,#ff5c8a,#d81b60); border:3px solid #111; border-radius:12px; }
-  #couchProp .c-arm { position:absolute; bottom:12px; width:26px; height:54px;
-    background:#e91e63; border:3px solid #111; border-radius:12px; }
-  #couchProp .c-arm.l { left:0; } #couchProp .c-arm.r { right:0; }
-  #bedProp { position:absolute; right:14px; bottom:50px; width:300px; height:98px; z-index:3; }
-  #bedProp .b-head { position:absolute; right:0; top:4px; width:24px; height:92px;
-    background:linear-gradient(180deg,#a9743f,#7c4a21); border:3px solid #111; border-radius:10px; }
-  #bedProp .b-mattress { position:absolute; right:20px; bottom:16px; width:272px; height:30px;
-    background:#ffffff; border:3px solid #111; border-radius:10px; }
-  #bedProp .b-blanket { position:absolute; right:22px; bottom:20px; width:185px; height:25px;
-    background:linear-gradient(90deg,#ff7ba9,#e91e63); border-radius:8px; }
-  #bedProp .b-pillow { position:absolute; right:32px; bottom:42px; width:58px; height:20px;
-    background:#ffffff; border:3px solid #111; border-radius:10px; }
-
 
   /* ===== extra dancers — the party girls ===== */
   .xgirl { position:absolute; bottom:52px; left:-200px; width:120px; height:250px; z-index:45; pointer-events:none; }
@@ -489,16 +459,6 @@
   #lilTimmy.walking .g-arm.right { transform:rotate(-5deg); animation: lilSwing .26s ease-in-out infinite alternate-reverse; }
   .xgirl.walk .g-arm.right { transform:rotate(-5deg); animation: lilSwing .26s ease-in-out infinite alternate-reverse; }
   .g-bikini-top { width:36px; z-index:2; }
-  #sectional { position:absolute; left:770px; bottom:48px; width:320px; height:110px; z-index:43; pointer-events:none; }
-  #sectional .sec-back { position:absolute; bottom:46px; left:0; width:320px; height:64px;
-    background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:16px 16px 8px 8px; }
-  #sectional .sec-back:before { content:""; position:absolute; top:6px; bottom:6px; left:124px; width:3px;
-    background:rgba(0,0,0,.35); box-shadow:128px 0 0 rgba(0,0,0,.35); }
-  #sectional .sec-seat { position:absolute; bottom:34px; left:-8px; width:336px; height:22px;
-    background:linear-gradient(180deg,#7b1fa2,#4a105e); border:2px solid #1c0424; border-radius:10px; }
-  #sectional:before,#sectional:after { content:""; position:absolute; bottom:34px; width:26px; height:58px;
-    background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:10px; z-index:2; }
-  #sectional:before { left:-16px; } #sectional:after { right:-16px; }
   .mbubble { position:absolute; bottom:262px; left:50%; transform:translateX(-50%); max-width:210px; z-index:70;
     background:rgba(10,10,14,.92); border:2px solid #ffd54a; color:#fff; border-radius:14px;
     padding:6px 10px; font-size:14px; font-weight:700; text-align:center; opacity:0; transition:opacity .25s; pointer-events:none; }
@@ -511,23 +471,10 @@
     background:linear-gradient(180deg,#170a1c,#0d0510); }
   .pool { position:absolute; bottom:46px; width:76px; height:16px; z-index:2; pointer-events:none; border-radius:50%;
     background:radial-gradient(ellipse at center, rgba(255,46,166,.4), rgba(255,46,166,0) 70%); }
-  #pit { position:absolute; left:60px; bottom:48px; width:760px; height:110px; z-index:43; pointer-events:none; }
-  #pit .sec-back { position:absolute; bottom:46px; left:0; width:760px; height:64px;
-    background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:16px 16px 8px 8px; }
-  #pit .sec-back:before { content:""; position:absolute; top:6px; bottom:6px; left:250px; width:3px;
-    background:rgba(0,0,0,.35); box-shadow:253px 0 0 rgba(0,0,0,.35); }
-  #pit .sec-seat { position:absolute; bottom:34px; left:-8px; width:776px; height:22px;
-    background:linear-gradient(180deg,#7b1fa2,#4a105e); border:2px solid #1c0424; border-radius:10px; }
-  #pit:before,#pit:after { content:""; position:absolute; bottom:34px; width:26px; height:58px; z-index:2;
-    background:linear-gradient(180deg,#5e1a75,#32083f); border:2px solid #1c0424; border-radius:10px; }
-  #pit:before { left:-16px; } #pit:after { right:-16px; }
   .sec-top { position:absolute; bottom:104px; left:6px; height:16px; z-index:1;
     background:linear-gradient(180deg,#a844c4,#5e1a75); border:2px solid #1c0424; border-radius:6px; transform:skewX(-24deg); }
-  #sectional .sec-top { width:308px; }
-  #pit .sec-top { width:748px; }
-  #menu,#board,#hype,#goal,#cohost,#alertBox { box-shadow:0 14px 30px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -10px 18px rgba(0,0,0,.35); }
-  #standCap { box-shadow:0 10px 22px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.2); }
-  .clubChair,#sectional,#pit { filter:drop-shadow(0 10px 10px rgba(0,0,0,.5)); }
+  #menu, #board, #hype, #goal, #cohost { box-shadow:0 14px 30px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -10px 18px rgba(0,0,0,.35); }
+  .clubChair { filter:drop-shadow(0 10px 10px rgba(0,0,0,.5)); }
 
   /* ===== v35: real sitting — hips on the seat, legs bent, feet on the floor ===== */
   .xgirl.sitting .xguy { animation: sitSway 1.6s ease-in-out infinite alternate; }
@@ -1273,7 +1220,7 @@
     var pool = girlVariants.filter(function(v){ return inUse.indexOf(v.cls) < 0; });
     var gv = (forceV && inUse.indexOf(forceV.cls) < 0) ? forceV : (pool.length ? pool[Math.floor(Math.random() * pool.length)] : null);
     if (!gv) return;
-    var el = makeGirlEl(gv.cls); el.classList.add(["", "blink-b", "blink-c"][Math.floor(Math.random() * 3)]); var psty = ["psty-bounce", "psty-spin", "psty-shimmy", "psty-slow", ""][([].reduce.call(gv.cls, function(h, c){ return h + c.charCodeAt(0); }, 0)) % 5]; if (psty) el.classList.add(psty);
+    var el = makeGirlEl(gv.cls); var blk = ["", "blink-b", "blink-c"][Math.floor(Math.random() * 3)]; if (blk) el.classList.add(blk); var psty = ["psty-bounce", "psty-spin", "psty-shimmy", "psty-slow", ""][([].reduce.call(gv.cls, function(h, c){ return h + c.charCodeAt(0); }, 0)) % 5]; if (psty) el.classList.add(psty);
     var polePick = pickGirlPole(), chairI = -1, chairX = 0;
     var seatChance = gv.cls.indexOf("nude") >= 0 ? 0.75 : (gv.cls.indexOf("topless") >= 0 ? 0.5 : 0.35);
     if (forceV || Math.random() < seatChance){
@@ -1383,7 +1330,7 @@
     var inUseM = men.map(function(o){ return o.cls; });
     var poolM = manVariants.filter(function(v){ return inUseM.indexOf(v) < 0; });
     var cls = poolM.length ? poolM[Math.floor(Math.random() * poolM.length)] : manVariants[Math.floor(Math.random() * manVariants.length)];
-    var el = makeManEl(cls); el.classList.add(["", "blink-b", "blink-c"][Math.floor(Math.random() * 3)]);
+    var el = makeManEl(cls); var blk = ["", "blink-b", "blink-c"][Math.floor(Math.random() * 3)]; if (blk) el.classList.add(blk);
     var targets = [2060];
     var manChair = -1;
     if (Math.random() < 0.45){
