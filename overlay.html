@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v117 — poles are solid: Barbie walks BEHIND both poles instead of covering them, and the pole-dance side-on turn is stronger so the pole stays visible at her side through the crossing; lap dances happen more often; prize stand clears the right edge; TV far left and down</title>
+<title>Big Timmy — Pro Overlay v118 — personal space: nobody stands inside anybody else (Barbie included in the separation system, dancers ease out of each other's space, men in the back lane wait rather than slip behind a seated person); poles are solid; pole stays visible at her side; lap dances happen more often; TV far left and down</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -1181,6 +1181,7 @@
     for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.dead && o.state === "react" && Math.abs(o.x - x) < 150) return true; }
     return false;
   }
+  function seatedAhead(x, dir, self){ for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.dead && o.state === "chair"){ var dx = o.x - x; if (dir > 0 && dx > 0 && dx < 130) return true; if (dir < 0 && dx < 0 && dx > -130) return true; } } for (var j = 0; j < men.length; j++){ var q = men[j]; if (q !== self && !q.dead && q.state === "sit"){ var qx = q.x - x; if (dir > 0 && qx > 0 && qx < 130) return true; if (dir < 0 && qx < 0 && qx > -130) return true; } } return false; }
   function lapBlock(x, self){
     for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.dead && o.state === "lap" && Math.abs(o.x - x) < 100) return true; }
     return false;
@@ -1378,7 +1379,7 @@
         var msblk = (m.leaving || m.x < 10) ? null : stationaryBlocker(m.x + m.dir * 2, m);
         var mlapBlk = (m.leaving || m.x < 10) ? false : lapBlock(m.x + m.dir * 2, m);
         var mMoved = false;
-        if (mlapBlk){ if (!m.waitSince) m.waitSince = now; }
+        if (mlapBlk || (m.backLaneUntil > now && seatedAhead(m.x, m.dir, m))){ if (!m.waitSince) m.waitSince = now; }
         else if (msblk && !mblk){ m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
         else if (!mblk){ m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
         else if (mblk.dir !== m.dir){ m.backLaneUntil = now + 900; m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
@@ -1420,6 +1421,10 @@
   setInterval(function(){ men.forEach(function(m){ if (m.dead || (m.state !== "sit" && m.state !== "stand")) return; var best = null; girls.forEach(function(g){ if (!g.dead && g.state === "pole" && (best === null || Math.abs(g.x - m.x) < Math.abs(best.x - m.x))) best = g; }); if (best && Math.abs(best.x - m.x) < 620){ m.dir = best.x >= m.x ? 1 : -1; if (Math.random() < 0.18) manSay(m, MAN_WATCH[Math.floor(Math.random() * MAN_WATCH.length)], 2600); } }); }, 3500);
   setInterval(function(){ if (lilState === "pole") return; for (var i = 0; i < girls.length; i++){ var g = girls[i]; if (!g.dead && Math.abs(g.x - lilX) < 170 && Math.random() < 0.35){ lilSayMsg(BARBIE_TO_GIRLS[Math.floor(Math.random() * BARBIE_TO_GIRLS.length)], 3000); break; } } }, 11000);
   setInterval(function(){ var folk = []; girls.forEach(function(g){ if (!g.dead && g.state !== "pole" && g.state !== "lap" && g.state !== "tolap" && g.state !== "chair") folk.push(g); }); men.forEach(function(m){ if (!m.dead && m.state !== "sit") folk.push(m); }); for (var i = 0; i < folk.length; i++){ for (var j = i + 1; j < folk.length; j++){ var a = folk[i], b = folk[j]; if (Math.abs(a.x - b.x) < 64){ var mv = b.state === "walk" ? b : (a.state === "walk" ? a : null); if (mv){ var ox = mv === b ? a.x : b.x; if (girls.indexOf(mv) >= 0){ mv.dir = mv.x < ox ? -1 : 1; if (mv.roam && mv.chairI < 0 && mv.poleX < 0) mv.targetX = girlRoamSpot(mv); } else mv.backLaneUntil = Date.now() + 900; /* v91: was an 18px teleport pop — now he passes behind; dir/target untouched (men's loop never re-aims dir, a flip would strand him from his chair/stand target) */ } } } } }, 500);
+  /* v118 personal space: Barbie joins the separation system (she was missing from it) */
+  setInterval(function(){ if (lilState === "pole" || lilState === "lap") return; for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o.dead || o.state === "chair" || o.state === "lap" || o.state === "tolap") continue; if (Math.abs(o.x - lilX) < 64){ if (o.state === "walk"){ o.dir = o.x < lilX ? -1 : 1; if (o.roam && o.chairI < 0 && o.poleX < 0) o.targetX = girlRoamSpot(o); } else if (lilState === "walk"){ lilDir = lilX < o.x ? -1 : 1; } } } for (var j = 0; j < men.length; j++){ var m2 = men[j]; if (m2.dead || m2.state === "sit") continue; if (Math.abs(m2.x - lilX) < 64 && m2.state === "walk") m2.backLaneUntil = Date.now() + 900; } }, 500);
+  /* v118 personal space: a dancing (react) girl never stands inside another person — she eases out to 55px */
+  setInterval(function(){ for (var i = 0; i < girls.length; i++){ var g = girls[i]; if (g.dead || g.state !== "react") continue; var push = 0; for (var j = 0; j < girls.length; j++){ var o = girls[j]; if (o === g || o.dead || o.state === "chair" || o.state === "lap" || o.state === "tolap") continue; var dx = g.x - o.x; if (Math.abs(dx) < 55) push += (dx >= 0 ? 1 : -1) * Math.min(30, 55 - Math.abs(dx)); } for (var k = 0; k < men.length; k++){ var mm = men[k]; if (mm.dead || mm.state === "sit") continue; var mdx = g.x - mm.x; if (Math.abs(mdx) < 55) push += (mdx >= 0 ? 1 : -1) * Math.min(30, 55 - Math.abs(mdx)); } var bx = g.x - lilX; if (Math.abs(bx) < 55) push += (bx >= 0 ? 1 : -1) * Math.min(30, 55 - Math.abs(bx)); if (push) g.x = Math.max(0, Math.min(1800, g.x + push)); } }, 500);
   var EXPRS = ["expr-smile", "expr-wow", "expr-grin"];
   function setExpr(el, name){ EXPRS.forEach(function(c){ el.classList.remove(c); }); if (name) el.classList.add(name); }
   function randomExpr(el){ setExpr(el, Math.random() < 0.3 ? "" : EXPRS[Math.floor(Math.random() * EXPRS.length)]); }
