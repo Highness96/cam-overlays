@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v113 — lap dances get clear space: walkers pass behind, dances only on seated men, no dancing beside a lap dance; prize stand enlarged; TV far left and down; Barbie grounded</title>
+<title>Big Timmy — Pro Overlay v114 — walkers pass IN FRONT of seated people and wait outside lap dances (clear space, no crossing); lap dances seated-only; prize stand enlarged; TV far left and down; Barbie grounded</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -1092,7 +1092,7 @@
         lilEl.classList.remove("walking");
       } else {
         lilDir = lilDest > lilX ? 1 : -1;
-        if (!crowdBlock(lilX + lilDir * 2, null)){ lilEl.style.bottom = "26px"; lilX += lilDir * 1.9; lilEl.classList.add("walking"); if (Math.random() < 0.0016) lilPauseUntil = now + 1400 + Math.random() * 1800; }
+        if (!crowdBlock(lilX + lilDir * 2, null) && !lapBlock(lilX + lilDir * 2, null)){ lilEl.style.bottom = "26px"; lilX += lilDir * 1.9; lilEl.classList.add("walking"); if (Math.random() < 0.0016) lilPauseUntil = now + 1400 + Math.random() * 1800; }
         else lilEl.classList.remove("walking");
       }
     }
@@ -1181,6 +1181,10 @@
     for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.dead && o.state === "react" && Math.abs(o.x - x) < 150) return true; }
     return false;
   }
+  function lapBlock(x, self){
+    for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.dead && o.state === "lap" && Math.abs(o.x - x) < 100) return true; }
+    return false;
+  }
   function stationaryBlocker(x, self){
     if (self && self.leaving) return null;
     for (var i = 0; i < girls.length; i++){ var o = girls[i]; if (o !== self && !o.dead && !o.leaving && (o.state === "chair" || o.state === "lap" || o.state === "pole" || o.state === "react") && Math.abs(o.x - x) < 70) return o; }
@@ -1254,7 +1258,7 @@
       if (g.state === "walk" || g.state === "tolap"){ g.el.style.bottom = "26px"; g.el.style.zIndex = (!frontLane || (g.behindUntil || 0) > now) ? "43" : ""; }
       if (g.state === "tolap"){ if (g.leaving){ g.leaving = false; g.el.style.zIndex = ""; g.backLaneUntil = 0; }
         if (!g.lapMan || g.lapMan.dead || g.lapMan.state !== "sit"){ if (g.lapMan && g.lapMan.lapGirl === g) g.lapMan.lapGirl = null; g.lapMan = null; g.state = "walk"; }
-        else { var tx = g.lapMan.x - 6; g.dir = (tx > g.x) ? 1 : -1; g.x += g.dir * 2.2;
+        else { var tx = g.lapMan.x - 6; g.dir = (tx > g.x) ? 1 : -1; if (!lapBlock(g.x + g.dir * 2, g)) g.x += g.dir * 2.2;
           if (Math.abs(g.x - tx) < 8){ g.state = "lap"; g.until = now + 90000 + Math.random() * 60000; g.el.classList.remove("walk"); g.el.classList.add("lapdance"); g.el.style.bottom = "26px"; g.el.style.zIndex = "47"; setExpr(g.el, "expr-grin"); if (g.lapMan) setExpr(g.lapMan.el, "expr-grin"); girlSay(g, "This one is for you, handsome \uD83D\uDC8B", 3600); } }
       } else if (g.state === "lap"){
         if (Math.random() < 0.006) heartsAt(g.x + 60, 1);
@@ -1279,7 +1283,9 @@
           } else {
             var blk = g.leaving ? null : crowdBlocker(g.x + g.dir * 2, g);
             var sblk = g.leaving ? null : stationaryBlocker(g.x + g.dir * 2, g);
-            if (sblk && !blk){ g.behindUntil = now + 900; g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
+            var lapBlk = g.leaving ? false : lapBlock(g.x + g.dir * 2, g);
+            if (lapBlk){ if (!g.waitSince) g.waitSince = now; }
+            else if (sblk && !blk){ g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
             else if (!blk){ g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
             else if (blk.dir !== g.dir){ g.backLaneUntil = now + 900; g.x += g.dir * (g.speed || 2.0); g.waitSince = 0; gMoving = true; }
             else { if (!g.waitSince) g.waitSince = now; if (now - g.waitSince > 2500){ g.backLaneUntil = now + 1200; g.x += g.dir * (g.speed || 2.0); gMoving = true; } }
@@ -1370,8 +1376,10 @@
         else if (now - m.watchAt > 4000){ m.watchAt = now; m.watchX = m.x; m.backLaneUntil = now + 1200; if (!m.leaving) m.dir = (m.target > m.x) ? 1 : -1; }
         var mblk = (m.leaving || m.x < 10) ? null : crowdBlocker(m.x + m.dir * 2, m);
         var msblk = (m.leaving || m.x < 10) ? null : stationaryBlocker(m.x + m.dir * 2, m);
+        var mlapBlk = (m.leaving || m.x < 10) ? false : lapBlock(m.x + m.dir * 2, m);
         var mMoved = false;
-        if (msblk && !mblk){ m.backLaneUntil = now + 900; m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
+        if (mlapBlk){ if (!m.waitSince) m.waitSince = now; }
+        else if (msblk && !mblk){ m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
         else if (!mblk){ m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
         else if (mblk.dir !== m.dir){ m.backLaneUntil = now + 900; m.x += m.dir * 2.4; m.waitSince = 0; mMoved = true; }
         else { if (!m.waitSince) m.waitSince = now; if (now - m.waitSince > 2500){ m.backLaneUntil = now + 1200; m.x += m.dir * 2.4; mMoved = true; } }
