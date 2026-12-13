@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Pro Overlay v121 — men take their seats and lap dances really happen; nobody stays jammed — anyone stuck in a walking queue for a few seconds gives up that trip and re-rolls; pole dancers swing off-centre at the crossing so the pole stays at her side; prize stand and club chairs clear each other and the right edge; TV far left and down</title>
+<title>Big Timmy — Christmas Overlay v122 — men take their seats and lap dances really happen; nobody stays jammed — anyone stuck in a walking queue for a few seconds gives up that trip and re-rolls; pole dancers swing off-centre at the crossing so the pole stays at her side; prize stand and club chairs clear each other and the right edge; TV far left and down</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -615,17 +615,71 @@
   #clubTV .tvNeck { display:none; width:26px; height:14px; background:#222228; margin:0 auto; }
   #clubTV .tvBase { display:none; width:150px; height:12px; margin:0 auto; border-radius:50%;
     background:radial-gradient(ellipse at center,#4a4a52,#17171c 75%); }
+
+  /* ===== v122 CHRISTMAS CLUB — decorations only, club geometry untouched =====
+     Face rule: snow lives in the top band and side edges only and fades out
+     before the middle of the screen, so it never crosses Michael's face.
+     All Christmas props are behind the dancers (low z-index) or on the
+     ceiling/floor edges — nobody walks through them, nothing overlaps. */
+  #xmasGarland { position:absolute; top:0; left:0; width:1920px; height:54px; z-index:6; pointer-events:none; }
+  #xmasGarland .wire { position:absolute; top:10px; left:0; width:1920px; height:26px;
+    border-top:5px solid #14532d; border-radius:50%; opacity:.9; }
+  .xbulb { position:absolute; width:13px; height:19px; border-radius:50%; top:22px;
+    box-shadow:0 0 14px currentColor; animation:xmasTwinkle 1.6s ease-in-out infinite alternate; }
+  @keyframes xmasTwinkle { from { opacity:.55; } to { opacity:1; } }
+  .xstocking { position:absolute; top:30px; font-size:26px; z-index:6; pointer-events:none; }
+  #xmasSnow { position:absolute; top:0; left:0; width:1920px; height:300px; z-index:2; pointer-events:none; overflow:hidden; }
+  .xflake { position:absolute; top:-20px; color:#ffffff; opacity:.85; pointer-events:none;
+    text-shadow:0 0 6px rgba(255,255,255,.8); animation:xmasFall linear infinite; }
+  @keyframes xmasFall { 0% { transform:translateY(0) translateX(0); opacity:0; }
+    10% { opacity:.9; } 85% { opacity:.7; } 100% { transform:translateY(280px) translateX(24px); opacity:0; } }
+  /* Christmas trees — far left behind the couch (only the top shows) and far right past the prize stand */
+  .xmasTree { position:absolute; z-index:2; pointer-events:none; text-align:center; line-height:.92; }
+  .xmasTree .star { color:#ffe600; text-shadow:0 0 16px #ffe600; }
+  .xmasTree .tree { color:#15803d; text-shadow:0 0 10px rgba(21,128,61,.6); }
+  .xmasTree .trunk { color:#6d4c2f; }
+  #xmasTreeL { left:6px; bottom:138px; font-size:44px; width:150px; }
+  #xmasTreeR { right:2px; bottom:44px; font-size:52px; width:118px; }
+  /* Presents along the floor edge — behind the dancers, they pass in front of them */
+  .xpresent { position:absolute; bottom:46px; z-index:2; pointer-events:none; font-size:30px; }
+  /* Wreaths high on both poles — above dancer head height, pole stays visible at her side */
+  .xwreath { position:absolute; bottom:452px; z-index:47; pointer-events:none; font-size:30px; margin-left:-21px; }
+  /* Santa outfits — every girl: red bikini with white trim, red bottoms with white waistband */
+  .g-bikini-top:before, .g-bikini-top:after { background:radial-gradient(circle at 35% 30%,#ff8a80,#d32f2f 55%,#8e1414) !important; border-color:#ffffff !important; }
+  .g-bottom { background:linear-gradient(180deg,#ffffff 0 22%,#d32f2f 23% 100%) !important; border-color:#7f1010 !important; }
+  .g-leg:after { background:#d32f2f !important; border-color:#ffffff !important; }
+  /* Santa hats — the bangs become a red Santa hat band with a white trim */
+  .g-bangs { background:linear-gradient(180deg,#d32f2f 55%,#ffffff 56% 100%) !important; border-color:#7f1010 !important; height:22px !important; }
+  /* Men get Santa hats too — every cap turns Santa red with white trim */
+  .xman .mcap { background:#d32f2f !important; border-color:#ffffff !important; }
+  .xman .mcap:after { background:#d32f2f !important; border-color:#ffffff !important; }
+  /* Christmas panels: goal bar candy-cane, ticker pine green */
+  #goal { border-color:#d32f2f !important; box-shadow:0 0 22px rgba(211,47,47,.55), 0 10px 30px rgba(0,0,0,.55) !important; }
+  #goalFill { background:repeating-linear-gradient(45deg,#d32f2f 0 18px,#ffffff 18px 36px,#15803d 36px 54px,#ffd54f 54px 72px) !important; background-size:auto !important; animation:none !important; }
+  #ticker { border-top-color:#d32f2f !important; background:#0b2e16 !important; }
+  #floor { border-top-color:#15803d !important; box-shadow:0 -8px 28px rgba(21,128,61,.45) !important; }
+  #stand .cap { border-color:#d32f2f !important; box-shadow:0 0 18px rgba(211,47,47,.55) !important; }
+  #live { border-color:#15803d !important; }
 </style>
 </head>
 <body>
   <div id="frameTL"></div><div id="frameTR"></div><div id="frameBL"></div><div id="frameBR"></div>
   <div id="flash"></div>
+  <div id="xmasSnow"></div>
+  <div id="xmasGarland"><div class="wire"></div></div>
+  <div class="xmasTree" id="xmasTreeL"><div class="star">&#9733;</div><div class="tree">&#9650;<br>&#9650;&#9650;<br>&#9650;&#9650;&#9650;</div><div class="trunk">&#9646;</div></div>
+  <div class="xmasTree" id="xmasTreeR"><div class="star">&#9733;</div><div class="tree">&#9650;<br>&#9650;&#9650;<br>&#9650;&#9650;&#9650;<br>&#9650;&#9650;&#9650;&#9650;</div><div class="trunk">&#9646;</div></div>
+  <div class="xpresent" style="left:470px">&#127873;</div>
+  <div class="xpresent" style="left:990px">&#127873;</div>
+  <div class="xpresent" style="left:1240px;font-size:24px">&#127873;</div>
+  <div class="xwreath" style="left:300px">&#127876;</div>
+  <div class="xwreath" style="left:900px">&#127876;</div>
 
   <div id="live"><span class="livedot">&#9679;</span> LIVE<small>BIG TIMMY IS LIVE</small></div>
-  <div id="rig"><div class="truss"></div><div class="spot" style="left:26px"><div class="can"></div><div class="beam b1"></div></div><div class="spot" style="left:186px"><div class="can"></div><div class="beam b2"></div></div><div class="spot" style="left:346px"><div class="can"></div><div class="beam b3"></div></div><div class="spot" style="left:492px"><div class="can"></div><div class="beam b4"></div></div></div><div id="name"><span class="goldtext">BIG TIMMY</span><small>CHATURBATE &#9733; TEXAS</small></div><div id="disco"><div class="dchain"></div><div class="dball"></div><div class="dspark s1">&#10022;</div><div class="dspark s2">&#10022;</div><div class="dglow g1"></div><div class="dglow g2"></div><div class="dglow g3"></div></div>
+  <div id="rig"><div class="truss"></div><div class="spot" style="left:26px"><div class="can"></div><div class="beam b1"></div></div><div class="spot" style="left:186px"><div class="can"></div><div class="beam b2"></div></div><div class="spot" style="left:346px"><div class="can"></div><div class="beam b3"></div></div><div class="spot" style="left:492px"><div class="can"></div><div class="beam b4"></div></div></div><div id="name"><span class="goldtext">BIG TIMMY</span><small>MERRY CHRISTMAS &#9733; CHATURBATE &#9733; TEXAS</small></div><div id="disco"><div class="dchain"></div><div class="dball"></div><div class="dspark s1">&#10022;</div><div class="dspark s2">&#10022;</div><div class="dglow g1"></div><div class="dglow g2"></div><div class="dglow g3"></div></div>
 
   <div id="goal" class="panel">
-    <div class="row"><span id="goalTitle">Get Naked For 5 Mins!</span> &nbsp;<span class="goldtext"><span id="goalCurrent">0</span> / <span id="goalTarget">500</span> tk</span></div>
+    <div class="row"><span id="goalTitle">&#127876; Christmas Goal — Get Naked For 5 Mins!</span> &nbsp;<span class="goldtext"><span id="goalCurrent">0</span> / <span id="goalTarget">500</span> tk</span></div>
     <div class="track"><div id="goalFill"></div></div>
   </div>
 
@@ -703,8 +757,8 @@
 <script>
   var GOAL_TARGET = 500;
   var goalCurrent = 0, hype = 0, topAmt = 0, feedItems = [], alertTimer = null, bannerTimer = null;
-  var TICKER = ["Welcome to Big Timmy's room — things get hot here","Tip 10 for a dirty shoutout","Tip 25 and pick the song","Spin the Naughty Wheel — 45 tk","Tip 50 — flash + shirt off","Tip 100 for the strip tease","That goal bar leads straight to naked — feed it!"];
-  var COLORS = ["#00e5ff","#00e676","#ffb300","#ff6d00","#ff5252","#ffffff","#ffe600"];
+  var TICKER = ["\uD83C\uDF84 Merry Christmas from Big Timmy's Christmas Club!","Tip and Santa's girls dance — Merry Christmas!","Welcome to Big Timmy's room — things get hot here","Tip 10 for a dirty shoutout","Tip 25 and pick the song","Spin the Naughty Wheel — 45 tk","Tip 50 — flash + shirt off","Tip 100 for the strip tease","That goal bar leads straight to naked — feed it!"];
+  var COLORS = ["#d32f2f","#15803d","#ffd54f","#ffffff","#c0c0c0","#ff8a80","#69f0ae"];
   function $(id){ return document.getElementById(id); }
   function snd(name){ try { var a = new Audio("audio/" + name); a.volume = 0.9; a.play(); } catch(e){} }
 
@@ -1567,5 +1621,41 @@
 </script>
 <div class="clubChair chair-red" style="left:1020px"><div class="cback"></div><div class="cseat"></div></div>
 <div class="clubChair chair-teal" style="left:1170px"><div class="cback"></div><div class="cseat"></div></div>
+
+<script>
+/* v122 Christmas: build garland bulbs + stockings + snow. Snow is created only
+   inside #xmasSnow (top 300px, full width) and fades by 280px — it never
+   reaches the middle of the screen where Michael's face is. */
+(function(){
+  var g = document.getElementById("xmasGarland");
+  if (g) {
+    var cols = ["#ff5252","#ffd54f","#69f0ae","#40c4ff","#ff8a80","#ffffff"];
+    for (var i = 0; i < 42; i++) {
+      var b = document.createElement("div"); b.className = "xbulb";
+      b.style.left = (18 + i * 45) + "px";
+      b.style.top = (20 + Math.round(Math.sin(i * 0.75) * 7)) + "px";
+      b.style.background = cols[i % cols.length]; b.style.color = cols[i % cols.length];
+      b.style.animationDelay = (i % 7 * 0.23) + "s";
+      g.appendChild(b);
+    }
+    [210, 760, 1310, 1720].forEach(function(x){
+      var st = document.createElement("div"); st.className = "xstocking";
+      st.style.left = x + "px"; st.textContent = "\uD83E\uDDCC"; g.appendChild(st);
+    });
+  }
+  var snow = document.getElementById("xmasSnow");
+  if (snow) {
+    for (var j = 0; j < 70; j++) {
+      var f = document.createElement("div"); f.className = "xflake";
+      f.textContent = "\u2744";
+      f.style.left = Math.round(Math.random() * 1900) + "px";
+      f.style.fontSize = (9 + Math.random() * 13) + "px";
+      f.style.animationDuration = (5 + Math.random() * 6) + "s";
+      f.style.animationDelay = (-Math.random() * 10) + "s";
+      snow.appendChild(f);
+    }
+  }
+})();
+</script>
 </body>
 </html>
