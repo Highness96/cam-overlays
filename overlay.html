@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Big Timmy — Christmas Overlay v122 — men take their seats and lap dances really happen; nobody stays jammed — anyone stuck in a walking queue for a few seconds gives up that trip and re-rolls; pole dancers swing off-centre at the crossing so the pole stays at her side; prize stand and club chairs clear each other and the right edge; TV far left and down</title>
+<title>Big Timmy — Christmas Overlay v123 — smaller strip poles — men take their seats and lap dances really happen; nobody stays jammed — anyone stuck in a walking queue for a few seconds gives up that trip and re-rolls; pole dancers swing off-centre at the crossing so the pole stays at her side; prize stand and club chairs clear each other and the right edge; TV far left and down</title>
 <style>
   /* BIG TIMMY PRO v8 — full redesign. Black & gold, solid panels, constant motion:
      spinning gift-shop prize stand (3D carousel), prize wheel, tip reactions with sound.
@@ -660,6 +660,13 @@
   #floor { border-top-color:#15803d !important; box-shadow:0 -8px 28px rgba(21,128,61,.45) !important; }
   #stand .cap { border-color:#d32f2f !important; box-shadow:0 0 18px rgba(211,47,47,.55) !important; }
   #live { border-color:#15803d !important; }
+
+  /* ===== v123: smaller strip poles — thinner + shorter, same centres (900 / 300),
+     same solid-pole walking logic, dancers still dance around them ===== */
+  #poleProp { left:897px; width:7px; height:340px; border-radius:4px; }
+  .poleX { width:7px; height:340px; border-radius:4px; }
+  #poleProp:after, .poleX:after { left:-14px; width:35px; height:11px; }
+  .xwreath { bottom:330px; margin-left:-17px; font-size:26px; }
 </style>
 </head>
 <body>
@@ -719,7 +726,7 @@
 
 
   <div id="floor"></div><div id="clubLights"></div><div id="sweep"></div><div id="lilShadow" class="charShadow"></div><div id="stageFront"></div><div id="stageTop"></div><div class="pool" style="left:118px"></div><div class="pool" style="left:536px"></div><div id="spot1"></div><div id="spot2"></div>
-  <div id="poleProp"></div><div class="poleX" style="left:294px"></div>
+  <div id="poleProp"></div><div class="poleX" style="left:297px"></div>
   
   <div class="longSect" style="left:10px;width:900px"><div class="sec-top"></div><div class="sec-back"><div class="sec-div" style="left:25%"></div><div class="sec-div" style="left:50%"></div><div class="sec-div" style="left:75%"></div></div><div class="sec-seat"></div><div class="sec-front"></div></div>
 
